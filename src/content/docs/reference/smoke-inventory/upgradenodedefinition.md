@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Inventory`](/reference/smoke-inventory/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Inventory/EquipmentUpgrades.cs)
+Namespace [`Smoke.Inventory`](/reference/smoke-inventory/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Inventory/EquipmentUpgrades.cs)
 
 Immutable definition of one permanent upgrade node in an [`UpgradeGraph`](/reference/smoke-inventory/upgradegraph/).
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.AI`](/reference/smoke-ai/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/AI/ActionReservationPool.cs)
+Namespace [`Smoke.AI`](/reference/smoke-ai/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/AI/ActionReservationPool.cs)
 
 Generational handle identifying an active action reservation in an [`ActionReservationPool`](/reference/smoke-ai/actionreservationpool/).
 

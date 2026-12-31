@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/InteractionSyncCoordinator.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/InteractionSyncCoordinator.cs)
 
 Allocation-free multi-participant interaction synchronizer built on [`SyncGroupClock`](/reference/smoke-animation/syncgroupclock/). Maps participants with different clip durations onto a single authoritative canonical phase clock so their contact markers align at the exact same canonical phase, firing each contact event once per expected cycle across boundary hits, cycle wraps, large delta jumps, pause/resume, participant removal, and pre-contact cancellation.
 

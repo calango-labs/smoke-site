@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Mathematics`](/reference/smoke-mathematics/), assembly `Smoke.Mathematics`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Mathematics/ViewFrustum.cs)
+Namespace [`Smoke.Mathematics`](/reference/smoke-mathematics/), assembly `Smoke.Mathematics`, [source](/source/src/Smoke.Mathematics/ViewFrustum.cs)
 
 A conservative visibility test for a row-vector clip transform with depth in \[0, w\].
 

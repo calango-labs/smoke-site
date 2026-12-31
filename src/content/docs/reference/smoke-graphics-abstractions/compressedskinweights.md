@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/CompressedMeshVertex.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/CompressedMeshVertex.cs)
 
 Compact 8-byte GPU skinning influence layout (`66.7%` smaller than [`MeshSkinWeights`](/reference/smoke-graphics-abstractions/meshskinweights/)): four 8-bit joint indices (matching [`SkinnedMeshData.MaximumJoints`](/reference/smoke-graphics-abstractions/skinnedmeshdata/) = 256) and four 8-bit UNORM weights adjusted so their quantized sum equals 255.
 

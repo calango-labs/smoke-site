@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/TerrainSplatControlMap.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/TerrainSplatControlMap.cs)
 
 Rasterizes ground paint into the per-pixel control map of an array terrain splat ([`MeshMaterial.SplatControlTextureIndex`](/reference/smoke-graphics-abstractions/meshmaterial/)). Each texel keeps the two heaviest layers and the share of the second one, so the shader can blend them without ever filtering a layer index.
 

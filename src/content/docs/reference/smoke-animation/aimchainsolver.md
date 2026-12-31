@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/AimChainSolver.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/AimChainSolver.cs)
 
 Aim IK over a bone chain, in the manner of Final IK's AimIK: after the animation pose, the chain turns so an aim axis carried by an end joint (a weapon's barrel, held by the hand) points at a target. Each iteration walks the chain from its root (CCD) and turns every bone by its share of the remaining error, so the lower spine takes a little and the chest finishes the turn. The pose keeps its animated character; only the aim converges.
 

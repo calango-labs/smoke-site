@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/WeatherModule.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/WeatherModule.cs)
 
 Configuration options for [`WeatherModule`](/reference/smoke-world/weathermodule/). Supply game-specific climate curves, regime tables, day length, rain region bounds, and an optional [`SolarLightingProfile`](/reference/smoke-world/solarlightingprofile/).
 

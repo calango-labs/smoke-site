@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Combat`](/reference/smoke-combat/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Combat/ThirdPersonAim.cs)
+Namespace [`Smoke.Combat`](/reference/smoke-combat/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Combat/ThirdPersonAim.cs)
 
 Converges an over-the-shoulder shot on the crosshair. The camera sits beside and behind the weapon, so firing from the muzzle along the camera direction travels parallel to the crosshair ray and misses the point under it by the shoulder offset at every range. Following the common third-person pattern (Unreal's ShooterGame `GetCameraDamageStartLocation` and Lyra's `CameraTowardsFocus` targeting), the crosshair ray starts at the shooter's depth along the camera direction, so nothing between the camera and the shooter is targeted, and the shot then leaves the muzzle toward the point that ray finds. The bullet trace stays from the muzzle, so cover in front of the weapon still stops it even when the camera sees past.
 

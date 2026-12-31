@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Hosting/GameHost.cs)
+Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Hosting/GameHost.cs)
 
 Core gameplay host orchestrating services, zero-allocation events, fixed-step simulation, and ordered [`GameSubsystem`](/reference/smoke-hosting/gamesubsystem/) execution. Can be constructed via [`GameHostBuilder`](/reference/smoke-hosting/gamehostbuilder/) or subclassed (EF Core `DbContext` style) by overriding [`GameHost.OnConfiguring`](/reference/smoke-hosting/gamehost/) and [`GameHost.ShouldPauseSimulation`](/reference/smoke-hosting/gamehost/).
 

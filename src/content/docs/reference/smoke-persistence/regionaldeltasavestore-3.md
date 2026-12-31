@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Persistence/RegionalDeltaSaveStore.cs)
+Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Persistence/RegionalDeltaSaveStore.cs)
 
 Crash-safe, versioned regional incremental persistence store. Writes only modified region blobs (`.smkr`) using generation-stamped files and publishes global state (timeline, scheduler, tombstones, next sequential ID, and region table) atomically through a single manifest (`manifest.smkm`) with automatic backup recovery (`manifest.smkm.bak`).
 

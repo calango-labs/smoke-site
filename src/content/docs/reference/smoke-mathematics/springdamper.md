@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Mathematics`](/reference/smoke-mathematics/), assembly `Smoke.Mathematics`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Mathematics/SpringDamper.cs)
+Namespace [`Smoke.Mathematics`](/reference/smoke-mathematics/), assembly `Smoke.Mathematics`, [source](/source/src/Smoke.Mathematics/SpringDamper.cs)
 
 Unconditionally stable, zero-allocation analytical solver for the damped harmonic oscillator (`x'' + 2ζω_n x' + ω_n² (x - target) = 0`), supporting underdamped, critically damped, and overdamped regimes for arbitrary positive time steps.
 

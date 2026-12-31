@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke`](/reference/smoke/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/MeleeArcQuery.cs)
+Namespace [`Smoke`](/reference/smoke/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/MeleeArcQuery.cs)
 
 A frontal melee reach: a horizontal radius, an arc around the attack direction in XZ and a vertical tolerance, so a strike reaches targets on the same layer but not those on a bridge above or a trench below. The caller tests occlusion.
 

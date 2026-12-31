@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/HumanoidRetargeter.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/HumanoidRetargeter.cs)
 
 Retargets humanoid clips between skeletons with different bone names, bind poses and proportions. Rotations move as world-space deltas from each bone's rest orientation, so rigs whose local bone axes differ still agree, and the hips translation scales with the hips height. Rigs that face opposite ways are turned half a turn about Y first. Resolves source and target landmarks independently through each skeleton’s humanoid profile.
 

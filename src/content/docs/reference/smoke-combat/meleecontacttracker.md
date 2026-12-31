@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Combat`](/reference/smoke-combat/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Combat/MeleeSweep.cs)
+Namespace [`Smoke.Combat`](/reference/smoke-combat/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Combat/MeleeSweep.cs)
 
 Opt-in, fixed-capacity deduplication tracker for multi-step melee sweeps. Separates geometric contact detection from consumer damage application so a single swing does not inadvertently apply duplicate hits across consecutive simulation steps or adjacent volumes.
 

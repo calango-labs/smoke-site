@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Platform`](/reference/smoke-platform/), assembly `Smoke.Platform`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Platform/OrbitLook.cs)
+Namespace [`Smoke.Platform`](/reference/smoke-platform/), assembly `Smoke.Platform`, [source](/source/src/Smoke.Platform/OrbitLook.cs)
 
 Pointer look for an orbit camera: converts pointer movement into yaw and pitch angles and decides when the pointer should be captured. The tuning (angle per pixel and pitch limits) belongs to the caller.
 

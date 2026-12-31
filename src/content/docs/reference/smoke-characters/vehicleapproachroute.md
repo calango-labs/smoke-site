@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Characters/VehicleApproachRoute.cs)
+Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Characters/VehicleApproachRoute.cs)
 
 Plans the walk to a spot beside a vehicle in its chassis frame (centre at the origin, box half extents on X and Z): the shortest route that keeps clear of the body, through the corners of a clearance box around it when the straight line would cross the vehicle. Obstacles beside the vehicle (walls, fences) come in as blocked legs between the route's candidate points ([`VehicleApproachRoute.Nodes`](/reference/smoke-characters/vehicleapproachroute/)), which the caller tests against the world.
 

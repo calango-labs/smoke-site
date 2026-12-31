@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Interaction`](/reference/smoke-interaction/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Interaction/ActivityOpportunityRegistry.cs)
+Namespace [`Smoke.Interaction`](/reference/smoke-interaction/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Interaction/ActivityOpportunityRegistry.cs)
 
 Snapshot of an available activity slot returned by [`ActivityOpportunityRegistry`](/reference/smoke-interaction/activityopportunityregistry/) queries. Implements [`IInteractableTarget`](/reference/smoke-interaction/iinteractabletarget/) so callers can evaluate candidates with [`InteractionResolverBase`](/reference/smoke-interaction/interactionresolverbase/) or custom utility rules.
 

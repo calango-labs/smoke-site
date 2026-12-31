@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Core/ChunkedEventLog.cs)
+Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](/source/src/Smoke.Core/ChunkedEventLog.cs)
 
 Read-only snapshot of an append-only event log backed by fixed-size immutable blocks. Capturing snapshots from [`ChunkedEventLog<T>.Builder`](/reference/smoke-core/chunkedeventlog-1-builder/) shares completed blocks with O(blocks) allocations.
 

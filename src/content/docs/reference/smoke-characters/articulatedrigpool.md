@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Characters/ArticulatedRigPool.cs)
+Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Characters/ArticulatedRigPool.cs)
 
 Opt-in, fixed-capacity pool of anatomy-agnostic [`ArticulatedBodyRig`](/reference/smoke-physics/articulatedbodyrig/) instances. Parked slots own zero bodies and zero constraints in [`PhysicsWorld`](/reference/smoke-physics/physicsworld/), so inactive slots do not participate in broad-phase, solver, or spatial queries. Zero heap allocations during steady-state acquire/release.
 

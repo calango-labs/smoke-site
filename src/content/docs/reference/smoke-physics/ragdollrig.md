@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Physics`](/reference/smoke-physics/), assembly `Smoke.Physics`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Physics/RagdollRig.cs)
+Namespace [`Smoke.Physics`](/reference/smoke-physics/), assembly `Smoke.Physics`, [source](/source/src/Smoke.Physics/RagdollRig.cs)
 
 Articulated 11-bone humanoid active ragdoll built on BepuPhysics constraints and angular servos. Supports zero-allocation target-pose tracking, localized hit weakening, stumble-to-death fade, falling brace reflexes, and settled orientation classification.
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Assets/AssetCache.cs)
+Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](/source/src/Smoke.Assets/AssetCache.cs)
 
 Unified, Native AOT-safe asset cache with generational handles, reference counting, asynchronous loading, and timestamp-based hot-reload. Lookups via [`AssetCache.TryGet`](/reference/smoke-assets/assetcache-1/) and [`AssetCache.GetState`](/reference/smoke-assets/assetcache-1/) allocate zero bytes.
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/FoliageImpostorBuilder.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/FoliageImpostorBuilder.cs)
 
 Builds ultra-low-poly cross-quad billboard impostor meshes and distance-banded GPU instance ranges for open-world 5 km vegetation rendering with [`MaterialShaderPreset.FoliageWind`](/reference/smoke-graphics-abstractions/materialshaderpreset/).
 

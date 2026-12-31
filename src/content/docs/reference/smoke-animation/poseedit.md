@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/PoseEdit.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/PoseEdit.cs)
 
 Edits of a local pose expressed in model space, so a turn about the model's vertical axis stays about that axis whatever frame the joint's own axes use (imported rigs often orient bones along their length, not along the body).
 

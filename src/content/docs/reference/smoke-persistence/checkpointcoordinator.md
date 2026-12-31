@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Persistence/CheckpointCoordinator.cs)
+Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Persistence/CheckpointCoordinator.cs)
 
 Composes [`SaveArchiveBase`](/reference/smoke-persistence/savearchivebase/) and [`ISaveParticipant`](/reference/smoke-persistence/isaveparticipant/) for transactional, version-validated checkpoints in memory or through [`SaveSession<TSnapshot>`](/reference/smoke-persistence/savesession-1/). Validates format version, integrity, capability bits, and stage/entry IDs before mutating live state, and rolls back all participants if any late participant fails during restore.
 

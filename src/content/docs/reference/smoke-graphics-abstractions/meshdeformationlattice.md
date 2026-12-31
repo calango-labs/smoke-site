@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/MeshDeformationLattice.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/MeshDeformationLattice.cs)
 
 Compact 3×2×4 (24-node) volumetric Free-Form Deformation (FFD) lattice in mesh-local coordinates. Supports zero-allocation trilinear displacement, exact analytic Jacobian normal/tangent transforms, and 16-bit fixed-point quantization (144 bytes) for compact serialization.
 

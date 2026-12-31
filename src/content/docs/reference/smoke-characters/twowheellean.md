@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Characters/TwoWheelLean.cs)
+Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Characters/TwoWheelLean.cs)
 
 Drawn lean of a two-wheeler whose physics chassis stays upright: the bank that balances the turn it is making (tan φ = v·ω / g), followed by a critically damped spring so it rolls into and out of corners, or the tilt onto its side stand while parked. Positive angles lower the right side (a rotation about the forward axis, -Z).
 

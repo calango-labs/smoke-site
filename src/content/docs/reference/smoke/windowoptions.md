@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke`](/reference/smoke/), assembly `Smoke`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke/GameOptions.cs)
+Namespace [`Smoke`](/reference/smoke/), assembly `Smoke`, [source](/source/src/Smoke/GameOptions.cs)
 
 Configuration options for the application window, validated before native resources are created.
 

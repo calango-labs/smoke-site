@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/WorldSpaceUI.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/WorldSpaceUI.cs)
 
 Portable description of a 3D diegetic UI quad in world space backed by a [`UIDrawList`](/reference/smoke-graphics-abstractions/uidrawlist/). Local +X runs left-to-right across the surface, local +Y runs bottom-to-top, and local +Z is the front face normal. UI pixel coordinates have top-left origin `(0, 0)` and bottom-right `(PixelWidth, PixelHeight)`.
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Navigation/NavMeshAsyncUpdater.cs)
+Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](/source/src/Smoke.Navigation/NavMeshAsyncUpdater.cs)
 
 Non-blocking, zero-allocation background scheduler for [`NavMeshWorld.UpdateDynamicObstacles`](/reference/smoke-navigation/navmeshworld/) using a cached `IThreadPoolWorkItem` and `Interlocked` in-flight serialization. Callers should wait for idle ([`NavMeshAsyncUpdater.WaitForIdle`](/reference/smoke-navigation/navmeshasyncupdater/)) before issuing queries or mutating obstacles on the world.
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Assets/CookedAssetCache.cs)
+Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](/source/src/Smoke.Assets/CookedAssetCache.cs)
 
 Local disk cache for runtime-cooked GPU assets (BCn-compressed [`StaticModelAsset`](/reference/smoke-assets/staticmodelasset/) models and layered terrain splat texture arrays). Avoids re-decoding PNGs and re-running CPU block compression on every boot.
 

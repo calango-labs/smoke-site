@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Hosting/GameServiceRegistry.cs)
+Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Hosting/GameServiceRegistry.cs)
 
 Static-slot O(1) service registry designed for Native AOT and zero-allocation hot-path lookups. Supports default framework registrations ([`GameServiceRegistry.TryAdd`](/reference/smoke-hosting/gameserviceregistry/)), game/provider overrides ([`GameServiceRegistry.Register`](/reference/smoke-hosting/gameserviceregistry/)), and ordered contributor collections ([`GameServiceRegistry.AddContributor`](/reference/smoke-hosting/gameserviceregistry/)), frozen before the first simulation frame.
 

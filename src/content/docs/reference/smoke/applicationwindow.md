@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke`](/reference/smoke/), assembly `Smoke`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke/ApplicationWindow.cs)
+Namespace [`Smoke`](/reference/smoke/), assembly `Smoke`, [source](/source/src/Smoke/ApplicationWindow.cs)
 
 High-level facade over the application window. Cached dimensions avoid native queries per frame and mutating operations enforce creating-thread affinity while attached to a platform window.
 

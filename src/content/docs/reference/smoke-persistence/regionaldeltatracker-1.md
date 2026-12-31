@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Persistence/RegionalDeltaTracker.cs)
+Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Persistence/RegionalDeltaTracker.cs)
 
 Tracks per-region and global dirty versions, origin-object removals, and cross-region departures on the simulation thread so incremental saves write only modified regions and an earlier capture commit never clears mutations made after capture.
 

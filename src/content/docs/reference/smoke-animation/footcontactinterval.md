@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/ClipMotionMetadata.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/ClipMotionMetadata.cs)
 
 Normalized phase interval \[0, 1\] during which one foot is planted on a support surface. If [`FootContactInterval.StartPhase`](/reference/smoke-animation/footcontactinterval/) is greater than [`FootContactInterval.EndPhase`](/reference/smoke-animation/footcontactinterval/), the interval wraps across the loop seam.
 

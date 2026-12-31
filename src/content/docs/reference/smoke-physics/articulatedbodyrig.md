@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Physics`](/reference/smoke-physics/), assembly `Smoke.Physics`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Physics/ArticulatedBodyRig.cs)
+Namespace [`Smoke.Physics`](/reference/smoke-physics/), assembly `Smoke.Physics`, [source](/source/src/Smoke.Physics/ArticulatedBodyRig.cs)
 
 Generic, anatomy-agnostic articulated physics rig supporting passive ragdoll, true partial ragdoll (dynamic vs velocity-driven kinematic bodies), optional solver-native active angular servos, localized impulse application, stability queries, and clean pooling lifecycle.
 

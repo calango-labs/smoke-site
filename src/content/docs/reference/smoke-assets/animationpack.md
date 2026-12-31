@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Assets/AnimationPack.cs)
+Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](/source/src/Smoke.Assets/AnimationPack.cs)
 
 A set of named clips authored on one source skeleton, ready to be retargeted onto a character: what the game reads from a motion pack. It loads either from a GLB (development) or from the cooked `.smanim` file the build ships.
 

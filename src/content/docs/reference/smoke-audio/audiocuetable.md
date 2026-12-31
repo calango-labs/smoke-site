@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Audio`](/reference/smoke-audio/), assembly `Smoke.Audio`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Audio/AudioCueTable.cs)
+Namespace [`Smoke.Audio`](/reference/smoke-audio/), assembly `Smoke.Audio`, [source](/source/src/Smoke.Audio/AudioCueTable.cs)
 
 Allocation-free O(1) lookup table mapping integer cue IDs to [`AudioCueDefinition`](/reference/smoke-audio/audiocuedefinition/) records. Allows independent gameplay/presentation modules to register cues without editing a central switch statement.
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/HumanoidLocomotionEvaluator.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/HumanoidLocomotionEvaluator.cs)
 
 Allocation-free pre-IK humanoid locomotion evaluator shared between the game runtime and AnimationLab. Combines periodic angle x speed blending, descent blending, and pre-IK inertialization on discrete switches.
 

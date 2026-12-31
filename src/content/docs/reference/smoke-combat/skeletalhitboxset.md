@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Combat`](/reference/smoke-combat/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Combat/SkeletalHitbox.cs)
+Namespace [`Smoke.Combat`](/reference/smoke-combat/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Combat/SkeletalHitbox.cs)
 
 Opt-in, allocation-free (after construction) collection of skeletal query volumes bound to an arbitrary skeleton's pre-resolved joint indices. Updates explicitly from model-space joint transforms (never skinning palette matrices) and an actor world transform without requiring a renderer, window, GPU, or physics bodies.
 

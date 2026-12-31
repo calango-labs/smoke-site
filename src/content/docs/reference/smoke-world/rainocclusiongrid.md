@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/SurfaceWetness.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/SurfaceWetness.cs)
 
 Measures the rain occlusion map around the camera with downward rays against the static world: the same collision that stops the rain drops, so floors under a roof stay dry. Cells keep their world coordinates wrapped into the map, so a camera that moves only measures the cells it uncovers. Rays per frame are capped; unmeasured cells count as covered.
 

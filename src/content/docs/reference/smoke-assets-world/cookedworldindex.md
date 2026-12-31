@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Assets.World`](/reference/smoke-assets-world/), assembly `Smoke.Assets`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Assets/World/CookedWorldDocuments.cs)
+Namespace [`Smoke.Assets.World`](/reference/smoke-assets-world/), assembly `Smoke.Assets`, [source](/source/src/Smoke.Assets/World/CookedWorldDocuments.cs)
 
 Versioned runtime index for a multi-region cooked GLB world (`.smworld.json`). Consumed at runtime without any dependency on glTF importers or authoring tools.
 

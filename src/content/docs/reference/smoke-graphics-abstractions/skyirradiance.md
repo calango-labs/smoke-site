@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/SkyIrradiance.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/SkyIrradiance.cs)
 
 Diffuse sky lighting as nine spherical-harmonic coefficients, replacing the two-colour hemisphere ambient. The sky is a radiance function of direction built from the atmosphere and the sun (sky dome above, ground bounce below, a warm band on the horizon around the sun's azimuth, and a lobe toward the sun), projected on the first three SH bands and convolved with the cosine lobe. A surface then reads the irradiance for its normal, so faces toward the sun and toward the opposite horizon get different colours, which a hemisphere gradient cannot give.
 

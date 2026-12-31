@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Navigation/NavMeshArea.cs)
+Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](/source/src/Smoke.Navigation/NavMeshArea.cs)
 
 Next leg of a planned route: a ground waypoint or the start of an off-mesh link ([`NavMeshStep.LinkEnd`](/reference/smoke-navigation/navmeshstep/) is where it lands).
 

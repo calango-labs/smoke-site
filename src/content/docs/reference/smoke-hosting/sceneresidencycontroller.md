@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Hosting/SceneResidencyController.cs)
+Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Hosting/SceneResidencyController.cs)
 
 Opt-in multi-scene residency controller that manages independent [`GameScene`](/reference/smoke-hosting/gamescene/) instances (persistent and additive areas) with generational handles, off-tick CPU preparation, atomic frame-boundary commit/replace, batch-budget enforcement, renderer ownership enforcement, and safe deferred GPU resource retirement.
 

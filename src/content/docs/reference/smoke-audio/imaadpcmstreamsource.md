@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Audio`](/reference/smoke-audio/), assembly `Smoke.Audio`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Audio/AudioStreaming.cs)
+Namespace [`Smoke.Audio`](/reference/smoke-audio/), assembly `Smoke.Audio`, [source](/source/src/Smoke.Audio/AudioStreaming.cs)
 
 Zero-allocation streaming decoder for `SMKA` IMA-ADPCM payloads produced by [`ImaAdpcmCodec`](/reference/smoke-audio/imaadpcmcodec/).
 

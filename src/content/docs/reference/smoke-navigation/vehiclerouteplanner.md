@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Navigation/VehicleRouteGraph.cs)
+Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](/source/src/Smoke.Navigation/VehicleRouteGraph.cs)
 
 Directed A\* route planner operating on a [`VehicleRouteGraph`](/reference/smoke-navigation/vehicleroutegraph/) without any dependency on physical vehicle instances. Enforces one-way directionality, lane width, segment curvature, junction turning-radius feasibility, dynamic blockages, and region residency.
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/LocalizedPoseReaction.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/LocalizedPoseReaction.cs)
 
 Opt-in, allocation-free (after construction) procedural localized pose reaction layer. Applies weighted, smoothly enveloped model-space rotational and local translational reactions to a single joint, an ancestor chain, or a [`BoneMask`](/reference/smoke-animation/bonemask/) without replacing the underlying locomotion/action clip or disturbing root motion.
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/PhysicalInfluenceTrack.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/PhysicalInfluenceTrack.cs)
 
 Allocation-free (after construction) per-slot temporal envelope controller for physical influence weights in \[0, 1\]. Supports independent attack, hold, release, smooth fade, interruption, and re-triggering without coupling visual blend weights, motor strength, or dynamic body mode.
 

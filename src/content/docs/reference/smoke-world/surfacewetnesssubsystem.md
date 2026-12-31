@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/SurfaceWetness.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/SurfaceWetness.cs)
 
 Wets the world's surfaces with the soil saturation of [`IWeatherState`](/reference/smoke-world/iweatherstate/), the moisture that already sets the traction of mud, so what looks wet drives wet. Keeps them dry under cover, and dims the sky light there, with a [`RainOcclusionGrid`](/reference/smoke-world/rainocclusiongrid/) measured against the physics of [`IRainEnvironmentSource`](/reference/smoke-world/irainenvironmentsource/).
 

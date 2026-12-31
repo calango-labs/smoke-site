@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Hosting/GameHostBuilder.cs)
+Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Hosting/GameHostBuilder.cs)
 
 Fluent builder for composing a [`GameHost`](/reference/smoke-hosting/gamehost/) with default framework services, game/provider overrides, ordered [`GameSubsystem`](/reference/smoke-hosting/gamesubsystem/) instances, and [`IGameModule`](/reference/smoke-hosting/igamemodule/) bundles.
 

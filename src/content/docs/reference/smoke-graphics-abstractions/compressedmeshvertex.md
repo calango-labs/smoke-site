@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/CompressedMeshVertex.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/CompressedMeshVertex.cs)
 
 Compact 32-byte GPU vertex layout (`46.7%` smaller than [`MeshVertex`](/reference/smoke-graphics-abstractions/meshvertex/)): full-precision position, RGBA8 vertex color, 2-byte signed octahedral normal, and FP16 (`Half`) UVs and tangents.
 

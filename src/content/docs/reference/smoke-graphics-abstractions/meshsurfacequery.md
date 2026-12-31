@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/MeshSurfaceQuery.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/MeshSurfaceQuery.cs)
 
 Allocation-free vertical surface height queries over a posed triangle-list [`MeshData`](/reference/smoke-graphics-abstractions/meshdata/). Reuses triangle storage across [`MeshSurfaceQuery.Reset`](/reference/smoke-graphics-abstractions/meshsurfacequery/) calls and supports layered surfaces via [`MeshSurfaceQuery.HeightBelow`](/reference/smoke-graphics-abstractions/meshsurfacequery/).
 

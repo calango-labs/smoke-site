@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/WorldRegionStreamer.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/WorldRegionStreamer.cs)
 
 Explicit opt-in 3D region streamer with hysteresis, residency/concurrency/publish/memory budgets, generation-guarded stale-completion rejection, owner-thread publication/unpublication, and zero steady-state allocations when the interest set is stable.
 

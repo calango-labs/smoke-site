@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/FootRoll.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/FootRoll.cs)
 
 A foot rolled about the ball of its sole: the contact point stays where it is while the heel lifts, the foot yaws and rolls, and the toes stay flat on whatever they stand on. Walking on tiptoe, pushing off and stepping up all plant the ball and move the ankle around it, which is how a leg reaches a target a flat foot could not.
 

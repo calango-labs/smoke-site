@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/LightProbeVolume.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/LightProbeVolume.cs)
 
 Nine L2 real spherical-harmonic RGB irradiance coefficients (bands 0 to 2), using the same axis order (`L00, L1-1 (y), L10 (z), L11 (x), L2-2 (xy), L2-1 (yz), L20 (3z²-1), L21 (xz), L22 (x²-y²)`) and pre-applied cosine-lobe factors (`1, 2/3, 1/4`) as [`SkyIrradiance`](/reference/smoke-graphics-abstractions/skyirradiance/). Evaluating for a unit normal returns diffuse irradiance divided by π.
 

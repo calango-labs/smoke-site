@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Combat`](/reference/smoke-combat/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Combat/RegionIntegritySet.cs)
+Namespace [`Smoke.Combat`](/reference/smoke-combat/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Combat/RegionIntegritySet.cs)
 
 Opt-in, allocation-free (after construction) container for consumer-defined per-region integrity, threshold transitions, depletion, and timed recovery. Imposes no anatomy, no automatic link to global health, no damage multipliers, and no automatic death rules.
 

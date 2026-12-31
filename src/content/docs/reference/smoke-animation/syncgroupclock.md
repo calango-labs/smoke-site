@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/SyncGroupClock.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/SyncGroupClock.cs)
 
 Allocation-free gait phase clock synchronized by foot-contact markers (UE5 Sync Group pattern). Maps canonical phase \[0, 1) to each clip's local time using validated [`ClipMotionMetadata`](/reference/smoke-animation/clipmotionmetadata/) leading-foot alignment and progression curves when present.
 

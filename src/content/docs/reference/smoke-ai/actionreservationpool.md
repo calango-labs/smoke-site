@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.AI`](/reference/smoke-ai/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/AI/ActionReservationPool.cs)
+Namespace [`Smoke.AI`](/reference/smoke-ai/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/AI/ActionReservationPool.cs)
 
 Opt-in, fixed-capacity, allocation-free (after construction) coordinator for limited-concurrency agent actions against targets. Enforces per-target capacity, unique-agent-per-target reservations, deterministic [`SimulationTime`](/reference/smoke-core/simulationtime/) expiration, generational handle validation, and bounded memory without encoding attack selection, priority classes, or game-specific combat rules.
 

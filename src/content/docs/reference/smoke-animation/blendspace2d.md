@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/BlendSpace2D.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/BlendSpace2D.cs)
 
 Bilinear 2D blend space over rectilinear [`BlendSpace2D.XPositions`](/reference/smoke-animation/blendspace2d/) and [`BlendSpace2D.YPositions`](/reference/smoke-animation/blendspace2d/) axes, writing row-major weights (`yIndex * XCount + xIndex`) without allocating.
 

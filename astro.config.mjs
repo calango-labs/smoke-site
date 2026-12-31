@@ -2,16 +2,18 @@ import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
-import { base, engineRepo, samplesRepo, site } from './site.config.mjs';
+import { base, engineRepo, engineSource, samplesRepo, site } from './site.config.mjs';
 
-// Pages link to each other as /guides/input/. Add the base path when they are rendered.
+// Pages link to each other as /guides/input/ and to engine files as /source/<file>. Complete both when they are rendered.
 const baseLinks = {
   name: 'base-links',
   element: {
     filter: ['a'],
     visit(node, context) {
       const href = node.properties?.href;
-      if (typeof href === 'string' && /^\/(?!\/)/.test(href) && !href.startsWith(`${base}/`))
+      if (typeof href === 'string' && href.startsWith('/source/'))
+        context.setProperty(node, 'href', engineSource + href.slice(8));
+      else if (typeof href === 'string' && /^\/(?!\/)/.test(href) && !href.startsWith(`${base}/`))
         context.setProperty(node, 'href', base + href);
     },
   },

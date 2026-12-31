@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Persistence/DeltaSaveArchive.cs)
+Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Persistence/DeltaSaveArchive.cs)
 
 Zstandard-compressed incremental save frame (`SMKD` v1) writing only dirty [`IDeltaSaveParticipant`](/reference/smoke-persistence/ideltasaveparticipant/) sections while safely skipping unknown sections on load.
 

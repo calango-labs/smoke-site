@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/PoseLayerPipeline.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/PoseLayerPipeline.cs)
 
 Load-time compiled pose layer schedule that rejects ambiguous joint writers at the same stage and priority, precomputes the final owner per joint, and applies masked or full-body layers with zero allocations.
 

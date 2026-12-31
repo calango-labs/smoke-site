@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/SurfaceWetness.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/SurfaceWetness.cs)
 
 How wet the world's surfaces are. Exposed surfaces darken and turn glossy with [`ViewportSurfaceWetness.Wetness`](/reference/smoke-graphics-abstractions/viewportsurfacewetness/); flat ground gathers patches of standing water with [`ViewportSurfaceWetness.Puddles`](/reference/smoke-graphics-abstractions/viewportsurfacewetness/), rippled by falling drops with [`ViewportSurfaceWetness.Rain`](/reference/smoke-graphics-abstractions/viewportsurfacewetness/), 0 to 1. Surfaces under cover stay dry, where a [`RainOcclusionLayout`](/reference/smoke-graphics-abstractions/rainocclusionlayout/) map is set. The default value keeps every surface dry.
 

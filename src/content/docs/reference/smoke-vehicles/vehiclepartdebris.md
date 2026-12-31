@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Vehicles`](/reference/smoke-vehicles/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Vehicles/VehiclePartDebris.cs)
+Namespace [`Smoke.Vehicles`](/reference/smoke-vehicles/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Vehicles/VehiclePartDebris.cs)
 
 Turns a newly detached physical part into a pooled body at the caller's authored pivot.
 

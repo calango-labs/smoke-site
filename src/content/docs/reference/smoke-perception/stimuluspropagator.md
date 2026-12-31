@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Perception`](/reference/smoke-perception/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Perception/StimulusPropagator.cs)
+Namespace [`Smoke.Perception`](/reference/smoke-perception/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Perception/StimulusPropagator.cs)
 
 Opt-in, allocation-free (once warmed) stimulus propagator that reuses [`SpatialCellGrid`](/reference/smoke-perception/spatialcellgrid/) to filter observers spatially before running consumer-supplied attenuation/obstruction queries. Deduplicates multiple deliveries of the same `(ObserverIndex, EventId)` at the same simulation time. Call ResetDeduplication to start another batch at that time. Requires no audio, physics, or rendering subsystem.
 

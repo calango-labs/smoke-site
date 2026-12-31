@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/LocomotionOverlayLayering.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/LocomotionOverlayLayering.cs)
 
 Layers a one-handed carry pose (a melee weapon, a tool) over walk and run cycles, per joint, the way overlay systems such as Unreal's Advanced Locomotion System do: the overlay's torso offset is added to locomotion, the free arm keeps the locomotion swing, and the carrying arm holds the overlay pose while taking part of the locomotion arm's secondary motion. Secondary motion is the locomotion rotation relative to its running average, so only the stride's swing is added, whatever gait or clip plays. Overriding the upper body with a static pose instead leaves it frozen on top of moving legs.
 

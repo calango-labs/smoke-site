@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Navigation/ContextualTraversal.cs)
+Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](/source/src/Smoke.Navigation/ContextualTraversal.cs)
 
 Pure-navigation contextual route planner that combines walkable [`NavMeshQuery`](/reference/smoke-navigation/navmeshquery/) segments with directional, capability-gated [`ContextualTraversalLink`](/reference/smoke-navigation/contextualtraversallink/) connections. Gameplay actions, reservations, and state machines stay in the consumer.
 

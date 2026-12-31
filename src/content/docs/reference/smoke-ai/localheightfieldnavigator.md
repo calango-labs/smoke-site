@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.AI`](/reference/smoke-ai/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/AI/LocalHeightfieldNavigator.cs)
+Namespace [`Smoke.AI`](/reference/smoke-ai/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/AI/LocalHeightfieldNavigator.cs)
 
 Allocation-free, AOT-safe local heightfield navigator backed by [`HeightfieldSearch`](/reference/smoke-navigation/heightfieldsearch/). Supports static box/thin-barrier obstacles and dynamic cell blocking without coupling to any specific biome or layout.
 

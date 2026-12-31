@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/FootAnchorController.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/FootAnchorController.cs)
 
 Allocation-free bipedal foot anchor state machine that pins planted feet to world or moving supports, blends out smoothly on contact exit, and releases cleanly on airborne, teleport, pivot, or unreachable drift.
 

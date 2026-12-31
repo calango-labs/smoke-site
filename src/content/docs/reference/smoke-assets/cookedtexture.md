@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Assets/CookedTexture.Bc7.cs)
+Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](/source/src/Smoke.Assets/CookedTexture.Bc7.cs)
 
 AOT-friendly cooked binary texture asset (.smkt) holding pre-decoded RGBA8 pixels and optional pre-generated mip levels. Eliminates runtime PNG/JPEG CPU decoding when loading cooked outdoor assets. Format v2 compresses the mip payload with .NET 11 native Zstandard (`ZstandardEncoder` / `ZstandardDecoder`); v1 raw payloads remain supported on read.
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/PoseDeadBlender.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/PoseDeadBlender.cs)
 
 Allocation-free Dead Blending transition blender (Daniel Holden, 2023). Captures only the outgoing pose and its finite-difference velocity at the cut, extrapolates it forward with exponential velocity decay, and crossfades smoothly into the incoming destination pose without needing to rewind or re-sample the destination clip.
 

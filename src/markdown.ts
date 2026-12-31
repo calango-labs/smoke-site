@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { base, site } from '../site.config.mjs';
+import { base, engineSource, site } from '../site.config.mjs';
 
 type Page = CollectionEntry<'docs'>;
 const sections = ['start', 'guides', 'engine', 'reference'];
@@ -17,7 +17,7 @@ export async function guides(section?: string) {
 
 /** The page source with links that work outside the site. Links to other pages point to their Markdown version. */
 export function toMarkdown(page: Page) {
-  const body = (page.body ?? '').replace(/\]\((\/[^)#]*)(#[^)]*)?\)/g, (_, path: string, hash = '') =>
+  const body = (page.body ?? '').replaceAll('](/source/', `](${engineSource}`).replace(/\]\((\/[^)#]*)(#[^)]*)?\)/g, (_, path: string, hash = '') =>
     `](${site}${base}${path.length > 1 && path.endsWith('/') ? `${path.slice(0, -1)}.md` : path}${hash})`);
   return `# ${page.data.title}\n\n${page.data.description ? `> ${page.data.description}\n\n` : ''}${body.trim()}\n`;
 }

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.UI`](/reference/smoke-ui/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/UI/UITheme.cs)
+Namespace [`Smoke.UI`](/reference/smoke-ui/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/UI/UITheme.cs)
 
 Extensible visual theme consumed by [`UICanvas`](/reference/smoke-ui/uicanvas/). Games can subclass or configure an instance and register it in [`GameServiceRegistry`](/reference/smoke-hosting/gameserviceregistry/).
 

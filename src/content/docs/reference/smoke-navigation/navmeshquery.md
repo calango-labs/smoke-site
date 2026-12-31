@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Navigation/NavMeshQuery.cs)
+Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](/source/src/Smoke.Navigation/NavMeshQuery.cs)
 
 Reusable, allocation-conscious 3D NavMesh query workspace wrapping `Detour.DtNavMeshQuery` with pre-allocated scratch buffers for corridors, straight paths, filters, and deterministic RNG. Intended for single-thread / per-simulation-owner usage.
 

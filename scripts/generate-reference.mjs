@@ -111,7 +111,7 @@ function typePage({ type, members }) {
     '---', `title: ${JSON.stringify(type.name)}`,
     `description: ${JSON.stringify(firstSentence(summary) || `Public ${kind} in ${type.namespace}.`)}`,
     'editUrl: false', 'prev: false', 'next: false', '---', '',
-    `Namespace [\`${type.namespace}\`](/reference/${slug(type.namespace)}/), assembly \`${type.assemblies[0]}\`${type.source?.href ? `, [source](${type.source.href})` : ''}`,
+    `Namespace [\`${type.namespace}\`](/reference/${slug(type.namespace)}/), assembly \`${type.assemblies[0]}\`${type.source?.href ? `, [source](${type.source.href.replace(/^.*?\/blob\/.*?\/src\//, '/source/src/')})` : ''}`,
   ];
   if (type.summary) lines.push('', prose(type.summary));
   lines.push('', code(type.syntax.content));

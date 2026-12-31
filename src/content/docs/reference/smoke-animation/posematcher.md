@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/PoseMatcher.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/PoseMatcher.cs)
 
 Stateless, allocation-free pose comparison and best-candidate selection for recovery pose matching. Operates on root-relative local poses with optional [`BoneMask`](/reference/smoke-animation/bonemask/) weighting and deterministic tie-breaking.
 

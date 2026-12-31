@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Runtime`](/reference/smoke-runtime/), assembly `Smoke.Runtime`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Runtime/RuntimeOverlayCanvas.cs)
+Namespace [`Smoke.Runtime`](/reference/smoke-runtime/), assembly `Smoke.Runtime`, [source](/source/src/Smoke.Runtime/RuntimeOverlayCanvas.cs)
 
 Zero-allocation reusable 2D overlay builder backed by pre-allocated [`ViewportOverlayRectangle`](/reference/smoke-graphics-abstractions/viewportoverlayrectangle/) storage and a scratch character buffer for runtime HUD and prompt rendering.
 

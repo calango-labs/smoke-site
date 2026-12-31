@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Persistence/ModularSaveArchive.cs)
+Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Persistence/ModularSaveArchive.cs)
 
 Extensible, section-framed binary save archive (EF Core provider style). Each [`ISaveParticipant`](/reference/smoke-persistence/isaveparticipant/) writes and reads its own length-prefixed, versioned section so adding, removing, or replacing subsystems never corrupts unrelated save data. Archive v2 compresses the payload stream with .NET 11 native Zstandard (`ZstandardStream`); v1 uncompressed archives remain supported on load.
 

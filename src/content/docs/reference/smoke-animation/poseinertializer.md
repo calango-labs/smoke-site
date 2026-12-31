@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/PoseInertializer.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/PoseInertializer.cs)
 
 Inertialization: hides a pose discontinuity (a state change, a cut to another clip) by adding the difference between the old and the new pose on top of the new one and letting that difference die away along a quintic that starts with the old pose's own velocity and ends at rest. The first frame after [`PoseInertializer.Begin`](/reference/smoke-animation/poseinertializer/) equals the old pose; the new pose then takes over without a blend that would drag two animations through each other (no foot sliding from a crossfade, no pop). The new pose keeps playing underneath at full speed.
 

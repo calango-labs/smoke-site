@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Core/SimulationEventScheduler.cs)
+Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](/source/src/Smoke.Core/SimulationEventScheduler.cs)
 
 Deterministic, allocation-free (once warmed) event scheduler operating on [`SimulationTime`](/reference/smoke-core/simulationtime/). Ties at the same deadline are broken stably by ascending [`SimulationEventId`](/reference/smoke-core/simulationeventid/). Stores caller-defined data payloads without delegates so pending deadlines and IDs can be restored directly.
 

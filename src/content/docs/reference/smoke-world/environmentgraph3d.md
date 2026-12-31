@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/EnvironmentGraph3D.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/EnvironmentGraph3D.cs)
 
 Opt-in 3D environment volume and mutable passage graph. Resolves 3D points against overlapping volumes with deterministic priority and explicit exterior fallback, evaluates cyclic connectivity using consumer-defined per-channel passage transmission rules (so vision, sound, and navigation remain independent), and invalidates cached results when passages change or regions are removed without rebuilding the entire world. Owned by a single simulation thread.
 

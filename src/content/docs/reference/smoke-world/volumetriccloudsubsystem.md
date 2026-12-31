@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/VolumetricCloudWeather.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/VolumetricCloudWeather.cs)
 
 Draws the volumetric cloud layer when [`VolumetricCloudSubsystem.Visible`](/reference/smoke-world/volumetriccloudsubsystem/), with the coverage of the regime over the camera and the drift of the surface wind, and a dense cloud builds over each rain cell. Lightning lights the cloud of its cell from inside. The noise is loaded the first time the layer is shown, so a game that never shows it never reads it. This subsystem owns the renderer's cloud effectors and cloud lights, and lights the clouds with the scene light, never weaker than [`VolumetricCloudSkyProfile.LeastLight`](/reference/smoke-world/volumetriccloudskyprofile/). Renderers without [`IVolumetricCloudRenderer`](/reference/smoke-graphics-abstractions/ivolumetriccloudrenderer/) are left alone.
 

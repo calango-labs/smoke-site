@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.UI`](/reference/smoke-ui/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/UI/UICanvas.Widgets.cs)
+Namespace [`Smoke.UI`](/reference/smoke-ui/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/UI/UICanvas.Widgets.cs)
 
 Allocation-free immediate-mode UI drawing facade over [`UIDrawList`](/reference/smoke-graphics-abstractions/uidrawlist/), [`MsdfFontAtlasSet`](/reference/smoke-graphics-abstractions/msdffontatlasset/), and [`UITheme`](/reference/smoke-ui/uitheme/).
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Camera`](/reference/smoke-camera/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Camera/VehicleChaseCamera.cs)
+Namespace [`Smoke.Camera`](/reference/smoke-camera/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Camera/VehicleChaseCamera.cs)
 
 Third-person chase framing for driving, following the conventions of open-world driving games: the camera looks at a point ahead of the vehicle rather than at the vehicle, so the vehicle sits in the lower part of the screen and the road ahead stays visible; the look-ahead, boom length and field of view grow with speed to show more road and convey speed; and driving keeps its own pitch range, which never looks up from road level and recentres when the player stops steering the camera.
 

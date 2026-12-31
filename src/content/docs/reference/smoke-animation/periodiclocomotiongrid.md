@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/PeriodicLocomotionGrid.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/PeriodicLocomotionGrid.cs)
 
 Periodic polar locomotion blend space (angle in degrees \[-180, 180\] x speed in m/s). Duplicates the +/-180 deg backward seam column so wrapping across backward angles never bleeds through Idle.
 

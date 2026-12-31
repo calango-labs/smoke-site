@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Characters/SkinnedMeshBodyMasker.cs)
+Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Characters/SkinnedMeshBodyMasker.cs)
 
 Prunes triangles from a skinned body mesh whose vertices fall inside a garment's opaque UV body mask, eliminating hidden overdraw and sleeve/collar poke-through (Mutable-style body masking).
 

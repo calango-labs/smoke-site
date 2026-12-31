@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/WaterWaveField.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/WaterWaveField.cs)
 
 Wind-driven swell above a water level: four travelling sine waves, deterministic in position and time, with an analytic slope. Callers add [`WaterWaveField.Height`](/reference/smoke-world/waterwavefield/) to the baked [`WaterDepthGrid.Level`](/reference/smoke-world/waterdepthgrid/) so swimming, buoyancy and splashes follow the same surface. Allocation-free and independent of rendering.
 

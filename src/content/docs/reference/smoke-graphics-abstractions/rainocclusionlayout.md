@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/SurfaceWetness.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/SurfaceWetness.cs)
 
 Layout of the rain occlusion map: the height in world metres of the highest static surface over each cell of a square window around the camera. A surface below the height of its cell is under cover. Cells are addressed by their world cell coordinates wrapped to the resolution, so the window moves with the camera by rewriting only the cells it uncovers.
 

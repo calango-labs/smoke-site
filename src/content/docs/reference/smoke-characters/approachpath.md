@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Characters/VehicleApproachRoute.cs)
+Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Characters/VehicleApproachRoute.cs)
 
 The walk to the driver door: up to four points (start, at most two corners of the vehicle, the door spot), so a player on the far side walks around the vehicle instead of through it. A value type for the zero-allocation frame loop.
 

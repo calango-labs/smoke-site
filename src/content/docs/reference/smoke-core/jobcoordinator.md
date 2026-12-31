@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Core/JobCoordinator.cs)
+Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](/source/src/Smoke.Core/JobCoordinator.cs)
 
 Lightweight, zero-allocation fixed-worker thread pool shared across Engine subsystems (physics, animation pose evaluation, culling, and AI). Worker index 0 is always the calling thread.
 

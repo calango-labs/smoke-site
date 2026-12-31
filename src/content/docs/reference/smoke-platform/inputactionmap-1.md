@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Platform`](/reference/smoke-platform/), assembly `Smoke.Platform`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Platform/InputActionMap.cs)
+Namespace [`Smoke.Platform`](/reference/smoke-platform/), assembly `Smoke.Platform`, [source](/source/src/Smoke.Platform/InputActionMap.cs)
 
 Allocation-free action map binding keyboard, mouse button, gamepad button, and gamepad axis inputs to typed `TAction` actions with multi-binding support, runtime remapping, 1D/2D unit-disk queries, and focus-loss clearing.
 

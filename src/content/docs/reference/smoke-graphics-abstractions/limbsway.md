@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Graphics.Abstractions/LimbSway.cs)
+Namespace [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/), assembly `Smoke.Graphics.Abstractions`, [source](/source/src/Smoke.Graphics.Abstractions/LimbSway.cs)
 
 The per-vertex number that lets `viewport.vert` sway each limb of a plant on its own: 64 + 32 \* flex (0..60) + limb (0..31). Flex grows from the trunk to the twigs. Every vertex of a limb, its twigs and its leaves shares the limb number.
 

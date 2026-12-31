@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/SyncGroupClock.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/SyncGroupClock.cs)
 
 Allocation-free Distance Matching helpers (UE5 GASP pattern) that map physical start/stop distances to clip local times using offline progression curves in [`ClipMotionMetadata`](/reference/smoke-animation/clipmotionmetadata/).
 

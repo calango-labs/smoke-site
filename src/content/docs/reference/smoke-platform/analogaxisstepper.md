@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Platform`](/reference/smoke-platform/), assembly `Smoke.Platform`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Platform/InputHelpers.cs)
+Namespace [`Smoke.Platform`](/reference/smoke-platform/), assembly `Smoke.Platform`, [source](/source/src/Smoke.Platform/InputHelpers.cs)
 
 Zero-allocation 2D analog stick/axis stepper that converts sustained deflection into discrete grid/menu steps with an initial edge and a configurable repeat interval. Uses UI-grid Y-down convention for `stepY`: positive stick Y (+1 up) yields `stepY = -1`.
 

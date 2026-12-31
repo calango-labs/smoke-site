@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Core/InterpolatedPosition.cs)
+Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](/source/src/Smoke.Core/InterpolatedPosition.cs)
 
 Keeps the positions of one simulated body after its last two fixed steps and blends them for presentation with [`SimulationFrameStep.InterpolationAlpha`](/reference/smoke-core/simulationframestep/). The simulation stays authoritative: callers read the blended value only to draw, never to decide gameplay. The presented position trails the simulation by at most one step.
 

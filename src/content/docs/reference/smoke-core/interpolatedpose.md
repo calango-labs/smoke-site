@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Core/InterpolatedPose.cs)
+Namespace [`Smoke.Core`](/reference/smoke-core/), assembly `Smoke.Core`, [source](/source/src/Smoke.Core/InterpolatedPose.cs)
 
 Position and orientation of one simulated body after its last two fixed steps, blended for presentation with [`SimulationFrameStep.InterpolationAlpha`](/reference/smoke-core/simulationframestep/): `Lerp` for the position and `Slerp` for the orientation. Like [`InterpolatedPosition`](/reference/smoke-core/interpolatedposition/), it only feeds drawing; gameplay keeps reading the simulated pose.
 

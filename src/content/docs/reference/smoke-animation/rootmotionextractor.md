@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/RootMotionExtractor.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/RootMotionExtractor.cs)
 
 Allocation-free root motion extractor for locomotion, vaulting, and melee lunge clips. Provides both legacy authored-space interval sampling ([`RootMotionExtractor.SampleDelta`](/reference/smoke-animation/rootmotionextractor/)) and relative multi-cycle advance extraction ([`RootMotionExtractor.SampleRelativeAdvance`](/reference/smoke-animation/rootmotionextractor/)).
 

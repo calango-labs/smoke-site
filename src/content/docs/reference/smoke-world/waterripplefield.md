@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/WaterRippleField.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/WaterRippleField.cs)
 
 Waves and foam that bodies leave on the water: a height field solved with the wave equation in a window that follows a point, usually the player. Moving bodies push water up ahead of them and pull it down behind, so wakes spread, cross and fade on their own. Waves die out at the edge of the window. Presentation only: it does not move bodies.
 

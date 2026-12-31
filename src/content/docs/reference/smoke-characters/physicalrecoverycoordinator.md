@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Characters/PhysicalRecoveryCoordinator.cs)
+Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Characters/PhysicalRecoveryCoordinator.cs)
 
 Opt-in, allocation-free coordinator for safe handoff of movement authority between an [`ArticulatedBodyRig`](/reference/smoke-physics/articulatedbodyrig/) and a [`CharacterController`](/reference/smoke-physics/charactercontroller/). Leaves all gameplay decisions (when to fall, when to recover, which clip to play) to the consumer while ensuring invalid spaces never teleport or prematurely re-enable the controller.
 

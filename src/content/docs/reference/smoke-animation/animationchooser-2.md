@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/AnimationChooser.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/AnimationChooser.cs)
 
 Declarative, statically typed, zero-allocation chooser table inspired by Unreal Engine 5 Chooser Tables. Compiles rules sorted by descending priority at construction and reports the exact winning rule for diagnostics.
 

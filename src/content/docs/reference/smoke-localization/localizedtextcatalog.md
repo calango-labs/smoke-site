@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Localization`](/reference/smoke-localization/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Localization/LocalizedTextCatalog.cs)
+Namespace [`Smoke.Localization`](/reference/smoke-localization/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Localization/LocalizedTextCatalog.cs)
 
 Immutable indexed translations. Games provide locale order, key order and fallback.
 

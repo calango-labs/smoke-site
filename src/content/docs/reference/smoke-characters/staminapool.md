@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Characters/StaminaPool.cs)
+Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Characters/StaminaPool.cs)
 
 Allocation-free stamina budget with recovery delay and exhaustion hysteresis (remains exhausted until stamina recovers to at least the configured fraction of [`StaminaPool.Max`](/reference/smoke-characters/staminapool/)).
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/SimulationCadenceLod.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/SimulationCadenceLod.cs)
 
 Opt-in, portable, zero-allocation-per-step simulation cadence scheduler driven by consumer-supplied relevance. Consumes [`SimulationTimeline.CurrentTime`](/reference/smoke-core/simulationtimeline/) and [`SimulationTimeline.IsPaused`](/reference/smoke-core/simulationtimeline/) without advancing or mutating the timeline. Owned by a single simulation thread.
 

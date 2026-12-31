@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/FootContactAnalysis.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/FootContactAnalysis.cs)
 
 Allocation-free foot contact tracker using height hysteresis (15 mm enter, 30 mm exit, 50 ms hold) and region-aware re-anchoring so normal heel-to-toe roll is reported in [`FootContactSample.RollDegrees`](/reference/smoke-animation/footcontactsample/) rather than horizontal [`FootContactSample.DriftMm`](/reference/smoke-animation/footcontactsample/).
 

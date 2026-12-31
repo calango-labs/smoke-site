@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Physics`](/reference/smoke-physics/), assembly `Smoke.Physics`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Physics/VehicleController.cs)
+Namespace [`Smoke.Physics`](/reference/smoke-physics/), assembly `Smoke.Physics`, [source](/source/src/Smoke.Physics/VehicleController.cs)
 
 Allocation-free raycast suspension vehicle controller running on [`PhysicsWorld`](/reference/smoke-physics/physicsworld/) (BepuPhysics v2). Supports spring-damper suspension, Ackermann-style front steering, AWD drive/braking, handbrake, and surface grip scaling. A [`VehicleWheelLayout.TwoWheel`](/reference/smoke-physics/vehiclewheellayout/) chassis rides on one wheel per axle and a roll stabiliser holds it upright.
 

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke`](/reference/smoke/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/SaveCoordinator.cs)
+Namespace [`Smoke`](/reference/smoke/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/SaveCoordinator.cs)
 
 Coordinates ordered off-thread save writes to a single exclusively owned file path. At most one save may be in progress and one pending; older monotonic sequence numbers are rejected.
 

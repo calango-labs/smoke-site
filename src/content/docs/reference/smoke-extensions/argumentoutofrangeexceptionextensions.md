@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Extensions`](/reference/smoke-extensions/), assembly `Smoke.Extensions`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Extensions/ArgumentOutOfRangeExceptionExtensions.cs)
+Namespace [`Smoke.Extensions`](/reference/smoke-extensions/), assembly `Smoke.Extensions`, [source](/source/src/Smoke.Extensions/ArgumentOutOfRangeExceptionExtensions.cs)
 
 Argument validation for finite floating-point values, vectors, quaternions, and matrices.
 

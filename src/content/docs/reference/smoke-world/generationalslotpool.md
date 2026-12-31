@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/World/GenerationalSlotPool.cs)
+Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/GenerationalSlotPool.cs)
 
 Fixed-capacity, zero-allocation generational slot pool with dense active-index iteration. Decouples logical entity/agent handles from dense SoA storage indices without requiring a full ECS.
 

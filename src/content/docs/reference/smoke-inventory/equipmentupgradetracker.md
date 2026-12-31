@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Inventory`](/reference/smoke-inventory/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Inventory/EquipmentUpgrades.cs)
+Namespace [`Smoke.Inventory`](/reference/smoke-inventory/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Inventory/EquipmentUpgrades.cs)
 
 Tracks permanent upgrade levels over an [`UpgradeGraph`](/reference/smoke-inventory/upgradegraph/), coordinates preview + commit with balance revalidation and [`ModularEquipmentAssembly`](/reference/smoke-inventory/modularequipmentassembly/) integration, and serializes by stable IDs.
 

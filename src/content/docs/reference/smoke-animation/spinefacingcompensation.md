@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.Animation/SpineFacingCompensation.cs)
+Namespace [`Smoke.Animation`](/reference/smoke-animation/), assembly `Smoke.Animation`, [source](/source/src/Smoke.Animation/SpineFacingCompensation.cs)
 
 Keeps the chest facing the character's heading while the hips follow a locomotion clip that turns the body toward the movement, the spine half of Unreal's Orientation Warping. Directional "strafe" clips that turn the pelvis toward the step (90° for a side step in common packs) also turn the chest, and a weapon held at the chest then points away from the aim. The compensation measures the chest's yaw away from its rest facing and twists the spine bones back, tapered so the bones nearest the chest take most of the turn.
 

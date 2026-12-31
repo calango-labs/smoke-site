@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Inventory`](/reference/smoke-inventory/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Inventory/ModularEquipment.cs)
+Namespace [`Smoke.Inventory`](/reference/smoke-inventory/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Inventory/ModularEquipment.cs)
 
 Per-instance modular equipment state over an immutable [`EquipmentCatalog`](/reference/smoke-inventory/equipmentcatalog/). Composes [`AttributeModifierSet`](/reference/smoke-simulation/attributemodifierset/) for deterministic, drift-free attribute resolution and supports non-mutating previews, transactional install/swap/remove, chained 3D attachment transforms, permanent upgrade modifier integration, and checkpoint serialization by stable IDs.
 

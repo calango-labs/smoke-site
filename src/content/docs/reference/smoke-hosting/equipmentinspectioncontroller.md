@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](https://github.com/calango-labs/smoke-engine/blob/873d5f4045c0865ac665d82b7194b9f69c0bae4a/src/Smoke.GameFramework/Hosting/EquipmentInspectionController.cs)
+Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Hosting/EquipmentInspectionController.cs)
 
 Opt-in 3D equipment inspection camera and isolated preview scene controller. Uses semantic orbit/zoom/select inputs, fits framing to target bounds, allocates exclusive preview batches only while open, enforces renderer ownership on close, and never mutates the main gameplay camera or main scene batches.
 
