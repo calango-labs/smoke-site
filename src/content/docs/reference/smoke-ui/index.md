@@ -1,0 +1,72 @@
+---
+title: Smoke.UI
+description: "Public types in Smoke.UI: 63."
+editUrl: false
+tableOfContents: false
+prev: false
+next: false
+---
+
+- [`BannerTracker`](/reference/smoke-ui/bannertracker/) (class): Allocation-free fixed-slot registry of transient HUD banner timers and integer payloads fed directly or via BannerNoticeEvent on GameEventBus.
+- [`BannerTrackerHostBuilderExtensions`](/reference/smoke-ui/bannertrackerhostbuilderextensions/) (class): Builder extensions for registering BannerTracker and its subsystem.
+- [`BannerTrackerSubsystem`](/reference/smoke-ui/bannertrackersubsystem/) (class): Advances active BannerTracker timers during update and applies any BannerNoticeEvent published during fixed or variable update before the frame ends.
+- [`DirectionalSlots`](/reference/smoke-ui/directionalslots/) (class): Positions four slots in top, right, bottom, left order.
+- [`FpsOverlayWidget`](/reference/smoke-ui/fpsoverlaywidget/) (class): Reusable top-right FPS and frame-time HUD widget backed by FpsMetricsSubsystem.
+- [`GridCellLayout`](/reference/smoke-ui/gridcelllayout/) (struct): Square-cell grid geometry using an inclusive outer edge for pointer selection.
+- [`HudWidgetHostBuilderExtensions`](/reference/smoke-ui/hudwidgethostbuilderextensions/) (class): Builder extensions for registering IHudWidget contributors.
+- [`IHudWidget`](/reference/smoke-ui/ihudwidget/) (interface): Open extension point for contributing custom HUD overlays/widgets rendered onto UICanvas without modifying the host HUD renderer or frame data structs.
+- [`IOverlayActivation<TCommands>`](/reference/smoke-ui/ioverlayactivation-1/) (interface): Provides the activation rules of an overlay for a semantic command frame.
+- [`IOverlayBackdropSource`](/reference/smoke-ui/ioverlaybackdropsource/) (interface): Reports whether an active overlay or modal menu wants blurred background dimming.
+- [`MapPointerCommand`](/reference/smoke-ui/mappointercommand/) (struct)
+- [`MapPointerCommandKind`](/reference/smoke-ui/mappointercommandkind/) (enum)
+- [`MapScale`](/reference/smoke-ui/mapscale/) (class): Chooses the largest configured scale length that fits the available width.
+- [`MapView`](/reference/smoke-ui/mapview/) (struct)
+- [`OverlayActivation`](/reference/smoke-ui/overlayactivation/) (class)
+- [`OverlayBackdropHostBuilderExtensions`](/reference/smoke-ui/overlaybackdrophostbuilderextensions/) (class): Builder extensions for adding OverlayBackdropSubsystem.
+- [`OverlayBackdropSubsystem`](/reference/smoke-ui/overlaybackdropsubsystem/) (class): Smoothly fades IRenderSettings.BackdropBlur during GameHost.RenderFrame based on the registered IOverlayBackdropSource.
+- [`ScalarTrend`](/reference/smoke-ui/scalartrend/) (struct): Smoothed rate of change per minute from simulation samples.
+- [`SelectionNavigation`](/reference/smoke-ui/selectionnavigation/) (class)
+- [`TimedVisibility`](/reference/smoke-ui/timedvisibility/) (struct): Tracks a transient UI element and its fade near expiration.
+- [`UIAlign`](/reference/smoke-ui/uialign/) (enum)
+- [`UIAnchor`](/reference/smoke-ui/uianchor/) (enum)
+- [`UIButton`](/reference/smoke-ui/uibutton/) (struct)
+- [`UIButtonStyle`](/reference/smoke-ui/uibuttonstyle/) (class)
+- [`UICanvas`](/reference/smoke-ui/uicanvas/) (struct): Allocation-free immediate-mode UI drawing facade over UIDrawList, MsdfFontAtlasSet, and UITheme.
+- [`UIElement`](/reference/smoke-ui/uielement/) (struct)
+- [`UIGridLayout`](/reference/smoke-ui/uigridlayout/) (struct): Uniform cell grid layout with shared geometry for rendering and pointer hit-testing.
+- [`UIGridPalette`](/reference/smoke-ui/uigridpalette/) (struct): Reusable visual palette for spatial grid inventories and container transfer screens, derived from UITheme.
+- [`UIGroup`](/reference/smoke-ui/uigroup/) (struct)
+- [`UIHorizontalAlign`](/reference/smoke-ui/uihorizontalalign/) (enum)
+- [`UIImage`](/reference/smoke-ui/uiimage/) (class)
+- [`UIKeyHint`](/reference/smoke-ui/uikeyhint/) (struct): A measured key cap followed by a description.
+- [`UIKeyHintStyle`](/reference/smoke-ui/uikeyhintstyle/) (class)
+- [`UILabel`](/reference/smoke-ui/uilabel/) (struct)
+- [`UIListView`](/reference/smoke-ui/uilistview/) (class)
+- [`UIPanel`](/reference/smoke-ui/uipanel/) (struct)
+- [`UIPanelStyle`](/reference/smoke-ui/uipanelstyle/) (class)
+- [`UIPresentationCache<TKey>`](/reference/smoke-ui/uipresentationcache-1/) (struct): Tracks the key associated with the last successfully submitted UI.
+- [`UIProfilerOverlayWidget`](/reference/smoke-ui/uiprofileroverlaywidget/) (class): Reusable, zero-allocation live engine profiler overlay displaying CPU FPS/ms, draw calls/triangles, GPU pass timings, and retained VRAM/managed heap usage.
+- [`UIProgressBar`](/reference/smoke-ui/uiprogressbar/) (class)
+- [`UIRect`](/reference/smoke-ui/uirect/) (struct): Axis-aligned 2D rectangle in virtual HUD pixels shared by layout, drawing, and hit-testing.
+- [`UIScreen`](/reference/smoke-ui/uiscreen/) (class): Retained menu.
+- [`UIScrollView`](/reference/smoke-ui/uiscrollview/) (class): Scroll in complete rows.
+- [`UIScrollViewport`](/reference/smoke-ui/uiscrollviewport/) (struct): Zero-allocation vertical scroll viewport state with clamped offsets, item visibility scrolling, and scrollbar thumb geometry computation.
+- [`UISpanWriter`](/reference/smoke-ui/uispanwriter/) (struct): Allocation-free character buffer builder for HUD readouts, counters, and localized labels.
+- [`UISprite`](/reference/smoke-ui/uisprite/) (class): Aspect-preserving sprite fit within a UI box.
+- [`UISurface`](/reference/smoke-ui/uisurface/) (class)
+- [`UITab`](/reference/smoke-ui/uitab/) (struct): A tab is selected independently of keyboard focus in the page content.
+- [`UITabStyle`](/reference/smoke-ui/uitabstyle/) (class)
+- [`UITextBox`](/reference/smoke-ui/uitextbox/) (class)
+- [`UITextInputBuffer`](/reference/smoke-ui/uitextinputbuffer/) (class): Fixed-capacity, zero-allocation text input editing buffer supporting cursor movement, insertion, backspace, and forward delete.
+- [`UITextLineSlice`](/reference/smoke-ui/uitextlineslice/) (struct): Zero-allocation wrapped line slice referencing a source ReadOnlySpan of characters.
+- [`UITextMetrics`](/reference/smoke-ui/uitextmetrics/) (class): Shared, allocation-free MSDF text measurement and truncation utilities.
+- [`UITextStyle`](/reference/smoke-ui/uitextstyle/) (class): Reusable dimensions in canvas units.
+- [`UITextTone`](/reference/smoke-ui/uitexttone/) (enum): Resolves the text color from the active canvas theme when drawing.
+- [`UITextWrapper`](/reference/smoke-ui/uitextwrapper/) (class): Allocation-free MSDF word wrapper splitting text into UITextLineSlice ranges.
+- [`UITheme`](/reference/smoke-ui/uitheme/) (class): Extensible visual theme consumed by UICanvas.
+- [`UIVerticalStack`](/reference/smoke-ui/uiverticalstack/) (struct): Zero-allocation vertical layout cursor that slices rows sequentially from a parent UIRect.
+- [`UIVirtualSpace`](/reference/smoke-ui/uivirtualspace/) (class): Helpers for the HUD's normalized virtual 1080-pixel-tall layout space, scaled uniformly to the swapchain.
+- [`UIWidget`](/reference/smoke-ui/uiwidget/) (class)
+- [`WorldMapNavigation`](/reference/smoke-ui/worldmapnavigation/) (class): Session navigation state shared by the full map and minimap.
+- [`WorldMapPresentation`](/reference/smoke-ui/worldmappresentation/) (struct)
+- [`WorldSpaceUIQuad`](/reference/smoke-ui/worldspaceuiquad/) (class): Headless, allocation-free per-frame controller for a 3D diegetic UI quad in world space.

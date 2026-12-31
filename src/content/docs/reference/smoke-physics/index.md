@@ -1,0 +1,83 @@
+---
+title: Smoke.Physics
+description: "Public types in Smoke.Physics: 74."
+editUrl: false
+tableOfContents: false
+prev: false
+next: false
+---
+
+- [`ArticulatedBodyDescriptor`](/reference/smoke-physics/articulatedbodydescriptor/) (struct): Immutable physical specification of a single rigid body segment in an articulated rig.
+- [`ArticulatedBodyRig`](/reference/smoke-physics/articulatedbodyrig/) (class): Generic, anatomy-agnostic articulated physics rig supporting passive ragdoll, true partial ragdoll (dynamic vs velocity-driven kinematic bodies), optional solver-native active angular servos, localized impulse application, stability queries, and clean pooling lifecycle.
+- [`ArticulatedBodyShapeKind`](/reference/smoke-physics/articulatedbodyshapekind/) (enum): Collider primitive kind for a body inside an ArticulatedRigDefinition.
+- [`ArticulatedJointDescriptor`](/reference/smoke-physics/articulatedjointdescriptor/) (struct): Immutable specification of an articulated joint connecting two bodies in an ArticulatedRigDefinition.
+- [`ArticulatedRigDefinition`](/reference/smoke-physics/articulatedrigdefinition/) (class): Immutable, anatomy-agnostic topology and physical parameters for an articulated rig (humanoid, quadruped, creature, or arbitrary mechanical/organic hierarchy of up to 64 bodies).
+- [`ArticulatedRigDiagnostics`](/reference/smoke-physics/articulatedrigdiagnostics/) (struct): On-demand diagnostic snapshot for an ArticulatedBodyRig.
+- [`BoxSweep`](/reference/smoke-physics/boxsweep/) (class): Continuous collision queries for axis-aligned boxes under linear displacement.
+- [`BoxSweepHit`](/reference/smoke-physics/boxsweephit/) (struct): The first blocking contact along a box sweep.
+- [`CharacterController`](/reference/smoke-physics/charactercontroller/) (class): A kinematic upright capsule that walks, steps, slides and falls through a PhysicsWorld.
+- [`CharacterControllerSettings`](/reference/smoke-physics/charactercontrollersettings/) (class): Shape and movement limits for a CharacterController.
+- [`CharacterInput`](/reference/smoke-physics/characterinput/) (struct): A character's movement request for one fixed step.
+- [`CharacterRecoverySpaceFailure`](/reference/smoke-physics/characterrecoveryspacefailure/) (enum): Reason why a candidate character recovery position failed spatial validation.
+- [`CharacterRecoverySpaceQuery`](/reference/smoke-physics/characterrecoveryspacequery/) (struct): Parameters for validating whether an upright character capsule can safely occupy a recovery location.
+- [`CharacterRecoverySpaceResult`](/reference/smoke-physics/characterrecoveryspaceresult/) (struct): Result of validating a candidate recovery position against the physics world.
+- [`CharacterState`](/reference/smoke-physics/characterstate/) (struct): A character's resolved state after a step.
+- [`CollisionFilter`](/reference/smoke-physics/collisionfilter/) (struct): Layer membership, collision mask, and optional self-collision exclusion group for a physics collider.
+- [`CollisionLayer`](/reference/smoke-physics/collisionlayer/) (enum): Bitmask layers used for physics contact filtering and spatial queries (raycasts, overlaps).
+- [`CookedChildShape`](/reference/smoke-physics/cookedchildshape/) (struct): A single primitive child inside a cooked CookedShapeKind.Compound shape.
+- [`CookedCollisionShape`](/reference/smoke-physics/cookedcollisionshape/) (class): Pre-cooked binary collision shape (SMCS v1) for zero-import-overhead static collider streaming.
+- [`CookedShapeKind`](/reference/smoke-physics/cookedshapekind/) (enum): Primitive or compound collision shape discriminator for CookedCollisionShape.
+- [`DeformableGrid`](/reference/smoke-physics/deformablegrid/) (class): A deformable sheet or rope built from distance constraints and spherical contact proxies.
+- [`HeightmapChunkSlice`](/reference/smoke-physics/heightmapchunkslice/) (struct): Sample window within a 16-bit heightmap covering one 250 m × 250 m chunk.
+- [`IColliderGeometryVisitor`](/reference/smoke-physics/icollidergeometryvisitor/) (interface): Receives live collision geometry on the physics thread.
+- [`ICollisionQueries`](/reference/smoke-physics/icollisionqueries/) (interface): Read-only collision probes.
+- [`IFilteredRaycastSource`](/reference/smoke-physics/ifilteredraycastsource/) (interface): Optional raycast capability that excludes multiple character proxies during closest-hit selection.
+- [`IPhysicsReadView`](/reference/smoke-physics/iphysicsreadview/) (interface): Additional observations for traversal and contacts with moving supports.
+- [`IRaycastSource`](/reference/smoke-physics/iraycastsource/) (interface): Closest-hit queries in world metres.
+- [`ISphereSweepSource`](/reference/smoke-physics/ispheresweepsource/) (interface): Optional continuous sphere sweep capability reporting full surface contact details.
+- [`InteriorAcousticProbe`](/reference/smoke-physics/interioracousticprobe/) (struct): Snapshot of roof cover, wall distances, and opening ratio around an acoustic origin.
+- [`JointServoSettings`](/reference/smoke-physics/jointservosettings/) (struct): Speed and torque ceiling parameters for an angular servo motor.
+- [`JointSpringSettings`](/reference/smoke-physics/jointspringsettings/) (struct): Spring frequency (Hz) and damping ratio controlling joint compliance.
+- [`LocalCapsuleRoute`](/reference/smoke-physics/localcapsuleroute/) (class): Short routes around solid bodies using the same capsule as locomotion.
+- [`PhysicalDriveSettings`](/reference/smoke-physics/physicaldrivesettings/) (struct): Solver-native angular servo drive parameters for active physical animation.
+- [`PhysicsAllocationTracker`](/reference/smoke-physics/physicsallocationtracker/) (class): Managed allocations on the stepping thread during the last completed collision and solve phases.
+- [`PhysicsBodyId`](/reference/smoke-physics/physicsbodyid/) (struct): Identifies a dynamic body for its lifetime in the world that created it.
+- [`PhysicsBodyInfo`](/reference/smoke-physics/physicsbodyinfo/) (struct): Read-only inspection snapshot of a single dynamic physics body without mutating simulation state.
+- [`PhysicsBodyState`](/reference/smoke-physics/physicsbodystate/) (struct)
+- [`PhysicsConstraintId`](/reference/smoke-physics/physicsconstraintid/) (struct): Generational handle identifying a solver constraint added to a PhysicsWorld.
+- [`PhysicsRayHit`](/reference/smoke-physics/physicsrayhit/) (struct)
+- [`PhysicsShapeId`](/reference/smoke-physics/physicsshapeid/) (struct): Generational handle to a reusable collision shape stored in a PhysicsWorld.
+- [`PhysicsStaticId`](/reference/smoke-physics/physicsstaticid/) (struct): Generational handle identifying a static collider added to a PhysicsWorld.
+- [`PhysicsSurfaceMaterial`](/reference/smoke-physics/physicssurfacematerial/) (enum)
+- [`PhysicsWorld`](/reference/smoke-physics/physicsworld/) (class): Owns a Bepu simulation and its memory.
+- [`PhysicsWorld.PhysicsStepController`](/reference/smoke-physics/physicsworld-physicsstepcontroller/) (class): Owns the right to integrate a borrowed world, without owning the world itself.
+- [`PhysicsWorld.RayInput`](/reference/smoke-physics/physicsworld-rayinput/) (struct): Input specification for one ray inside PhysicsWorld.RaycastBatch.
+- [`PooledDebrisController`](/reference/smoke-physics/pooleddebriscontroller/) (class): Pre-creates rigid bodies and wakes them only while a visual fragment owns a slot.
+- [`RagdollBone`](/reference/smoke-physics/ragdollbone/) (enum): Anatomical rigid-body segments of an articulated 11-bone humanoid active ragdoll.
+- [`RagdollBoneMultipliers`](/reference/smoke-physics/ragdollbonemultipliers/) (struct): Fixed-size inline buffer storing per-bone motor stiffness multipliers without heap allocations.
+- [`RagdollBonePose`](/reference/smoke-physics/ragdollbonepose/) (struct): Initial world pose and anatomical pivot for a simulated segment.
+- [`RagdollCapturePointState`](/reference/smoke-physics/ragdollcapturepointstate/) (struct): Result of evaluating the LIPM extrapolated Capture Point (XCoM) for fall/roll decisions.
+- [`RagdollLodTier`](/reference/smoke-physics/ragdolllodtier/) (enum): Physics fidelity tier for active ragdolls based on camera distance.
+- [`RagdollLyingOrientation`](/reference/smoke-physics/ragdolllyingorientation/) (enum): Resting torso orientation detected once a fallen ragdoll settles on terrain.
+- [`RagdollMotorProfile`](/reference/smoke-physics/ragdollmotorprofile/) (struct): Zero-allocation motor strength, spring compliance, and per-limb modulation parameters for an active ragdoll.
+- [`RagdollRig`](/reference/smoke-physics/ragdollrig/) (class): Articulated 11-bone humanoid active ragdoll built on BepuPhysics constraints and angular servos.
+- [`RigOrientationQuery`](/reference/smoke-physics/rigorientationquery/) (class): Stateless geometric orientation queries for any rigid body segment without assuming humanoid bone names or layout.
+- [`RigOrientationResult`](/reference/smoke-physics/rigorientationresult/) (struct): Continuous, anatomy-agnostic geometric orientation data for a reference body relative to a support/up axis.
+- [`RigStabilityMetrics`](/reference/smoke-physics/rigstabilitymetrics/) (struct): Instantaneous physical motion and sleep metrics for an articulated rig.
+- [`RigStabilityMonitor`](/reference/smoke-physics/rigstabilitymonitor/) (struct): Explicit temporal accumulator that confirms a rig remains below motion thresholds for a sustained duration before reporting stabilization, preventing single-frame false positives.
+- [`RootDriveSettings`](/reference/smoke-physics/rootdrivesettings/) (struct): Explicit, optional single-body root drive settings.
+- [`SpatialAudioOcclusion`](/reference/smoke-physics/spatialaudioocclusion/) (class): Samples physical obstruction and enclosure geometry between an audio listener and source.
+- [`StaticBoxSpec`](/reference/smoke-physics/staticboxspec/) (struct): Specification for batch-adding a stationary box collider to PhysicsWorld.
+- [`TriggerOverlapEvent`](/reference/smoke-physics/triggeroverlapevent/) (struct): Zero-allocation overlap event emitted during PhysicsWorld.Step for volumetric trigger colliders.
+- [`TriggerZoneKind`](/reference/smoke-physics/triggerzonekind/) (enum): Semantic zone classification for volumetric non-blocking physics triggers.
+- [`VehicleContact`](/reference/smoke-physics/vehiclecontact/) (struct): Closing contact sampled before the solver.
+- [`VehicleContactResistance`](/reference/smoke-physics/vehiclecontactresistance/) (enum)
+- [`VehicleController`](/reference/smoke-physics/vehiclecontroller/) (class): Allocation-free raycast suspension vehicle controller running on PhysicsWorld (BepuPhysics v2).
+- [`VehicleInput`](/reference/smoke-physics/vehicleinput/) (struct)
+- [`VehicleSettings`](/reference/smoke-physics/vehiclesettings/) (struct): Configuration parameters for a raycast suspension VehicleController.
+- [`VehicleState`](/reference/smoke-physics/vehiclestate/) (struct): Snapshot of the vehicle chassis and its wheels after a physics step (unused slots stay default).
+- [`VehicleWheelBuffer`](/reference/smoke-physics/vehiclewheelbuffer/) (struct)
+- [`VehicleWheelCondition`](/reference/smoke-physics/vehiclewheelcondition/) (struct): Normalized driver control inputs for a single vehicle physics step.
+- [`VehicleWheelLayout`](/reference/smoke-physics/vehiclewheellayout/) (enum): How many wheels carry a VehicleController chassis and where they sit.
+- [`VehicleWheelState`](/reference/smoke-physics/vehiclewheelstate/) (struct): Per-wheel suspension, contact, steering, and spin telemetry.
+- [`WorldHeightmapDescriptor`](/reference/smoke-physics/worldheightmapdescriptor/) (struct): Shared 16-bit heightmap terrain descriptor (Gaea-compatible) covering the 4 km × 4 km open world (16 × 16 chunks of 250 m × 250 m) for both Vulkan rendering and BepuPhysics v2 chunk terrain meshes.

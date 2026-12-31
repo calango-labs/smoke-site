@@ -1,0 +1,146 @@
+---
+title: Smoke.Animation
+description: "Public types in Smoke.Animation: 137."
+editUrl: false
+tableOfContents: false
+prev: false
+next: false
+---
+
+- [`AimChainSolver`](/reference/smoke-animation/aimchainsolver/) (class): Aim IK over a bone chain, in the manner of Final IK's AimIK: after the animation pose, the chain turns so an aim axis carried by an end joint (a weapon's barrel, held by the hand) points at a target.
+- [`AnatomicalPoseDiagnostics`](/reference/smoke-animation/anatomicalposediagnostics/) (struct): Per-pose anatomical excursion and capsule self-intersection diagnostics.
+- [`AnatomicalPoseInspector`](/reference/smoke-animation/anatomicalposeinspector/) (class): Allocation-free anatomical joint envelope and non-neighbor capsule self-intersection inspector.
+- [`AnimationCadenceLod`](/reference/smoke-animation/animationcadencelod/) (struct): Tracks which character and sample cadence own one cached joint palette slot.
+- [`AnimationChooser<TContext, TResult>`](/reference/smoke-animation/animationchooser-2/) (class): Declarative, statically typed, zero-allocation chooser table inspired by Unreal Engine 5 Chooser Tables.
+- [`AnimationChooserMatch<TResult>`](/reference/smoke-animation/animationchoosermatch-1/) (struct): Selection outcome reported by AnimationChooser.Evaluate, including the winning rule name for debugging.
+- [`AnimationChooserRule<TContext, TResult>`](/reference/smoke-animation/animationchooserrule-2/) (struct): One declarative rule inside AnimationChooser&lt;TContext, TResult>.
+- [`AnimationClip`](/reference/smoke-animation/animationclip/) (class): A named set of joint tracks for one skeleton.
+- [`AnimationClipMirror`](/reference/smoke-animation/animationclipmirror/) (class): Bakes a left-right mirrored copy of a clip, so one authored action (getting out of the driver door) also serves the other side (getting out of the passenger door).
+- [`AnimationConditionOp`](/reference/smoke-animation/animationconditionop/) (enum): Comparison operator evaluated by AnimationGraphTransition.
+- [`AnimationCullBounds`](/reference/smoke-animation/animationcullbounds/) (struct): Bounding sphere used by AnimationVisibilityCuller.
+- [`AnimationDetailLevel`](/reference/smoke-animation/animationdetaillevel/) (enum)
+- [`AnimationEvent`](/reference/smoke-animation/animationevent/) (struct): A named event placed at a clip-local time (e.g., footstep, melee hit frame, reload trigger).
+- [`AnimationEventTrack`](/reference/smoke-animation/animationeventtrack/) (class): Immutable sorted timeline of animation events with allocation-free interval queries.
+- [`AnimationGraphCondition`](/reference/smoke-animation/animationgraphcondition/) (struct): Single numeric parameter predicate for an AnimationStateGraph transition.
+- [`AnimationGraphState`](/reference/smoke-animation/animationgraphstate/) (struct): Named clip state inside a declarative AnimationStateGraph.
+- [`AnimationGraphTransition`](/reference/smoke-animation/animationgraphtransition/) (struct): Directed transition between two states in an AnimationStateGraph.
+- [`AnimationInterpolation`](/reference/smoke-animation/animationinterpolation/) (enum): Keyframe interpolation.
+- [`AnimationLodPolicy`](/reference/smoke-animation/animationlodpolicy/) (struct): Distance thresholds and sampling intervals for CPU animation LOD.
+- [`AnimationPath`](/reference/smoke-animation/animationpath/) (enum)
+- [`AnimationStateGraph`](/reference/smoke-animation/animationstategraph/) (class): Immutable, Native AOT-safe declarative animation state graph shared across characters.
+- [`AnimationStateGraphRuntime`](/reference/smoke-animation/animationstategraphruntime/) (class): Zero-allocation runtime instance evaluating an AnimationStateGraph with smooth crossfades.
+- [`AnimationTrack`](/reference/smoke-animation/animationtrack/) (class): Keyframes for one transform component of one joint.
+- [`AnimationVisibilityCuller`](/reference/smoke-animation/animationvisibilityculler/) (class): Zero-allocation visibility and distance pre-culler so off-screen or distant characters skip CPU pose evaluation.
+- [`BlendSpace1D`](/reference/smoke-animation/blendspace1d/) (class): Weights for entries placed along one parameter axis, such as clips placed by ground speed.
+- [`BlendSpace2D`](/reference/smoke-animation/blendspace2d/) (class): Bilinear 2D blend space over rectilinear BlendSpace2D.XPositions and BlendSpace2D.YPositions axes, writing row-major weights (yIndex \* XCount + xIndex) without allocating.
+- [`BoneMask`](/reference/smoke-animation/bonemask/) (class): Per-joint blend weights in \[0, 1\] for layered animation (e.g., upper-body aiming/melee over locomotion).
+- [`ClipMotionMetadata`](/reference/smoke-animation/clipmotionmetadata/) (class): Authored or validated offline motion metadata attached to an AnimationClip: progression curve, stride length, average velocity, and foot contact intervals.
+- [`Crossfade`](/reference/smoke-animation/crossfade/) (struct): A timed transition from one pose or blend target to another.
+- [`DistanceMatcher`](/reference/smoke-animation/distancematcher/) (class): Allocation-free Distance Matching helpers (UE5 GASP pattern) that map physical start/stop distances to clip local times using offline progression curves in ClipMotionMetadata.
+- [`FingerRelaxation`](/reference/smoke-animation/fingerrelaxation/) (class): Prepared blend toward authored rest rotations for selected finger chains.
+- [`FootAnchorController`](/reference/smoke-animation/footanchorcontroller/) (class): Allocation-free bipedal foot anchor state machine that pins planted feet to world or moving supports, blends out smoothly on contact exit, and releases cleanly on airborne, teleport, pivot, or unreachable drift.
+- [`FootAnchorInput`](/reference/smoke-animation/footanchorinput/) (struct): Per-step inputs to FootAnchorController.Step.
+- [`FootAnchorReleaseReason`](/reference/smoke-animation/footanchorreleasereason/) (enum): Diagnostic reason why a planted foot anchor was released.
+- [`FootAnchorResult`](/reference/smoke-animation/footanchorresult/) (struct): Resolved leg IK targets and anchor states produced by FootAnchorController.Step.
+- [`FootContactInterval`](/reference/smoke-animation/footcontactinterval/) (struct): Normalized phase interval \[0, 1\] during which one foot is planted on a support surface.
+- [`FootContactRegion`](/reference/smoke-animation/footcontactregion/) (enum): Active sole region during a grounded foot contact interval.
+- [`FootContactSample`](/reference/smoke-animation/footcontactsample/) (struct): Per-sample foot contact classification separating foot roll from horizontal sliding.
+- [`FootContactTracker`](/reference/smoke-animation/footcontacttracker/) (class): Allocation-free foot contact tracker using height hysteresis (15 mm enter, 30 mm exit, 50 ms hold) and region-aware re-anchoring so normal heel-to-toe roll is reported in FootContactSample.RollDegrees rather than horizontal FootContactSample.DriftMm.
+- [`FootIkChain`](/reference/smoke-animation/footikchain/) (struct): Joint indices and knee pole hint for one leg chain solved by FootIkSolver.
+- [`FootIkGroundTarget`](/reference/smoke-animation/footikgroundtarget/) (struct): Ground contact sample in character model space for one foot.
+- [`FootIkSolver`](/reference/smoke-animation/footiksolver/) (class): Allocation-free bipedal Foot IK solver built on TwoBoneIK that adjusts pelvis height and plants both feet on uneven slopes, steps, and stairs.
+- [`FootRoll`](/reference/smoke-animation/footroll/) (class): A foot rolled about the ball of its sole: the contact point stays where it is while the heel lifts, the foot yaws and rolls, and the toes stay flat on whatever they stand on.
+- [`FootSide`](/reference/smoke-animation/footside/) (enum): Bipedal foot side for contact curves and phase alignment.
+- [`FootSupportSample`](/reference/smoke-animation/footsupportsample/) (struct): World-space support sample under one foot, including optional moving-support velocity.
+- [`HandLandmarks`](/reference/smoke-animation/handlandmarks/) (struct): Joint indices of one wrist and its four finger bases.
+- [`HandPose`](/reference/smoke-animation/handpose/) (class): Blend authored finger rotations with independent masks and weights.
+- [`HumanoidBone`](/reference/smoke-animation/humanoidbone/) (enum): Humanoid landmarks, independent of the joint order in a skin.
+- [`HumanoidLocomotionClipSet`](/reference/smoke-animation/humanoidlocomotionclipset/) (struct): Clip bindings consumed by HumanoidLocomotionStateMachine.
+- [`HumanoidLocomotionEvaluator`](/reference/smoke-animation/humanoidlocomotionevaluator/) (class): Allocation-free pre-IK humanoid locomotion evaluator shared between the game runtime and AnimationLab.
+- [`HumanoidLocomotionInput`](/reference/smoke-animation/humanoidlocomotioninput/) (struct): Per-frame physics and input snapshot for HumanoidLocomotionStateMachine.
+- [`HumanoidLocomotionSample`](/reference/smoke-animation/humanoidlocomotionsample/) (struct): Zero-allocation output of one HumanoidLocomotionStateMachine.Step call.
+- [`HumanoidLocomotionSampler`](/reference/smoke-animation/humanoidlocomotionsampler/) (class): Shared pre-IK locomotion sampling.
+- [`HumanoidLocomotionStateMachine`](/reference/smoke-animation/humanoidlocomotionstatemachine/) (class): Allocation-free humanoid locomotion, turn-in-place, jump/descent-blend, fall, and crossfade state machine.
+- [`HumanoidMoveDirection`](/reference/smoke-animation/humanoidmovedirection/) (enum): Eight movement directions relative to the character's facing.
+- [`HumanoidRetargeter`](/reference/smoke-animation/humanoidretargeter/) (class): Retargets humanoid clips between skeletons with different bone names, bind poses and proportions.
+- [`HumanoidRig`](/reference/smoke-animation/humanoidrig/) (class): Palette indices resolved once per skeleton.
+- [`HumanoidRigProfile`](/reference/smoke-animation/humanoidrigprofile/) (class): Ordered alternate joint names per landmark.
+- [`HybridLocomotionController`](/reference/smoke-animation/hybridlocomotioncontroller/) (class): Allocation-free experimental hybrid locomotion controller (option C): queries MotionMatchingDatabase periodically, applies pre-IK inertialization only on segment jumps, and falls back explicitly to option A when no acceptable candidate exists or motion matching is disallowed.
+- [`HybridLocomotionResult`](/reference/smoke-animation/hybridlocomotionresult/) (struct): Diagnostic result from one HybridLocomotionController.Step evaluation.
+- [`IParallelLocomotionTask`](/reference/smoke-animation/iparallellocomotiontask/) (interface): Callback evaluated in parallel across a JobCoordinator using a worker-local LocomotionWorkspace.
+- [`InteractionClockAuthority`](/reference/smoke-animation/interactionclockauthority/) (enum): Clock authority policy determining the master duration of a synchronized interaction.
+- [`InteractionSyncCoordinator`](/reference/smoke-animation/interactionsynccoordinator/) (class): Allocation-free multi-participant interaction synchronizer built on SyncGroupClock.
+- [`InteractionSyncState`](/reference/smoke-animation/interactionsyncstate/) (enum): Lifecycle state of a synchronized multi-participant interaction.
+- [`JointRotation`](/reference/smoke-animation/jointrotation/) (struct): A joint index with the local rotation it takes in a pose, such as a finger's curl in a fist.
+- [`JointTransform`](/reference/smoke-animation/jointtransform/) (struct): A joint's local translation, rotation and scale.
+- [`KeyCurve`](/reference/smoke-animation/keycurve/) (class): Cubic Hermite curves through keys timed in seconds.
+- [`KeyTangents`](/reference/smoke-animation/keytangents/) (enum): How KeyCurve picks the slope of the curve at each key.
+- [`LimbPole`](/reference/smoke-animation/limbpole/) (class): Pole positions for two-bone limbs from a bend direction carried with the body (the pelvis, the chest) instead of a fixed world point, so the knee or elbow follows the limb as the body turns.
+- [`LocalizedPoseReaction`](/reference/smoke-animation/localizedposereaction/) (class): Opt-in, allocation-free (after construction) procedural localized pose reaction layer.
+- [`LocalizedPoseReactionSpec`](/reference/smoke-animation/localizedposereactionspec/) (struct): Parameters describing a transient localized pose reaction (e.g., directional flinch or limb kick).
+- [`LocomotionBlend`](/reference/smoke-animation/locomotionblend/) (class): A speed-driven 1D locomotion blend, such as idle, walk and run, with phase-synchronized moving clips.
+- [`LocomotionBlendState`](/reference/smoke-animation/locomotionblendstate/) (struct): Per-character state of a LocomotionBlend.
+- [`LocomotionClip`](/reference/smoke-animation/locomotionclip/) (struct): A looping clip placed in a locomotion blend space.
+- [`LocomotionGridCorner`](/reference/smoke-animation/locomotiongridcorner/) (struct): One active clip corner and normalized weight produced by PeriodicLocomotionGrid.Evaluate.
+- [`LocomotionOverlayLayering`](/reference/smoke-animation/locomotionoverlaylayering/) (class): Layers a one-handed carry pose (a melee weapon, a tool) over walk and run cycles, per joint, the way overlay systems such as Unreal's Advanced Locomotion System do: the overlay's torso offset is added to locomotion, the free arm keeps the locomotion swing, and the carrying arm holds the overlay pose
+- [`LocomotionPlayback`](/reference/smoke-animation/locomotionplayback/) (class): Stride-matched playback of a looping locomotion clip with turn-limited facing.
+- [`LocomotionSelectorMode`](/reference/smoke-animation/locomotionselectormode/) (enum): Active base selector mode for experimental hybrid locomotion.
+- [`LocomotionSettings`](/reference/smoke-animation/locomotionsettings/) (struct): Describes how a looping locomotion clip covers ground and where it can rest.
+- [`LocomotionState`](/reference/smoke-animation/locomotionstate/) (struct): The playback state of one character's locomotion clip.
+- [`LocomotionWorkspace`](/reference/smoke-animation/locomotionworkspace/) (class): Reusable per-thread scratch storage for thread-safe LocomotionBlend evaluation.
+- [`MotionMatchingCandidate`](/reference/smoke-animation/motionmatchingcandidate/) (struct): Metadata for one indexed frame in MotionMatchingDatabase.
+- [`MotionMatchingCandidateCost`](/reference/smoke-animation/motionmatchingcandidatecost/) (struct): One ranked candidate returned in optional diagnostic topK span.
+- [`MotionMatchingDatabase`](/reference/smoke-animation/motionmatchingdatabase/) (class): Contiguous 15 Hz, 32-float motion matching candidate database with per-feature Z-score normalization computed over valid frames.
+- [`MotionMatchingQuery`](/reference/smoke-animation/motionmatchingquery/) (struct): Runtime query filters and continuity context for MotionMatchingSearcher.
+- [`MotionMatchingSearchResult`](/reference/smoke-animation/motionmatchingsearchresult/) (struct): Exact search outcome, including continuing cost and veto diagnostics.
+- [`MotionMatchingSearcher`](/reference/smoke-animation/motionmatchingsearcher/) (class): Allocation-free deterministic exact nearest-neighbor oracle for MotionMatchingDatabase.
+- [`MotionMatchingWeights`](/reference/smoke-animation/motionmatchingweights/) (struct): Group weights and transition penalties for MotionMatchingSearcher.
+- [`MotionPackLocator`](/reference/smoke-animation/motionpacklocator/) (class)
+- [`MotionPostureTag`](/reference/smoke-animation/motionposturetag/) (enum): High-level posture gate for motion matching candidates and queries.
+- [`MotionWarpTarget`](/reference/smoke-animation/motionwarptarget/) (struct): World-space target transform for MotionWarper.
+- [`MotionWarpWindow`](/reference/smoke-animation/motionwarpwindow/) (struct): Normalized clip phase window \[StartPhase, EndPhase\] during which root warping is active.
+- [`MotionWarper`](/reference/smoke-animation/motionwarper/) (class): Allocation-free root Motion Warping solver (UE5 pattern) that spreads remaining position and yaw error smoothly across an authored phase window so interactions (workbenches, doors, vaults, vehicles) align cleanly without teleporting or altering the authored clip's limb animation.
+- [`OverlayJointRole`](/reference/smoke-animation/overlayjointrole/) (enum): How LocomotionOverlayLayering combines one joint of an upper-body overlay with locomotion.
+- [`ParallelLocomotionEvaluator`](/reference/smoke-animation/parallellocomotionevaluator/) (class): Pre-allocates one LocomotionWorkspace per worker thread of a JobCoordinator so skeletal pose sampling and blending across crowds run in parallel with zero per-frame allocations.
+- [`PeriodicLocomotionGrid`](/reference/smoke-animation/periodiclocomotiongrid/) (class): Periodic polar locomotion blend space (angle in degrees \[-180, 180\] x speed in m/s).
+- [`PhaseLocomotionSampler`](/reference/smoke-animation/phaselocomotionsampler/) (class): Samples authored gaits using speed and stride phase supplied by the simulation.
+- [`PhysicalInfluenceTrack`](/reference/smoke-animation/physicalinfluencetrack/) (class): Allocation-free (after construction) per-slot temporal envelope controller for physical influence weights in \[0, 1\].
+- [`PoseActionEvent`](/reference/smoke-animation/poseactionevent/) (struct): Event emitted once per crossed marker during PoseInjectionHub.StepAndApply.
+- [`PoseActionSpec`](/reference/smoke-animation/poseactionspec/) (struct): Self-contained authored action specification injected into PoseInjectionHub.
+- [`PoseBlend`](/reference/smoke-animation/poseblend/) (class): Allocation-free weighted blending of local poses.
+- [`PoseDeadBlender`](/reference/smoke-animation/posedeadblender/) (class): Allocation-free Dead Blending transition blender (Daniel Holden, 2023).
+- [`PoseEdit`](/reference/smoke-animation/poseedit/) (class): Edits of a local pose expressed in model space, so a turn about the model's vertical axis stays about that axis whatever frame the joint's own axes use (imported rigs often orient bones along their length, not along the body).
+- [`PoseInertializer`](/reference/smoke-animation/poseinertializer/) (class): Inertialization: hides a pose discontinuity (a state change, a cut to another clip) by adding the difference between the old and the new pose on top of the new one and letting that difference die away along a quintic that starts with the old pose's own velocity and ends at rest.
+- [`PoseInjectionHub`](/reference/smoke-animation/poseinjectionhub/) (class): Composable, allocation-free action injection hub inspired by Unreal Engine 5 AnimNext Injection Sites.
+- [`PoseInjectionSite`](/reference/smoke-animation/poseinjectionsite/) (enum): Named injection sites inspired by UE5 AnimNext/UAF Injection Sites.
+- [`PoseLayerPipeline`](/reference/smoke-animation/poselayerpipeline/) (class): Load-time compiled pose layer schedule that rejects ambiguous joint writers at the same stage and priority, precomputes the final owner per joint, and applies masked or full-body layers with zero allocations.
+- [`PoseLayerSlot`](/reference/smoke-animation/poselayerslot/) (struct): Named pose layer slot with explicit stage, priority, and optional joint mask (null = full body).
+- [`PoseLayerStage`](/reference/smoke-animation/poselayerstage/) (enum): Ordered evaluation stages for layered pose composition.
+- [`PoseMatcher`](/reference/smoke-animation/posematcher/) (class): Stateless, allocation-free pose comparison and best-candidate selection for recovery pose matching.
+- [`PoseStageRecorder`](/reference/smoke-animation/posestagerecorder/) (class): Opt-in, allocation-free ring buffer recorder inspired by UE5 Pose Watch and Rewind Debugger.
+- [`PoseStageSample`](/reference/smoke-animation/posestagesample/) (struct): Compact per-stage diagnostic record emitted by PoseStageRecorder.
+- [`PoseVelocityEstimator`](/reference/smoke-animation/posevelocityestimator/) (class): Allocation-free estimator for world-space linear and angular velocities of articulated body frames across animation steps, supporting animation-to-ragdoll handoff without velocity loss or double-counting.
+- [`QuantizedRotationTrack`](/reference/smoke-animation/quantizedrotationtrack/) (class): Smallest-three 47-bit quantized quaternion packing (ulong) and zero-allocation track sampling.
+- [`RagdollPoseBinder`](/reference/smoke-animation/ragdollposebinder/) (class): Allocation-free mapper that converts physics ragdoll world bone rotations back into a Skeleton's local joint space and blends them into a pose.
+- [`RagdollWorldPose`](/reference/smoke-animation/ragdollworldpose/) (struct): A rigid body center and its orientation in world space.
+- [`RigAnimationProfile`](/reference/smoke-animation/riganimationprofile/) (class): Resolves catalog slots once against a skeleton.
+- [`RigClipBinding`](/reference/smoke-animation/rigclipbinding/) (struct)
+- [`RigSocketBinding`](/reference/smoke-animation/rigsocketbinding/) (struct)
+- [`RootMotionDelta`](/reference/smoke-animation/rootmotiondelta/) (struct): Extracted root translation and yaw delta over one animation advance.
+- [`RootMotionExtractor`](/reference/smoke-animation/rootmotionextractor/) (class): Allocation-free root motion extractor for locomotion, vaulting, and melee lunge clips.
+- [`Skeleton`](/reference/smoke-animation/skeleton/) (class): An immutable joint hierarchy with rest poses and inverse bind matrices.
+- [`SkeletonPose`](/reference/smoke-animation/skeletonpose/) (class): Allocation-free pose evaluation for a Skeleton.
+- [`SpineFacingCompensation`](/reference/smoke-animation/spinefacingcompensation/) (class): Keeps the chest facing the character's heading while the hips follow a locomotion clip that turns the body toward the movement, the spine half of Unreal's Orientation Warping.
+- [`SyncContactEvent`](/reference/smoke-animation/synccontactevent/) (struct): Contact event emitted exactly once per expected cycle when the authoritative clock crosses the contact marker.
+- [`SyncGroupClock`](/reference/smoke-animation/syncgroupclock/) (struct): Allocation-free gait phase clock synchronized by foot-contact markers (UE5 Sync Group pattern).
+- [`SyncMarkerEvent`](/reference/smoke-animation/syncmarkerevent/) (struct): Temporal marker event emitted once when the authoritative clock crosses a caller-supplied canonical phase.
+- [`SyncParticipantConfig`](/reference/smoke-animation/syncparticipantconfig/) (struct): Descriptor for a participant participating in a synchronized animated interaction.
+- [`SyncParticipantSample`](/reference/smoke-animation/syncparticipantsample/) (struct): Per-participant synchronized playback time computed from the authoritative SyncGroupClock.
+- [`TwoBoneIK`](/reference/smoke-animation/twoboneik/) (class): Allocation-free analytical two-bone inverse kinematics solver (e.g., upper arm → forearm → hand for weapon support-grip placement, or thigh → shin → foot for foot placement).
+- [`TwoBoneIkSolution`](/reference/smoke-animation/twoboneiksolution/) (struct): Solved joint position, clamped effector position, and bone orientations (+Z aim convention).
+- [`TwoBoneIkSolver`](/reference/smoke-animation/twoboneiksolver/) (class): Allocation-free analytical 3D Two-Bone IK solver for runtime effector placement.
+- [`TwoBoneIkTarget`](/reference/smoke-animation/twoboneiktarget/) (struct): Input description for analytical 3D Two-Bone IK (e.g.
+- [`UpperBodyAttachmentLayer`](/reference/smoke-animation/upperbodyattachmentlayer/) (class): Reusable upper-body attachment layering and left-hand support-grip IK rig for humanoid skeletons.
+- [`VaultArmChain`](/reference/smoke-animation/vaultarmchain/) (struct): Joint indices and elbow pole hint for one arm chain solved by VaultIkSolver.
+- [`VaultIkSolver`](/reference/smoke-animation/vaultiksolver/) (class): Allocation-free Two-Bone IK refinement pass for vaulting and ledge mantling that plants hands onto the obstacle lip and lifts feet above obstacle/terrain clipping thresholds.
+- [`VaultIkTargets`](/reference/smoke-animation/vaultiktargets/) (struct): Model-space hand placement and foot clearance targets during obstacle vaulting or mantling.

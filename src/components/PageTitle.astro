@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { base } from '../../site.config.mjs';
+const { id } = Astro.locals.starlightRoute;
+---
+<Default />
+{id && id !== '404' && <a class="markdown-link" href={`${base}/${id}.md`}>View as Markdown</a>}
+<style>
+  .markdown-link { display: inline-block; margin-top: .75rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .markdown-link:hover { color: var(--sl-color-white); }
+</style>

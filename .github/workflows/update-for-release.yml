@@ -1,0 +1,98 @@
+name: Update for a release
+
+# Run this by hand when an engine version is ready. It regenerates the API reference,
+# checks the guide examples against that version and pushes a branch to review.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Engine tag, branch or commit
+        required: true
+        default: main
+      version:
+        description: Version shown on the site, such as 0.1.0. Leave empty for a preview
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-for-release
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: calango-labs/smoke-engine
+          ref: ${{ inputs.ref }}
+          path: .work-engine
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '11.0.x'
+      - run: npm ci
+      - name: Generate the API reference
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          mv .work-engine "$RUNNER_TEMP/engine"
+          npm run reference -- "$RUNNER_TEMP/engine" "$VERSION"
+      - name: Check the guide examples
+        id: examples
+        continue-on-error: true
+        shell: bash
+        run: npm run check:examples -- "$RUNNER_TEMP/engine" 2>&1 | tee "$RUNNER_TEMP/examples.log"
+      - run: npm run build
+      - name: Check links
+        id: links
+        continue-on-error: true
+        shell: bash
+        run: npm run check:links 2>&1 | tee "$RUNNER_TEMP/links.log"
+      - name: Push the branch
+        env:
+          EXAMPLES: ${{ steps.examples.outcome }}
+          LINKS: ${{ steps.links.outcome }}
+        run: |
+          commit=$(jq -r '.commit[0:7]' engine.json)
+          branch="docs/engine-$commit-$GITHUB_RUN_NUMBER"
+          git add engine.json src/content/docs/reference
+          if git diff --cached --quiet; then
+            echo "The site already documents engine commit $commit." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -m "Document engine commit $commit"
+          git push origin "$branch"
+          {
+            echo "## [Open the pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)"
+            echo
+            echo "- Guide examples: $EXAMPLES"
+            echo "- Links: $LINKS"
+            echo
+            echo "Fix the guides on this branch before you merge. AGENTS.md describes the steps for an agent."
+            echo
+            echo "### API files that changed"
+            echo '```'
+            git diff --stat=120 HEAD~1 -- src/content/docs/reference | tail -n 60
+            echo '```'
+            echo "### Example check"
+            echo '```'
+            grep -vE '^(ran|passed) ' "$RUNNER_TEMP/examples.log" | tail -n 60
+            echo '```'
+            echo "### Link check"
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/links.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

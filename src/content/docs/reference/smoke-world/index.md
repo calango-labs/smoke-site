@@ -1,0 +1,154 @@
+---
+title: Smoke.World
+description: "Public types in Smoke.World: 145."
+editUrl: false
+tableOfContents: false
+prev: false
+next: false
+---
+
+- [`AreaEffect`](/reference/smoke-world/areaeffect/) (class): Common lifetime and coverage queries for temporary world areas.
+- [`AtmosphereLightingController`](/reference/smoke-world/atmospherelightingcontroller/) (class): Applies SolarLighting and AtmosphereTable to an IViewportRenderer from an IWeatherState without allocating on the hot path.
+- [`AtmosphereLightingSubsystem`](/reference/smoke-world/atmospherelightingsubsystem/) (class): Applies AtmosphereLightingController to the active IViewportRenderer during GameHost.RenderFrame using the registered IWeatherState.
+- [`AtmosphereTable`](/reference/smoke-world/atmospheretable/) (class): Precomputed atmosphere lookup indexed by elevation bucket and regime ID so per-frame updates allocate nothing.
+- [`AutomaticLightPresentation`](/reference/smoke-world/automaticlightpresentation/) (class): Switches the visible lamp meshes and fills the available local light slots with the nearest active fixtures.
+- [`AutomaticLightPresentation.Activation<T>`](/reference/smoke-world/automaticlightpresentation-activation-1/) (delegate)
+- [`ChunkActivationQueue`](/reference/smoke-world/chunkactivationqueue/) (class): Tracks pending grid activations and yields the nearest one, breaking ties in row order.
+- [`ChunkPhysicsHibernationCoordinator`](/reference/smoke-world/chunkphysicshibernationcoordinator/) (class): Unified dynamic-body hibernation tracker that freezes any registered body (vehicles, heavy cargo, props) into kinematic stasis when its world chunk loses physics residency, preventing void falls.
+- [`ChunkPrefetchTracker`](/reference/smoke-world/chunkprefetchtracker/) (struct): Projects consecutive simulation samples for speculative asset ordering only.
+- [`ClimateProfile`](/reference/smoke-world/climateprofile/) (struct): Data-driven diurnal climate envelope and optional afternoon convective shower curve consumed by WeatherSimulation.
+- [`CloudField`](/reference/smoke-world/cloudfield/) (class): Builds periodic weather and density fields on the loading thread.
+- [`CloudWindController`](/reference/smoke-world/cloudwindcontroller/) (class): Accumulates wind displacement in metres modulo the period of each field.
+- [`CloudWindSpeeds`](/reference/smoke-world/cloudwindspeeds/) (struct): Speed of each cloud noise octave in metres per second at a wind of length 1.
+- [`CyclicTime`](/reference/smoke-world/cyclictime/) (class): Wraps and advances a cyclic simulation value.
+- [`DestructibleBarrierController`](/reference/smoke-world/destructiblebarriercontroller/) (class): Fixed-capacity, zero-allocation coordinator for modular breakable barriers backed by static Bepu colliders and pre-allocated dynamic debris fragments via PooledDebrisController.
+- [`DestructiblePropCoordinator`](/reference/smoke-world/destructiblepropcoordinator/) (class): Tracks breakable static scene colliders (signs, wooden fences, crates) and removes them while launching pooled debris fragments when struck above their impulse threshold.
+- [`DestructiblePropRecord`](/reference/smoke-world/destructibleproprecord/) (struct)
+- [`EncounterDefinition`](/reference/smoke-world/encounterdefinition/) (class): Immutable definition of an encounter composed of ordered waves.
+- [`EncounterDespawnCallback`](/reference/smoke-world/encounterdespawncallback/) (delegate): Consumer callback to despawn an active participant (e.g.
+- [`EncounterDirector`](/reference/smoke-world/encounterdirector/) (class): Opt-in, domain-agnostic encounter and wave coordinator.
+- [`EncounterParticipantHandle`](/reference/smoke-world/encounterparticipanthandle/) (struct): Generational handle identifying one active participant spawned by an EncounterDirector.
+- [`EncounterSpawnCallback`](/reference/smoke-world/encounterspawncallback/) (delegate): Consumer callback to spawn one participant for an encounter wave.
+- [`EncounterState`](/reference/smoke-world/encounterstate/) (enum): Lifecycle state of an encounter.
+- [`EncounterWaveDefinition`](/reference/smoke-world/encounterwavedefinition/) (struct): Immutable definition of one encounter wave.
+- [`EntityDematerializationContext<TRegionKey>`](/reference/smoke-world/entitydematerializationcontext-1/) (struct): Context passed to the preservation callback immediately before a transient representation is disposed.
+- [`EntityDematerializationReason`](/reference/smoke-world/entitydematerializationreason/) (enum): Reason why a materialized transient representation is being torn down.
+- [`EntityMaterializationRequest<TRegionKey>`](/reference/smoke-world/entitymaterializationrequest-1/) (struct): Immutable snapshot of logical identity, temporary slot handle, owning region, and materialization generation passed to off-thread preparation and owner-thread publication callbacks.
+- [`EntityMaterializationRequestStatus`](/reference/smoke-world/entitymaterializationrequeststatus/) (enum): Outcome of requesting materialization for a PersistentEntityId.
+- [`EntityMaterializationState`](/reference/smoke-world/entitymaterializationstate/) (enum): Transient materialization lifecycle state of a logical entity.
+- [`EntityMaterializer<TRegionKey, TPrepared, TRepresentation>`](/reference/smoke-world/entitymaterializer-3/) (class): Explicit opt-in coordinator bridging durable logical records in PersistentEntityRegistry&lt;TRegionKey> with transient materialized representations.
+- [`EntityMaterializerOptions`](/reference/smoke-world/entitymaterializeroptions/) (class): Configuration budgets and affinity checks for EntityMaterializer&lt;TRegionKey, TPrepared, TRepresentation>.
+- [`EntityMaterializerStats`](/reference/smoke-world/entitymaterializerstats/) (struct): Point-in-time counters for entity materialization lifecycle activity.
+- [`EntityRegistrationStatus`](/reference/smoke-world/entityregistrationstatus/) (enum): Outcome of attempting to register a PersistentEntityId.
+- [`EntityResolutionStatus`](/reference/smoke-world/entityresolutionstatus/) (enum): Resolution outcome for a PersistentEntityId lookup.
+- [`EntityTransferStatus`](/reference/smoke-world/entitytransferstatus/) (enum): Outcome of attempting to transfer a logical entity to another region.
+- [`EnvironmentConnectivityResult`](/reference/smoke-world/environmentconnectivityresult/) (struct): Result of a connectivity query between two 3D environment volumes under a consumer channel rule.
+- [`EnvironmentGraph3D`](/reference/smoke-world/environmentgraph3d/) (class): Opt-in 3D environment volume and mutable passage graph.
+- [`EnvironmentPassage3D`](/reference/smoke-world/environmentpassage3d/) (struct): Mutable passage connecting two volumes with consumer-opaque state flags and transmission coefficients.
+- [`EnvironmentPassageId`](/reference/smoke-world/environmentpassageid/) (struct): Stable identifier of a mutable passage connecting two 3D environment volumes.
+- [`EnvironmentVolume3D`](/reference/smoke-world/environmentvolume3d/) (struct): Axis-aligned 3D environment volume with overlap priority and optional region ownership.
+- [`EnvironmentVolumeId`](/reference/smoke-world/environmentvolumeid/) (struct): Stable identifier of a 3D environment volume.
+- [`GenerationalSlotPool`](/reference/smoke-world/generationalslotpool/) (class): Fixed-capacity, zero-allocation generational slot pool with dense active-index iteration.
+- [`GrassFieldBuilder`](/reference/smoke-world/grassfieldbuilder/) (class): Samples a world's heightmap, grass cover and water into the description of a GPU grass field.
+- [`GridChunkCoord`](/reference/smoke-world/gridchunkcoord/) (struct): Integer coordinate of a 2D open-world streaming chunk.
+- [`GridChunkResidency`](/reference/smoke-world/gridchunkresidency/) (class): Reusable, zero-allocation 2D chunk residency tracker for open-world streaming across Active, Background, and Unloaded tiers.
+- [`GridChunkResidencyWindow`](/reference/smoke-world/gridchunkresidencywindow/) (struct): Reusable, zero-allocation residency window tracker for budgeted chunk streaming (scene geometry, scatter, nav tiles).
+- [`GridChunkTransition`](/reference/smoke-world/gridchunktransition/) (struct): Single chunk residency transition emitted by GridChunkResidency.Update.
+- [`GridResidencyTier`](/reference/smoke-world/gridresidencytier/) (enum): Simulation/residency fidelity tier for a streamed grid chunk.
+- [`GroundContactPlacement`](/reference/smoke-world/groundcontactplacement/) (class): Seats an authored prop on one contact or a plane through three terrain contacts.
+- [`GroundFootprintCatalog`](/reference/smoke-world/groundfootprintcatalog/) (class): The ground plan of solid static geometry (floors, slabs, walls) as oriented rectangles on X/Z, bucketed on a coarse grid so a world-wide sampler can ask whether a point lies under one.
+- [`HasPlacementOverlap`](/reference/smoke-world/hasplacementoverlap/) (delegate): Tests whether an oriented 3D clearance volume overlaps any blocking geometry other than selfExclusionId.
+- [`HeightmapChunkMeshBuilder`](/reference/smoke-world/heightmapchunkmeshbuilder/) (class): Deterministically builds 3D visual terrain chunk meshes matching WorldHeightmapDescriptor and PhysicsWorld.AddStaticHeightmapChunk with seamless inter-chunk normals, UVs, and configurable vertex colors or splat control UVs.
+- [`HingedDoor`](/reference/smoke-world/hingeddoor/) (struct): Defines the collider placement at the two ends of a hinged door's swing.
+- [`ILocalLightSource`](/reference/smoke-world/ilocallightsource/) (interface): Open extension point for contributing dynamic local lights (flashlight, headlights, campfires, street lamps, fire zones) to LocalLightingSubsystem without modifying it.
+- [`IRainEnvironmentSource`](/reference/smoke-world/irainenvironmentsource/) (interface): Runtime environment inputs needed by RainPresentationSubsystem (physics raycasts, water surface interception, and temporary suppression such as showcases).
+- [`IRainImpactSurface`](/reference/smoke-world/irainimpactsurface/) (interface): An additional world surface that can intercept rain, such as authored water without a physics collider.
+- [`ISceneBehaviorBinding<TKind>`](/reference/smoke-world/iscenebehaviorbinding-1/) (interface): Mappings from authored names to a generated behavior kind.
+- [`IWeatherController`](/reference/smoke-world/iweathercontroller/) (interface): Mutable weather control contract exposed by WeatherModule.
+- [`IWeatherState`](/reference/smoke-world/iweatherstate/) (interface): Read-only view of active world time, weather regime, wind, temperature, soil saturation, and localized rainfall.
+- [`IWorldTerrainSource`](/reference/smoke-world/iworldterrainsource/) (interface): Supplies CPU-side terrain data and its world map projection.
+- [`LightningStrike`](/reference/smoke-world/lightningstrike/) (struct): A lightning strike of a rain cell.
+- [`LocalLightCollectionContext`](/reference/smoke-world/locallightcollectioncontext/) (struct): Frame rendering parameters passed to each registered ILocalLightSource.
+- [`LocalLightingHostBuilderExtensions`](/reference/smoke-world/locallightinghostbuilderextensions/) (class): Builder extensions for open ILocalLightSource composition.
+- [`LocalLightingPresenter`](/reference/smoke-world/locallightingpresenter/) (class): One provider for normal rendering and explicit refreshes such as loading a save.
+- [`LocalLightingSubsystem`](/reference/smoke-world/locallightingsubsystem/) (class): Collects contributor lights in order up to the configured capacity.
+- [`LogicalEntityRecord<TRegionKey>`](/reference/smoke-world/logicalentityrecord-1/) (struct): Live logical record associating a durable PersistentEntityId with its temporary generational SlotHandle and owning region metadata, without any scene dependency.
+- [`MountedSpotlightController`](/reference/smoke-world/mountedspotlightcontroller/) (struct): Zero-allocation controller that stabilizes a body-mounted spotlight (e.g.
+- [`MountedSpotlightPose`](/reference/smoke-world/mountedspotlightpose/) (struct): Resolved frame emission pose for a body-mounted spotlight.
+- [`MountedSpotlightProfile`](/reference/smoke-world/mountedspotlightprofile/) (struct): Tunable physical envelope and damping parameters for a body-mounted spotlight.
+- [`OrbitalBirdPose`](/reference/smoke-world/orbitalbirdpose/) (struct): Evaluated soaring pose of one member bird emitted by OrbitalFlockSimulator.CopyBirdPoses.
+- [`OrbitalFlockAnchor`](/reference/smoke-world/orbitalflockanchor/) (struct): Desired world anchor feeding OrbitalFlockSimulator.Step.
+- [`OrbitalFlockConfig`](/reference/smoke-world/orbitalflockconfig/) (struct): Tuning parameters for OrbitalFlockSimulator.
+- [`OrbitalFlockPhase`](/reference/smoke-world/orbitalflockphase/) (enum): Lifecycle phase of an orbital flock volume circling a world anchor.
+- [`OrbitalFlockSimulator`](/reference/smoke-world/orbitalflocksimulator/) (class): Allocation-free, fixed-capacity simulator for high-altitude orbital bird flocks that gather over active world anchors, circle steadily with smooth altitude/bank motion, and disperse gradually when anchors clear.
+- [`OrbitalFlockVolume`](/reference/smoke-world/orbitalflockvolume/) (struct): Persistent state of one active orbital flock volume.
+- [`PersistentEntityId`](/reference/smoke-world/persistententityid/) (struct): Durable logical identity for an entity that survives scene detachment, region unload/reload, region transfer, and slot reuse.
+- [`PersistentEntityRegistry<TRegionKey>`](/reference/smoke-world/persistententityregistry-1/) (class): Explicit opt-in registry separating durable PersistentEntityId identities from temporary SlotHandle handles backed by GenerationalSlotPool.
+- [`PhysicsBoundsRenderer`](/reference/smoke-world/physicsboundsrenderer/) (class): Draws nearby simulation geometry using depth-tested edges.
+- [`RainAmbience`](/reference/smoke-world/rainambience/) (struct): Blends rain gain and occlusion as a listener moves between open air and cover.
+- [`RainCell`](/reference/smoke-world/raincell/) (struct): Single drifting convective rain cell with progressive cloud condensation and radial rainfall profile.
+- [`RainCellField`](/reference/smoke-world/raincellfield/) (struct): Allocation-free fixed-capacity pool of up to 12 mobile convective rain cells advected by wind, with 3-phase lifecycle (Nucleation -> Maturation -> Dissipation), radial rainfall zones, and distant thunder cues.
+- [`RainCellPhase`](/reference/smoke-world/raincellphase/) (enum): Lifecycle phase of a convective rain cell.
+- [`RainHostBuilderExtensions`](/reference/smoke-world/rainhostbuilderextensions/) (class)
+- [`RainOcclusionGrid`](/reference/smoke-world/rainocclusiongrid/) (class): Measures the rain occlusion map around the camera with downward rays against the static world: the same collision that stops the rain drops, so floors under a roof stay dry.
+- [`RainOptions`](/reference/smoke-world/rainoptions/) (class)
+- [`RainPresentation`](/reference/smoke-world/rainpresentation/) (class): Streams a bounded volume of wind-driven rain around the camera using the scene's existing depth and collision.
+- [`RainPresentationSubsystem`](/reference/smoke-world/rainpresentationsubsystem/) (class)
+- [`RainPresenter`](/reference/smoke-world/rainpresenter/) (class): Streams RainPresentation particles during GameHost.RenderFrame driven automatically by the registered IWeatherState.
+- [`RainRegion`](/reference/smoke-world/rainregion/) (struct): Forms a drifting rain cell with a continuous core, a feathered edge, and dry ground outside its footprint.
+- [`RegionalPopulation`](/reference/smoke-world/regionalpopulation/) (class): Tracks regional population totals combining abstract aggregated headcounts with individually active PersistentEntityId members.
+- [`RegionalPopulationStatus`](/reference/smoke-world/regionalpopulationstatus/) (enum): Outcome of a validated RegionalPopulation operation.
+- [`SceneBehaviorAttribute`](/reference/smoke-world/scenebehaviorattribute/) (class): Marks a scene behavior factory for compile-time discovery.
+- [`SceneBehaviorBinding`](/reference/smoke-world/scenebehaviorbinding/) (class)
+- [`SceneBehaviorVisualPose`](/reference/smoke-world/scenebehaviorvisualpose/) (struct): World-space pose of a behavior-owned dynamic visual.
+- [`SequenceDefinition`](/reference/smoke-world/sequencedefinition/) (class): Immutable consumer-authored sequence definition.
+- [`SequenceRunState`](/reference/smoke-world/sequencerunstate/) (enum): Status of a sequence instance inside WorldSequenceRunner.
+- [`SequenceStep`](/reference/smoke-world/sequencestep/) (struct): Single ordered step in a sequence.
+- [`SequenceStepKind`](/reference/smoke-world/sequencestepkind/) (enum): Step kind inside a SequenceDefinition.
+- [`SharedAssetLeasePool<TKey, TResource>`](/reference/smoke-world/sharedassetleasepool-2/) (class): Reference-counted ownership pool for shared resources (e.g., models, textures) referenced by multiple streamed regions.
+- [`SimulationCadenceDispatch`](/reference/smoke-world/simulationcadencedispatch/) (struct): One admitted simulation update produced by SimulationCadenceScheduler.Step.
+- [`SimulationCadenceEntityState`](/reference/smoke-world/simulationcadenceentitystate/) (struct): Read-only snapshot of a registered entity's cadence, deferral, and execution state.
+- [`SimulationCadencePolicy`](/reference/smoke-world/simulationcadencepolicy/) (struct): Relevance thresholds, symmetric hysteresis deadband, and fixed-step intervals for SimulationCadenceScheduler.
+- [`SimulationCadenceScheduler`](/reference/smoke-world/simulationcadencescheduler/) (class): Opt-in, portable, zero-allocation-per-step simulation cadence scheduler driven by consumer-supplied relevance.
+- [`SimulationCadenceStepResult`](/reference/smoke-world/simulationcadencestepresult/) (struct): Summary metrics for a single fixed-step evaluation of SimulationCadenceScheduler.
+- [`SimulationCadenceTier`](/reference/smoke-world/simulationcadencetier/) (enum): Simulation update cadence tier selected from consumer-supplied relevance.
+- [`SimulationLodHandle`](/reference/smoke-world/simulationlodhandle/) (struct): Generational handle identifying a registered entity in a SimulationCadenceScheduler.
+- [`SlotHandle`](/reference/smoke-world/slothandle/) (struct): Generational handle identifying a live slot in a GenerationalSlotPool.
+- [`SoilSaturationTracker`](/reference/smoke-world/soilsaturationtracker/) (struct): Allocation-free soil moisture accumulator tracking rainfall saturation and solar/wind drying for mud traction coupling.
+- [`SolarLighting`](/reference/smoke-world/solarlighting/) (class): Reusable solar trajectory, mood weighting, and atmosphere preset blending utilities.
+- [`SolarLightingProfile`](/reference/smoke-world/solarlightingprofile/) (class): Data-driven solar path, preset palette, cloud wind drift, and look adjustments for SolarLighting and AtmosphereLightingController.
+- [`SpatialPlacementFailureReason`](/reference/smoke-world/spatialplacementfailurereason/) (enum): Reason why a candidate 3D spatial placement was rejected.
+- [`SpatialPlacementResult`](/reference/smoke-world/spatialplacementresult/) (struct): Read-only result of validating a candidate 3D placement without mutating the scene.
+- [`SpatialPlacementRules`](/reference/smoke-world/spatialplacementrules/) (struct): Consumer-supplied thresholds for validating a 3D station or object placement.
+- [`SpatialPlacementValidator`](/reference/smoke-world/spatialplacementvalidator/) (class): Allocation-free 3D spatial placement validator that checks footprint support area, surface slope, height unevenness, optional surface snapping, and clearance overlap with explicit self-exclusion without mutating scene state.
+- [`SurfaceWetnessHostBuilderExtensions`](/reference/smoke-world/surfacewetnesshostbuilderextensions/) (class): Builder extensions for adding SurfaceWetnessSubsystem.
+- [`SurfaceWetnessSubsystem`](/reference/smoke-world/surfacewetnesssubsystem/) (class): Wets the world's surfaces with the soil saturation of IWeatherState, the moisture that already sets the traction of mud, so what looks wet drives wet.
+- [`TerrainColorPalette`](/reference/smoke-world/terraincolorpalette/) (struct): Vertex tint palette used by HeightmapChunkMeshBuilder.BuildChunkMesh.
+- [`TriggerEdgeKind`](/reference/smoke-world/triggeredgekind/) (enum): Edge kind emitted by WorldTriggerTracker.
+- [`TriggerVolumeDefinition`](/reference/smoke-world/triggervolumedefinition/) (struct): Immutable definition of an axis-aligned trigger volume evaluated via WorldVolume.
+- [`TriggerVolumeEvent`](/reference/smoke-world/triggervolumeevent/) (struct): Value-type event published to GameEventBus when a trigger volume changes state.
+- [`TrySamplePlacementGround`](/reference/smoke-world/trysampleplacementground/) (delegate): Samples ground height and surface normal below a world-space support point.
+- [`VegetationCrushTracker`](/reference/smoke-world/vegetationcrushtracker/) (class): Fixed-capacity, zero-allocation tracker for temporary flattened vegetation impressions under vehicle wheels.
+- [`VolumetricCloudSkyProfile`](/reference/smoke-world/volumetriccloudskyprofile/) (class): How the weather shapes the volumetric cloud layer.
+- [`VolumetricCloudSubsystem`](/reference/smoke-world/volumetriccloudsubsystem/) (class): Draws the volumetric cloud layer when VolumetricCloudSubsystem.Visible, with the coverage of the regime over the camera and the drift of the surface wind, and a dense cloud builds over each rain cell.
+- [`VolumetricFogProfile`](/reference/smoke-world/volumetricfogprofile/) (class): How the weather and the hour thicken the volumetric fog.
+- [`VolumetricFogSubsystem`](/reference/smoke-world/volumetricfogsubsystem/) (class): Draws the volumetric fog when VolumetricFogSubsystem.Visible, thicker under rain, under an overcast regime and in the morning mist.
+- [`WaterDepthGrid`](/reference/smoke-world/waterdepthgrid/) (class): Water coverage grid baked from the same cell layout and triangle split as a rendered water surface, supporting depth/submersion queries and IRainImpactSurface ray intersection.
+- [`WaterRippleField`](/reference/smoke-world/waterripplefield/) (class): Waves and foam that bodies leave on the water: a height field solved with the wave equation in a window that follows a point, usually the player.
+- [`WaterWaveField`](/reference/smoke-world/waterwavefield/) (struct): Wind-driven swell above a water level: four travelling sine waves, deterministic in position and time, with an analytic slope.
+- [`WeatherHostBuilderExtensions`](/reference/smoke-world/weatherhostbuilderextensions/) (class): Builder extensions for adding WeatherModule to a GameHostBuilder.
+- [`WeatherModule`](/reference/smoke-world/weathermodule/) (class): Composable data-driven weather plugin registering IWeatherState, IWeatherController, WeatherSubsystem, and optional AtmosphereLightingSubsystem.
+- [`WeatherOptions`](/reference/smoke-world/weatheroptions/) (class): Configuration options for WeatherModule.
+- [`WeatherRegimeProfile`](/reference/smoke-world/weatherregimeprofile/) (struct): Data-driven description of a single atmospheric weather regime.
+- [`WeatherSensoryModulator`](/reference/smoke-world/weathersensorymodulator/) (class): Allocation-free modulation of olfactory scent persistence/strength and acoustic propagation range under rainfall.
+- [`WeatherService`](/reference/smoke-world/weatherservice/) (class): Mutable weather service wrapping WeatherSimulation and exposed via IWeatherState and IWeatherController.
+- [`WeatherSimulation`](/reference/smoke-world/weathersimulation/) (struct): Allocation-free dynamic time-of-day, temperature, multi-cell rainfall, soil saturation, and wind-vector simulation driven by caller-supplied ClimateProfile and WeatherRegimeProfile data.
+- [`WeatherSubsystem`](/reference/smoke-world/weathersubsystem/) (class): Steps the selected IWeatherController on fixed simulation updates and persists its state through ISaveParticipant.
+- [`WorldRegionDescriptor`](/reference/smoke-world/worldregiondescriptor/) (class): Lightweight 3D spatial descriptor for a streamable world region.
+- [`WorldRegionState`](/reference/smoke-world/worldregionstate/) (enum)
+- [`WorldRegionStreamer<TPayload>`](/reference/smoke-world/worldregionstreamer-1/) (class): Explicit opt-in 3D region streamer with hysteresis, residency/concurrency/publish/memory budgets, generation-guarded stale-completion rejection, owner-thread publication/unpublication, and zero steady-state allocations when the interest set is stable.
+- [`WorldRegionStreamerOptions`](/reference/smoke-world/worldregionstreameroptions/) (class)
+- [`WorldRegionStreamerStats`](/reference/smoke-world/worldregionstreamerstats/) (struct)
+- [`WorldSequenceRunner`](/reference/smoke-world/worldsequencerunner/) (class): Deterministic, bounded-work sequence runner driven by SimulationTime.
+- [`WorldTriggerTracker`](/reference/smoke-world/worldtriggertracker/) (class): Allocation-free tracker for WorldVolume trigger volumes with Enter/Stay/Exit edge semantics, one-shot consumption, cooldowns in SimulationTime, optional conditions, and checkpoint serialization.
+- [`WorldVolume`](/reference/smoke-world/worldvolume/) (class): Axis-aligned authored volume with optional downward reach.

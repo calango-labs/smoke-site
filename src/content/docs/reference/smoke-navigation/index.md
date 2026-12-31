@@ -1,0 +1,71 @@
+---
+title: Smoke.Navigation
+description: "Public types in Smoke.Navigation: 62."
+editUrl: false
+tableOfContents: false
+prev: false
+next: false
+---
+
+- [`AvoidanceAgent`](/reference/smoke-navigation/avoidanceagent/) (struct): Snapshot of an agent participating in local horizontal crowd avoidance.
+- [`AvoidanceSettings`](/reference/smoke-navigation/avoidancesettings/) (struct): Tuning parameters for LocalAvoidanceSolver.
+- [`ContextualLinkId`](/reference/smoke-navigation/contextuallinkid/) (struct): Stable identifier for a registered contextual traversal link.
+- [`ContextualPlanInvalidationReason`](/reference/smoke-navigation/contextualplaninvalidationreason/) (enum): Reason why a previously planned contextual route is no longer valid.
+- [`ContextualReplanBudget`](/reference/smoke-navigation/contextualreplanbudget/) (struct): Caps consecutive replans within a caller-controlled window to prevent unbounded replanning loops.
+- [`ContextualRoutePlan`](/reference/smoke-navigation/contextualrouteplan/) (class): Planned route consisting of walk and contextual action segments with topology version tracking.
+- [`ContextualRouteStatus`](/reference/smoke-navigation/contextualroutestatus/) (enum): Outcome of a contextual route planning request.
+- [`ContextualTraversalLink`](/reference/smoke-navigation/contextualtraversallink/) (struct): Directional off-mesh/contextual connection with consumer-supplied cost, availability, required capabilities, opaque action tag, and optional tile ownership.
+- [`ContextualTraversalPlanner`](/reference/smoke-navigation/contextualtraversalplanner/) (class): Pure-navigation contextual route planner that combines walkable NavMeshQuery segments with directional, capability-gated ContextualTraversalLink connections.
+- [`FormationSlotOffset`](/reference/smoke-navigation/formationslotoffset/) (struct): Relative formation slot offset in the reference frame (+X right, +Y up, +Z forward).
+- [`GraphRouteSearch`](/reference/smoke-navigation/graphroutesearch/) (class): Shortest paths over a fixed directed graph with caller-supplied edge costs.
+- [`GroupFormationCoordinator`](/reference/smoke-navigation/groupformationcoordinator/) (class): Opt-in, allocation-conscious 3D group formation coordinator that assigns stable, exclusive relative targets around a moving reference frame, handles member entry/exit and blocked/narrow-corridor slots, caches per-step slot reachability queries under a work budget, and integrates with LocalAvoidanceS
+- [`GroupMemberId`](/reference/smoke-navigation/groupmemberid/) (struct): Stable identifier for a member managed by GroupFormationCoordinator.
+- [`GroupSlotAssignment`](/reference/smoke-navigation/groupslotassignment/) (struct): Assigned world target for a group member after evaluating reachability and exclusivity.
+- [`HeightfieldDda`](/reference/smoke-navigation/heightfielddda/) (class): Grid-column 3D DDA traversal shared by heightfield line-of-sight and surface steering queries.
+- [`HeightfieldDda.IColumnVisitor`](/reference/smoke-navigation/heightfielddda-icolumnvisitor/) (interface): Receives each grid column a traversal visits, as a struct so the walk binds to it without boxing or capturing.
+- [`HeightfieldLayout`](/reference/smoke-navigation/heightfieldlayout/) (class): Shared geometry constants and bitmask indexing for 16×16 layered heightfield tiles.
+- [`HeightfieldRoute`](/reference/smoke-navigation/heightfieldroute/) (class): Follows a local route and rebuilds it from the current cell when its destination or obstacle revision changes.
+- [`HeightfieldScratch`](/reference/smoke-navigation/heightfieldscratch/) (class): Reusable search scratch buffers for one logical caller (zero steady-state allocations).
+- [`HeightfieldSearch`](/reference/smoke-navigation/heightfieldsearch/) (class): Deterministic A\* and Dial's shortest-path search over a layered heightfield tile.
+- [`INavigationLayoutSource`](/reference/smoke-navigation/inavigationlayoutsource/) (interface): Supplies the layered heightfield of every region of a NavigationGrid, such as a procedural generator or an authored tile set.
+- [`LocalAvoidanceSolver`](/reference/smoke-navigation/localavoidancesolver/) (class): Zero-allocation, deterministic local crowd avoidance solver in the XZ plane combining personal-space separation with time-horizon velocity-obstacle steering.
+- [`NavMeshArea`](/reference/smoke-navigation/navmesharea/) (enum): Semantic surface area identifiers stored per NavMesh polygon.
+- [`NavMeshAsyncUpdater`](/reference/smoke-navigation/navmeshasyncupdater/) (class): Non-blocking, zero-allocation background scheduler for NavMeshWorld.UpdateDynamicObstacles using a cached IThreadPoolWorkItem and Interlocked in-flight serialization.
+- [`NavMeshBuildSettings`](/reference/smoke-navigation/navmeshbuildsettings/) (struct): Configuration parameters controlling 3D NavMesh voxelization, polygonization, and agent clearance.
+- [`NavMeshFilterConfig`](/reference/smoke-navigation/navmeshfilterconfig/) (struct): Polygon inclusion flags and per-area traversal cost multipliers for NavMesh queries.
+- [`NavMeshFlags`](/reference/smoke-navigation/navmeshflags/) (enum): Bitmask capability flags checked by NavMeshFilterConfig during queries.
+- [`NavMeshGeometryBuilder`](/reference/smoke-navigation/navmeshgeometrybuilder/) (class): Collects triangle soup from heightmap patches, oriented boxes, and arbitrary meshes for 3D NavMesh baking.
+- [`NavMeshObstacleId`](/reference/smoke-navigation/navmeshobstacleid/) (struct): Opaque handle for a dynamic obstacle registered in a tiled NavMeshWorld.
+- [`NavMeshPathFlags`](/reference/smoke-navigation/navmeshpathflags/) (enum): Combinable observable conditions reported alongside a NavMeshPathResult.
+- [`NavMeshPathResult`](/reference/smoke-navigation/navmeshpathresult/) (struct): Self-contained, value-type outcome of NavMeshQuery.PlanPath describing what the backend observed without retaining references to the query workspace.
+- [`NavMeshPathStatus`](/reference/smoke-navigation/navmeshpathstatus/) (enum): Primary observable outcome of a 3D NavMesh path query.
+- [`NavMeshQuery`](/reference/smoke-navigation/navmeshquery/) (class): Reusable, allocation-conscious 3D NavMesh query workspace wrapping Detour.DtNavMeshQuery with pre-allocated scratch buffers for corridors, straight paths, filters, and deterministic RNG.
+- [`NavMeshStep`](/reference/smoke-navigation/navmeshstep/) (struct): Next leg of a planned route: a ground waypoint or the start of an off-mesh link (NavMeshStep.LinkEnd is where it lands).
+- [`NavMeshTileHandle`](/reference/smoke-navigation/navmeshtilehandle/) (class): Receipt for tiles added with NavMeshWorld.AddTiles; pass it back to unload them.
+- [`NavMeshTileSet`](/reference/smoke-navigation/navmeshtileset/) (class): Pre-baked tile-cache layers for one rectangular region of the world, positioned on the streaming grid.
+- [`NavMeshWorld`](/reference/smoke-navigation/navmeshworld/) (class): Baked 3D navigation mesh supporting solo static worlds and tiled worlds with runtime dynamic obstacles.
+- [`NavigationAgent`](/reference/smoke-navigation/navigationagent/) (class): An agent walking a baked route one cost unit per tick, so at most one neighboring surface per tick.
+- [`NavigationAgentState`](/reference/smoke-navigation/navigationagentstate/) (class): Canonical route progress, independent of navigation tile residency.
+- [`NavigationAgentStatus`](/reference/smoke-navigation/navigationagentstatus/) (enum): Where a NavigationAgent stands in its route.
+- [`NavigationCell`](/reference/smoke-navigation/navigationcell/) (struct): A walkable surface in a layered heightfield tile: the column (X, Y) and the surface's level in that column.
+- [`NavigationGrid`](/reference/smoke-navigation/navigationgrid/) (struct): A width × height grid of navigation regions where regionId = y \* Width + x.
+- [`NavigationNode`](/reference/smoke-navigation/navigationnode/) (struct): A baked route node: a region landmark or a walkable surface on a shared region boundary.
+- [`NavigationObstacle`](/reference/smoke-navigation/navigationobstacle/) (struct): A canonical blocked surface, such as a barrier, that gameplay placed in a region.
+- [`NavigationOcclusion`](/reference/smoke-navigation/navigationocclusion/) (class): Segment queries against the baked terrain and obstacle overlay of a TiledNavigation, without acquiring a tile.
+- [`NavigationOcclusionProfile`](/reference/smoke-navigation/navigationocclusionprofile/) (struct): The vertical extents the baked terrain adds to line-of-sight tests: how far an obstacle on a surface reaches above it and how thick a deck is below its top.
+- [`NavigationTile`](/reference/smoke-navigation/navigationtile/) (class): One region's streamed layered heightfield with exact shortest paths between surfaces.
+- [`RegionFlowField`](/reference/smoke-navigation/regionflowfield/) (class): Multi-source flow for a uniform, unobstructed region grid.
+- [`TiledNavigation`](/reference/smoke-navigation/tilednavigation/) (class): Partitioned navigation for a two-dimensional grid of regions whose tiles are layered heightfields.
+- [`TraversalRouteSegment`](/reference/smoke-navigation/traversalroutesegment/) (struct): Single leg of a planned contextual route.
+- [`TraversalSegmentKind`](/reference/smoke-navigation/traversalsegmentkind/) (enum): Distinguishes ordinary walkable segments from segments requiring a consumer-implemented traversal action.
+- [`TryResolveFormationTarget`](/reference/smoke-navigation/tryresolveformationtarget/) (delegate): Evaluates whether a desired world slot position is reachable from referencePosition and optionally projects it to a valid nearby walkable position.
+- [`VehicleFollowCommand`](/reference/smoke-navigation/vehiclefollowcommand/) (struct): Normalized steering, throttle, and braking command emitted by VehicleRouteFollower.
+- [`VehicleFollowState`](/reference/smoke-navigation/vehiclefollowstate/) (enum): Operational state reported by a VehicleRouteFollower.
+- [`VehicleNavigationProfile`](/reference/smoke-navigation/vehiclenavigationprofile/) (struct): Kinematic and geometric constraints of a vehicle for directed route planning and following.
+- [`VehicleRouteFollower`](/reference/smoke-navigation/vehicleroutefollower/) (class): Decoupled local route follower that tracks a VehicleRoutePlan using pure-pursuit steering, curvature-aware speed limiting, safe braking for dynamic blockages or unloaded regions, and bounded automatic replanning.
+- [`VehicleRouteGraph`](/reference/smoke-navigation/vehicleroutegraph/) (class): Directed 3D road/lane network decoupled from physical vehicles.
+- [`VehicleRouteNode`](/reference/smoke-navigation/vehicleroutenode/) (struct): Immutable waypoint node in a VehicleRouteGraph.
+- [`VehicleRoutePlan`](/reference/smoke-navigation/vehiclerouteplan/) (class): Result of planning a directed route across a VehicleRouteGraph.
+- [`VehicleRoutePlanner`](/reference/smoke-navigation/vehiclerouteplanner/) (class): Directed A\* route planner operating on a VehicleRouteGraph without any dependency on physical vehicle instances.
+- [`VehicleRouteSegment`](/reference/smoke-navigation/vehicleroutesegment/) (struct): Directed road/lane segment in a VehicleRouteGraph.
+- [`VehicleRouteStatus`](/reference/smoke-navigation/vehicleroutestatus/) (enum): Outcome of a directed vehicle route query.

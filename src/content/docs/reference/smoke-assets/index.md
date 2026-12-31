@@ -1,0 +1,78 @@
+---
+title: Smoke.Assets
+description: "Public types in Smoke.Assets: 69."
+editUrl: false
+tableOfContents: false
+prev: false
+next: false
+---
+
+- [`AnimationBinding`](/reference/smoke-assets/animationbinding/) (class): Resolves an authored clip binding during asset preparation.
+- [`AnimationBindingException`](/reference/smoke-assets/animationbindingexception/) (class)
+- [`AnimationPack`](/reference/smoke-assets/animationpack/) (class): A set of named clips authored on one source skeleton, ready to be retargeted onto a character: what the game reads from a motion pack.
+- [`AssetCache<T>`](/reference/smoke-assets/assetcache-1/) (class): Unified, Native AOT-safe asset cache with generational handles, reference counting, asynchronous loading, and timestamp-based hot-reload.
+- [`AssetColliderBox`](/reference/smoke-assets/assetcolliderbox/) (struct): Convex collider bounding box extracted from a COL\_\* node in a GLB asset.
+- [`AssetColliderProjection`](/reference/smoke-assets/assetcolliderprojection/) (class): Projects an asset collider into a world-space oriented box.
+- [`AssetExtractionHelpers`](/reference/smoke-assets/assetextractionhelpers/) (class)
+- [`AssetHandle<T>`](/reference/smoke-assets/assethandle-1/) (struct): Generational handle referencing a cached asset in an AssetCache&lt;T>.
+- [`AssetLoadState`](/reference/smoke-assets/assetloadstate/) (enum): Lifecycle state of an entry tracked by AssetCache&lt;T>.
+- [`AssetLodLevel`](/reference/smoke-assets/assetlodlevel/) (enum): Detail levels recognized by the mesh suffix parser.
+- [`AssetPrefetchQueue`](/reference/smoke-assets/assetprefetchqueue/) (class): Warms deduplicated assets across a bounded pool of background workers.
+- [`AssetRecordInfo`](/reference/smoke-assets/assetrecordinfo/) (struct): Diagnostic snapshot of a single asset entry in AssetCache&lt;T>.
+- [`AssetRegistry`](/reference/smoke-assets/assetregistry/) (class): Immutable snapshot of approved asset IDs and absolute paths.
+- [`AssetSocketBinding`](/reference/smoke-assets/assetsocketbinding/) (struct): Resolved socket or mechanical bone binding extracted from a glTF scene.
+- [`CookedAssetCache`](/reference/smoke-assets/cookedassetcache/) (class): Local disk cache for runtime-cooked GPU assets (BCn-compressed StaticModelAsset models and layered terrain splat texture arrays).
+- [`CookedAssetCompression`](/reference/smoke-assets/cookedassetcompression/) (class): Built-in .NET 11 Zstandard compression helpers for cooked asset, mesh, and animation payloads with zero third-party native dependencies and full Native AOT compatibility.
+- [`CookedTexture`](/reference/smoke-assets/cookedtexture/) (class): AOT-friendly cooked binary texture asset (.smkt) holding pre-decoded RGBA8 pixels and optional pre-generated mip levels.
+- [`HandPoseBinding`](/reference/smoke-assets/handposebinding/) (class): Resolves a named hand in a pose library and in its destination skeleton during loading.
+- [`HeightmapDecoder`](/reference/smoke-assets/heightmapdecoder/) (class): Decodes Zstandard-compressed unsigned 16-bit terrain samples into an exact-size buffer.
+- [`IImageDecoder`](/reference/smoke-assets/iimagedecoder/) (interface): Decodes encoded imported images into tightly packed RGBA8 textures.
+- [`ImportedAnimation`](/reference/smoke-assets/importedanimation/) (class)
+- [`ImportedAnimationChannel`](/reference/smoke-assets/importedanimationchannel/) (class): Keyframes for one TRS component of one scene node.
+- [`ImportedExtraProperty`](/reference/smoke-assets/importedextraproperty/) (struct): A bounded, immutable metadata entry extracted from glTF extras without retaining JsonElement.
+- [`ImportedExtraValueKind`](/reference/smoke-assets/importedextravaluekind/) (enum): Value kind for a bounded, AOT-safe glTF extras property.
+- [`ImportedImage`](/reference/smoke-assets/importedimage/) (struct): Encoded pixels from an embedded image in the source file.
+- [`ImportedImageFormat`](/reference/smoke-assets/importedimageformat/) (enum)
+- [`ImportedMesh`](/reference/smoke-assets/importedmesh/) (class): Geometry in mesh-local space.
+- [`ImportedScene`](/reference/smoke-assets/importedscene/) (class): CPU data for one imported scene.
+- [`ImportedSceneNode`](/reference/smoke-assets/importedscenenode/) (struct): An imported node.
+- [`ImportedSkin`](/reference/smoke-assets/importedskin/) (class): A glTF skin.
+- [`MsdfAssetLoader`](/reference/smoke-assets/msdfassetloader/) (class): Convenience AOT-safe MSDF font set loader wiring PngImageDecoder and Assets.AssetJsonContext into MsdfFontAtlasLoader.
+- [`PackArchive`](/reference/smoke-assets/packarchive/) (class): Indexed, Zstandard-compressed binary asset pack (.smpak, format SMPK v1) supporting zero-allocation random-access reads and FNV-1a 64-bit integrity verification.
+- [`PackArchiveReader`](/reference/smoke-assets/packarchivereader/) (class): Thread-safe random-access reader for .smpak archives using OS file handles without allocating during steady-state reads.
+- [`PackArchiveWriter`](/reference/smoke-assets/packarchivewriter/) (class): Builds .smpak archives with optional per-entry Zstandard compression.
+- [`PngImageDecoder`](/reference/smoke-assets/pngimagedecoder/) (class): Native AOT-compatible, BCL-only PNG decoder supporting non-interlaced 8-bit Grayscale, RGB, Palette (PLTE/tRNS), Grayscale+Alpha, and RGBA images with all five PNG scanline filters.
+- [`ResolvedAnimationBinding`](/reference/smoke-assets/resolvedanimationbinding/) (struct)
+- [`ResourceReferences`](/reference/smoke-assets/resourcereferences/) (struct): Tracks references independently of the caller's resource-retirement policy.
+- [`SceneBatchProjection`](/reference/smoke-assets/scenebatchprojection/) (class): CPU model bindings and world poses for an authored scene.
+- [`SceneBatchProjection.EntityProjection`](/reference/smoke-assets/scenebatchprojection-entityprojection/) (struct)
+- [`SceneBatchProjection.ModelBatch`](/reference/smoke-assets/scenebatchprojection-modelbatch/) (class)
+- [`SceneBox`](/reference/smoke-assets/scenebox/) (class)
+- [`SceneDocument`](/reference/smoke-assets/scenedocument/) (class): Versioned authoring data shared by the editor, cooker and distributed runtime.
+- [`SceneGrassField`](/reference/smoke-assets/scenegrassfield/) (class): GPU-placed grass on a landscape, in place of the grass model's blades and cards.
+- [`SceneHlodGroup`](/reference/smoke-assets/scenehlodgroup/) (class)
+- [`SceneHlodMember`](/reference/smoke-assets/scenehlodmember/) (class): Grounded offset from the proxy and the source pose used for its bake.
+- [`SceneImpostor`](/reference/smoke-assets/sceneimpostor/) (class): A baked octahedral impostor that replaces the entity's model from SwitchMeters to the camera.
+- [`SceneMapMetadata`](/reference/smoke-assets/scenemapmetadata/) (class): Optional data-driven world map, biome, weather, and save metadata on an authored SceneDocument.
+- [`ScenePlacement`](/reference/smoke-assets/sceneplacement/) (class): One authored entity.
+- [`SceneProjection`](/reference/smoke-assets/sceneprojection/) (class)
+- [`SceneShoreBank`](/reference/smoke-assets/sceneshorebank/) (class)
+- [`SceneVector`](/reference/smoke-assets/scenevector/) (struct)
+- [`SceneVehicleResistance`](/reference/smoke-assets/scenevehicleresistance/) (enum)
+- [`SceneWaterBand`](/reference/smoke-assets/scenewaterband/) (class)
+- [`SceneWaterBasin`](/reference/smoke-assets/scenewaterbasin/) (class)
+- [`SceneWaterFade`](/reference/smoke-assets/scenewaterfade/) (class)
+- [`SceneWaterGrade`](/reference/smoke-assets/scenewatergrade/) (class)
+- [`SceneWaterLobe`](/reference/smoke-assets/scenewaterlobe/) (class)
+- [`SceneWorldBox`](/reference/smoke-assets/sceneworldbox/) (struct)
+- [`SpatialBounds`](/reference/smoke-assets/spatialbounds/) (class): Axis-aligned world bounding box for spatial scene inspection.
+- [`SpatialEntityDump`](/reference/smoke-assets/spatialentitydump/) (class): One entity record in the spatial scene dump.
+- [`SpatialPhysicsState`](/reference/smoke-assets/spatialphysicsstate/) (class): Runtime physics properties for an entity in the spatial scene dump.
+- [`SpatialSceneDump`](/reference/smoke-assets/spatialscenedump/) (class): Versioned spatial scene dump document serialized to camelCase JSON for AI and headless inspection.
+- [`SpatialVector`](/reference/smoke-assets/spatialvector/) (class): 3D coordinate vector for spatial inspection and headless dumps.
+- [`StaticModelAsset`](/reference/smoke-assets/staticmodelasset/) (class): A static model projection and its material texture bindings.
+- [`StaticModelCollider`](/reference/smoke-assets/staticmodelcollider/) (struct): Oriented COL\_\* box in the model's own space.
+- [`StaticModelSocket`](/reference/smoke-assets/staticmodelsocket/) (struct): Authored Socket\_\* attachment or emitter transform in the model's own space.
+- [`StaticScene`](/reference/smoke-assets/staticscene/) (class): Editable entities and their bindings to one imported set of meshes and materials.
+- [`VirtualAssetStore`](/reference/smoke-assets/virtualassetstore/) (class): Layered virtual asset store resolving loose override files first, followed by mounted PackArchiveReader layers in reverse mount order (last mounted wins).
+- [`VolumetricCloudNoiseFile`](/reference/smoke-assets/volumetriccloudnoisefile/) (class): Reads and writes the .smcloud pack: the seven volumetric cloud noise textures behind one Zstandard stream.

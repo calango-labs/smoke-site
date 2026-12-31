@@ -1,0 +1,27 @@
+:root {
+  --sl-font: 'Segoe UI', system-ui, sans-serif;
+  --sl-content-width: 48rem;
+}
+:root:not([data-theme='light']) {
+  --sl-color-accent-low: #3a2008;
+  --sl-color-accent: #b85c00;
+  --sl-color-accent-high: #ffc98a;
+  --sl-color-gray-5: #34383d;
+  --sl-color-gray-6: #1f2327;
+  --sl-color-black: #14171a;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fbe3cb;
+  --sl-color-accent: #a34e00;
+  --sl-color-accent-high: #552800;
+}
+.hero { padding-block: clamp(2rem, 6vw, 4.5rem) 1rem; }
+.hero h1 { text-wrap: balance; }
+.hero .tagline { max-width: 60ch; text-wrap: pretty; }
+[data-has-hero] .main-pane .sl-markdown-content { max-width: 48rem; margin-inline: auto; }
+[data-has-hero] .hero > .stack, [data-has-hero] .hero .copy { text-align: start; align-items: flex-start; }
+[data-has-hero] .hero .actions { justify-content: flex-start; }
+[data-has-hero] .hero { display: block; max-width: 48rem; margin-inline: auto; }
+.sl-markdown-content img { border-radius: .5rem; }
+/* Long member signatures scroll inside their block, never the page. */
+.sl-markdown-content :is(h2, h3) { overflow-wrap: anywhere; }

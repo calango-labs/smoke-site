@@ -1,0 +1,210 @@
+---
+title: Smoke.Graphics.Abstractions
+description: "Public types in Smoke.Graphics.Abstractions: 201."
+editUrl: false
+tableOfContents: false
+prev: false
+next: false
+---
+
+- [`AsyncPipelineCompilationStats`](/reference/smoke-graphics-abstractions/asyncpipelinecompilationstats/) (struct): Runtime diagnostics for cache-probed asynchronous graphics pipeline compilation.
+- [`AsyncPipelineCompilationTracker`](/reference/smoke-graphics-abstractions/asyncpipelinecompilationtracker/) (class): Allocation-free state tracker for cache-probed asynchronous pipeline compilation, guarding against stale generation completions across swapchain or pipeline recreation.
+- [`AsyncPipelineSlot`](/reference/smoke-graphics-abstractions/asyncpipelineslot/) (enum): Identifies a scene or skinned graphics pipeline slot eligible for asynchronous background compilation.
+- [`AsyncPipelineState`](/reference/smoke-graphics-abstractions/asyncpipelinestate/) (enum): Compilation lifecycle state of an AsyncPipelineSlot.
+- [`AutoExposureSettings`](/reference/smoke-graphics-abstractions/autoexposuresettings/) (struct): Compute-histogram automatic exposure adaptation settings for IRenderSettings.AutoExposure.
+- [`BrdfLutBuilder`](/reference/smoke-graphics-abstractions/brdflutbuilder/) (class): Generates a 256×256 split-sum GGX BRDF integration lookup table (scale, bias in FP16 RG) using Hammersley importance sampling.
+- [`ClearcoatProfile`](/reference/smoke-graphics-abstractions/clearcoatprofile/) (struct): Secondary dielectric clearcoat lobe parameters for car paint, lacquered wood, and glazed finishes.
+- [`CloudNoiseTexture`](/reference/smoke-graphics-abstractions/cloudnoisetexture/) (class): One tiling 8-bit noise texture of the volumetric clouds: 2D when CloudNoiseTexture.Depth is 1, otherwise 3D.
+- [`ClusteredLightGrid`](/reference/smoke-graphics-abstractions/clusteredlightgrid/) (class): Tile and depth-slice layout plus zero-allocation CPU culling for clustered local lights (up to 256 lights).
+- [`ColorGrade`](/reference/smoke-graphics-abstractions/colorgrade/) (struct): Display-referred colour grading applied after tone mapping.
+- [`ColorLut3DBuilder`](/reference/smoke-graphics-abstractions/colorlut3dbuilder/) (class): Zero-allocation CPU generator for 32×32×32 RGBA8 3D color-grading lookup tables derived from ColorGrade.
+- [`CompressedMeshVertex`](/reference/smoke-graphics-abstractions/compressedmeshvertex/) (struct): Compact 32-byte GPU vertex layout (46.7% smaller than MeshVertex): full-precision position, RGBA8 vertex color, 2-byte signed octahedral normal, and FP16 (Half) UVs and tangents.
+- [`CompressedSkinWeights`](/reference/smoke-graphics-abstractions/compressedskinweights/) (struct): Compact 8-byte GPU skinning influence layout (66.7% smaller than MeshSkinWeights): four 8-bit joint indices (matching SkinnedMeshData.MaximumJoints = 256) and four 8-bit UNORM weights adjusted so their quantized sum equals 255.
+- [`DebugDrawList`](/reference/smoke-graphics-abstractions/debugdrawlist/) (class): Fixed-capacity, zero-allocation 3D wireframe debug draw buffer supporting both depth-tested world lines and always-on-top X-ray overlay lines.
+- [`DebugLineVertex`](/reference/smoke-graphics-abstractions/debuglinevertex/) (struct): 3D debug line vertex with world position and packed sRGB color.
+- [`DecalPool`](/reference/smoke-graphics-abstractions/decalpool/) (class): Fixed-capacity, zero-allocation ring buffer of surface-aligned world decals rendered via GPU instancing with MaterialAlphaMode.Blend.
+- [`DecalSpawnInfo`](/reference/smoke-graphics-abstractions/decalspawninfo/) (struct): Immutable descriptor for spawning a surface-aligned world decal.
+- [`DepthOfFieldSettings`](/reference/smoke-graphics-abstractions/depthoffieldsettings/) (struct): Optional depth-of-field post-processing settings for IRenderSettings.DepthOfField.
+- [`DepthSort`](/reference/smoke-graphics-abstractions/depthsort/) (class): Allocation-free sorting helpers for front-to-back opaque draw ordering.
+- [`DirectionalLight`](/reference/smoke-graphics-abstractions/directionallight/) (struct): Primary directional light parameters in linear RGB and world/scene space.
+- [`DrawIndexedIndirectCommand`](/reference/smoke-graphics-abstractions/drawindexedindirectcommand/) (struct): Matches Vulkan's native VkDrawIndexedIndirectCommand 20-byte struct layout for GPU-driven rendering.
+- [`DynamicRenderScaleController`](/reference/smoke-graphics-abstractions/dynamicrenderscalecontroller/) (class): Allocation-free closed-loop controller adjusting render scale from completed ViewportGpuFrameTiming samples using exponential moving average smoothing, hysteresis watermarks, and frame cooldowns.
+- [`DynamicRenderScaleSettings`](/reference/smoke-graphics-abstractions/dynamicrenderscalesettings/) (struct): Closed-loop GPU-time-driven dynamic render scale policy for IRenderSettings.DynamicRenderScale.
+- [`DynamicRenderScaleStats`](/reference/smoke-graphics-abstractions/dynamicrenderscalestats/) (struct): Runtime diagnostics for closed-loop dynamic render scaling.
+- [`EnvironmentLightingPreset`](/reference/smoke-graphics-abstractions/environmentlightingpreset/) (struct): Bundled directional light and atmosphere presets for different times of day.
+- [`FlipbookFrameSample`](/reference/smoke-graphics-abstractions/flipbookframesample/) (struct): Evaluated flipbook atlas sample for a single particle at a point in its lifetime.
+- [`FoliageFadeDrawDistance`](/reference/smoke-graphics-abstractions/foliagefadedrawdistance/) (class): Finds a conservative near cutoff for instanced foliage cards using the viewport foliage vertex shader.
+- [`FoliageImpostorBuilder`](/reference/smoke-graphics-abstractions/foliageimpostorbuilder/) (class): Builds ultra-low-poly cross-quad billboard impostor meshes and distance-banded GPU instance ranges for open-world 5 km vegetation rendering with MaterialShaderPreset.FoliageWind.
+- [`FoliagePalette`](/reference/smoke-graphics-abstractions/foliagepalette/) (struct): Gradient map for foliage cards (MeshMaterial.FoliageColors): the card's brightness picks a colour between a shade and a light, and world-space noise picks between two such pairs, so a field shifts between, say, straw gold and olive green without any change to the texture.
+- [`FontRole`](/reference/smoke-graphics-abstractions/fontrole/) (enum): Semantic MSDF font roles aligned with the default UI theme.
+- [`FontRoleExtensions`](/reference/smoke-graphics-abstractions/fontroleextensions/) (class)
+- [`FrameReadbackState`](/reference/smoke-graphics-abstractions/framereadbackstate/) (struct): Snapshot of the current opt-in frame readback state reported by an IFrameCapture backend.
+- [`FrustumCulling`](/reference/smoke-graphics-abstractions/frustumculling/) (class): Allocation-free SIMD batch frustum culling entry points over contiguous Structure-of-Arrays (SoA) bounds.
+- [`GpuParticleBurst`](/reference/smoke-graphics-abstractions/gpuparticleburst/) (struct): An immediate burst emitted into an active GPU particle simulation.
+- [`GpuParticleSystemDescription`](/reference/smoke-graphics-abstractions/gpuparticlesystemdescription/) (class): Configuration for the optional compute-backed GPU particle simulation pass.
+- [`GraphicsAdapterType`](/reference/smoke-graphics-abstractions/graphicsadaptertype/) (enum): Hardware class of a graphics adapter, ordered from lowest to highest capability.
+- [`GraphicsDeviceInfo`](/reference/smoke-graphics-abstractions/graphicsdeviceinfo/) (class): Stable, API-independent information about a graphics adapter.
+- [`GraphicsFeatureFallback`](/reference/smoke-graphics-abstractions/graphicsfeaturefallback/) (struct): Diagnostic entry explaining one automatic feature degradation or hardware limit clamp.
+- [`GraphicsFeatureFallbackKind`](/reference/smoke-graphics-abstractions/graphicsfeaturefallbackkind/) (enum): Category of automatic degradation or clamp applied for hardware resilience.
+- [`GraphicsFeatureFlags`](/reference/smoke-graphics-abstractions/graphicsfeatureflags/) (enum): Optional GPU features probed at device selection time.
+- [`GraphicsHardwareAssessment`](/reference/smoke-graphics-abstractions/graphicshardwareassessment/) (class): Complete hardware tier classification, safe limits, and fallback diagnostics for an adapter.
+- [`GraphicsHardwareCapabilities`](/reference/smoke-graphics-abstractions/graphicshardwarecapabilities/) (struct): Portable snapshot of a graphics adapter's hardware limits and optional features.
+- [`GraphicsHardwareLimits`](/reference/smoke-graphics-abstractions/graphicshardwarelimits/) (struct): Hardware-safe rendering limits derived from a GraphicsHardwareCapabilities snapshot.
+- [`GraphicsHardwareTierEvaluator`](/reference/smoke-graphics-abstractions/graphicshardwaretierevaluator/) (class): Evaluates GraphicsHardwareCapabilities into a quality tier, safe feature limits, and graceful degradation rules without hard-coding GPU vendor names.
+- [`GraphicsQualityGroup`](/reference/smoke-graphics-abstractions/graphicsqualitygroup/) (enum): Independent rendering feature groups controlled by GraphicsQualitySettings.
+- [`GraphicsQualityLevel`](/reference/smoke-graphics-abstractions/graphicsqualitylevel/) (enum): Scalability tier for graphics quality presets and individual feature groups.
+- [`GraphicsQualityLock`](/reference/smoke-graphics-abstractions/graphicsqualitylock/) (struct): Inclusive minimum and maximum quality level constraint for a GraphicsQualityGroup.
+- [`GraphicsQualityProfile`](/reference/smoke-graphics-abstractions/graphicsqualityprofile/) (class): Configurable mapping from GraphicsQualitySettings and presets to IRenderSettings.
+- [`GraphicsQualitySettings`](/reference/smoke-graphics-abstractions/graphicsqualitysettings/) (struct): Per-group quality selections and internal render scale applied to an IRenderSettings target.
+- [`GrassFieldDescription`](/reference/smoke-graphics-abstractions/grassfielddescription/) (class): Grass over a heightfield that starts at the world origin.
+- [`GrassFieldStyle`](/reference/smoke-graphics-abstractions/grassfieldstyle/) (class): Look of a GPU grass field.
+- [`GridRectangle`](/reference/smoke-graphics-abstractions/gridrectangle/) (struct): An axis-aligned rectangle covering cells of one nonzero label in a grid.
+- [`GridRectangles`](/reference/smoke-graphics-abstractions/gridrectangles/) (struct): Partitions a row-major grid into disjoint rectangles of equal labels, skipping zeros.
+- [`GroundOpenings`](/reference/smoke-graphics-abstractions/groundopenings/) (class): Where a grass field opens onto bare soil.
+- [`HiZPyramidLayout`](/reference/smoke-graphics-abstractions/hizpyramidlayout/) (class): Helpers for sizing a hierarchical max-Z (Hi-Z) mip chain covering any active viewport extent.
+- [`HighCloudLayer`](/reference/smoke-graphics-abstractions/highcloudlayer/) (struct): A thin upper deck above the volumetric layer.
+- [`IFrameCapture`](/reference/smoke-graphics-abstractions/iframecapture/) (interface): Frame readback and screenshot capture contract.
+- [`IGraphicsDeviceProbe`](/reference/smoke-graphics-abstractions/igraphicsdeviceprobe/) (interface): Reports adapters available to a graphics backend.
+- [`IMaterialShaderRegistry`](/reference/smoke-graphics-abstractions/imaterialshaderregistry/) (interface): Registers game-supplied material shaders for use via MeshMaterial.CustomShader.
+- [`IMeshUploadBatch`](/reference/smoke-graphics-abstractions/imeshuploadbatch/) (interface): Optional renderer-thread grouping of mesh additions.
+- [`IPipelineCacheDiagnostics`](/reference/smoke-graphics-abstractions/ipipelinecachediagnostics/) (interface): Optional diagnostics contract implemented by renderers that persist compiled pipelines.
+- [`IRenderSettings`](/reference/smoke-graphics-abstractions/irendersettings/) (interface): Renderer quality, lighting, shadow, and post-processing settings.
+- [`ISceneRenderQueue`](/reference/smoke-graphics-abstractions/iscenerenderqueue/) (interface): Camera and 3D static/skinned mesh batch submission contract.
+- [`IUIRenderer`](/reference/smoke-graphics-abstractions/iuirenderer/) (interface): 2D and world-space 3D MSDF UI and overlay submission contract.
+- [`IViewportRenderer`](/reference/smoke-graphics-abstractions/iviewportrenderer/) (interface): Graphics-API-agnostic viewport renderer contract shared by runtime applications, demos, and tools.
+- [`IViewportRendererDiagnostics`](/reference/smoke-graphics-abstractions/iviewportrendererdiagnostics/) (interface): Graphics-API-agnostic frame timing, visibility, and memory budget diagnostics contract.
+- [`IViewportShaderHotReload`](/reference/smoke-graphics-abstractions/iviewportshaderhotreload/) (interface): Optional hot-reload capability for reloading compiled SPIR-V shaders from disk at runtime.
+- [`IVolumetricCloudRenderer`](/reference/smoke-graphics-abstractions/ivolumetriccloudrenderer/) (interface): Optional renderer capability: a ray-marched cloud layer over the opaque scene and under translucent geometry.
+- [`IVolumetricFogRenderer`](/reference/smoke-graphics-abstractions/ivolumetricfogrenderer/) (interface): A renderer that draws VolumetricFogSettings.
+- [`IVramBudgetProvider`](/reference/smoke-graphics-abstractions/ivrambudgetprovider/) (interface): Backend-agnostic provider of live device-local VRAM budget snapshots for headless-testable mip streaming.
+- [`LakeWater`](/reference/smoke-graphics-abstractions/lakewater/) (struct): Look of the built-in lake surface: wind waves, refraction, depth tint, shore foam and traced reflections.
+- [`LightProbeBaker`](/reference/smoke-graphics-abstractions/lightprobebaker/) (class): Headless offline and procedural baker for SphericalHarmonicsL2 probes and LightProbeVolume grids from environment maps, sky atmosphere, and local lights.
+- [`LightProbeVolume`](/reference/smoke-graphics-abstractions/lightprobevolume/) (class): Regular 3D world-space grid of L2 spherical-harmonic light probes providing diffuse global illumination via trilinear interpolation and smooth box-boundary blending.
+- [`LimbSway`](/reference/smoke-graphics-abstractions/limbsway/) (class): The per-vertex number that lets viewport.vert sway each limb of a plant on its own: 64 + 32 \* flex (0..60) + limb (0..31).
+- [`LocalLight`](/reference/smoke-graphics-abstractions/locallight/) (struct): Portable point or spot light in linear RGB and world-space coordinates.
+- [`LocalLightBeamProfile`](/reference/smoke-graphics-abstractions/locallightbeamprofile/) (enum): Angular beam shape evaluated for local spot lights.
+- [`LocalShadowAtlasLayout`](/reference/smoke-graphics-abstractions/localshadowatlaslayout/) (class): Atlas tile packing layout for shadow-casting local spot lights inside a 2048×2048 depth texture (4×4 512×512 tiles).
+- [`MaterialAlphaMode`](/reference/smoke-graphics-abstractions/materialalphamode/) (enum): glTF alpha modes.
+- [`MaterialProfileFeatures`](/reference/smoke-graphics-abstractions/materialprofilefeatures/) (enum): Bitmask of optional extended PBR shading features enabled on a MeshMaterial.
+- [`MaterialShaderDescription`](/reference/smoke-graphics-abstractions/materialshaderdescription/) (struct): Pre-compiled SPIR-V bytecode and pipeline flags for a custom material shader sharing the engine's scene layout.
+- [`MaterialShaderHandle`](/reference/smoke-graphics-abstractions/materialshaderhandle/) (struct): Typed handle identifying a registered custom material shader owned by an IViewportRenderer.
+- [`MaterialShaderPreset`](/reference/smoke-graphics-abstractions/materialshaderpreset/) (enum): Shader evaluation preset selecting surface response in the PBR viewport fragment shader.
+- [`MaterialShaderVariantSet`](/reference/smoke-graphics-abstractions/materialshadervariantset/) (class): Maps resolved feature masks from a ShaderFeatureSet to registered MaterialShaderHandles, providing zero-allocation variant resolution with base-handle fallback.
+- [`MeshBatchHandle`](/reference/smoke-graphics-abstractions/meshbatchhandle/) (struct): Typed handle identifying a static resident mesh batch owned by an IViewportRenderer.
+- [`MeshData`](/reference/smoke-graphics-abstractions/meshdata/) (class): CPU-side triangle-list mesh data, ready for a graphics backend to upload.
+- [`MeshDeformationLattice`](/reference/smoke-graphics-abstractions/meshdeformationlattice/) (struct): Compact 3×2×4 (24-node) volumetric Free-Form Deformation (FFD) lattice in mesh-local coordinates.
+- [`MeshDeformationLattice.NodeBuffer`](/reference/smoke-graphics-abstractions/meshdeformationlattice-nodebuffer/) (struct)
+- [`MeshDent`](/reference/smoke-graphics-abstractions/meshdent/) (struct): Mesh-local deformation.
+- [`MeshDistanceRange`](/reference/smoke-graphics-abstractions/meshdistancerange/) (struct): Camera distances in world units for a mesh pose.
+- [`MeshDistanceSelector`](/reference/smoke-graphics-abstractions/meshdistanceselector/) (class): Switches several poses together around one anchor, independently of per-model LOD.
+- [`MeshMaterial`](/reference/smoke-graphics-abstractions/meshmaterial/) (struct): Material factors shared by all indices in a mesh primitive.
+- [`MeshMemoryCategory`](/reference/smoke-graphics-abstractions/meshmemorycategory/) (enum): Explicit GPU memory ownership category for a live mesh allocation.
+- [`MeshMemoryRecord`](/reference/smoke-graphics-abstractions/meshmemoryrecord/) (struct): One unique live mesh allocation set.
+- [`MeshPrimitive`](/reference/smoke-graphics-abstractions/meshprimitive/) (struct): An indexed range rendered with one material.
+- [`MeshSampler`](/reference/smoke-graphics-abstractions/meshsampler/) (struct): Sampler state for a sampled mesh texture.
+- [`MeshSkinWeights`](/reference/smoke-graphics-abstractions/meshskinweights/) (struct): Up to four joint influences for one skinned vertex.
+- [`MeshSurfaceQuery`](/reference/smoke-graphics-abstractions/meshsurfacequery/) (class): Allocation-free vertical surface height queries over a posed triangle-list MeshData.
+- [`MeshTexture`](/reference/smoke-graphics-abstractions/meshtexture/) (struct): References an image in the accompanying image collection.
+- [`MeshUploadTiming`](/reference/smoke-graphics-abstractions/meshuploadtiming/) (struct): CPU intervals for scene uploads.
+- [`MeshVertex`](/reference/smoke-graphics-abstractions/meshvertex/) (struct): A packed position, linear RGB vertex color, object-space normal, texture coordinate and tangent.
+- [`MipStreamingAction`](/reference/smoke-graphics-abstractions/mipstreamingaction/) (enum): Direction of a scheduled mip-residency change produced by TextureMipStreamingOrchestrator.
+- [`MipStreamingOperation`](/reference/smoke-graphics-abstractions/mipstreamingoperation/) (struct): Single scheduled mip-residency transition for one tracked texture slot.
+- [`MorphTarget`](/reference/smoke-graphics-abstractions/morphtarget/) (class): A single named morph target containing one displacement delta per mesh vertex.
+- [`MorphTargetDelta`](/reference/smoke-graphics-abstractions/morphtargetdelta/) (struct): Per-vertex displacement deltas for a single morph target in bind space.
+- [`MorphTargetSet`](/reference/smoke-graphics-abstractions/morphtargetset/) (class): Collection of morph targets and default weights bound to a mesh's vertex count.
+- [`MotionBlurSettings`](/reference/smoke-graphics-abstractions/motionblursettings/) (struct): Optional camera and per-object motion blur settings for IRenderSettings.MotionBlur.
+- [`MsdfAtlasHeaderJson`](/reference/smoke-graphics-abstractions/msdfatlasheaderjson/) (class)
+- [`MsdfAtlasJsonDocument`](/reference/smoke-graphics-abstractions/msdfatlasjsondocument/) (class)
+- [`MsdfBoundsJson`](/reference/smoke-graphics-abstractions/msdfboundsjson/) (class)
+- [`MsdfFontAtlas`](/reference/smoke-graphics-abstractions/msdffontatlas/) (class): Loaded MSDF font metrics paired with its GPU-ready linear SDF/MSDF atlas texture.
+- [`MsdfFontAtlasLoader`](/reference/smoke-graphics-abstractions/msdffontatlasloader/) (class): Native AOT-safe (zero-reflection) MSDF font metrics and atlas loader supporting binary (.msdf.bin), source-generated JSON (msdf-atlas-gen format), and procedural embedded SDF fallbacks.
+- [`MsdfFontAtlasSet`](/reference/smoke-graphics-abstractions/msdffontatlasset/) (class): Complete 3-role MSDF typography bundle (TypewriterHeader, FieldReportBody, AnalogTabularNumber).
+- [`MsdfFontMetricsTable`](/reference/smoke-graphics-abstractions/msdffontmetricstable/) (class): Allocation-free MSDF glyph lookup covering ASCII and Portuguese Latin-1 codepoints (U+0000..U+00FF).
+- [`MsdfGlyphJson`](/reference/smoke-graphics-abstractions/msdfglyphjson/) (class)
+- [`MsdfGlyphMetrics`](/reference/smoke-graphics-abstractions/msdfglyphmetrics/) (struct): Per-glyph MSDF layout and atlas UV bounds in normalized font em coordinates.
+- [`OccluderBox`](/reference/smoke-graphics-abstractions/occluderbox/) (struct): Oriented bounding volume representing a solid world-space occluder for CPU visibility culling.
+- [`OctahedralNormal`](/reference/smoke-graphics-abstractions/octahedralnormal/) (class): Signed 8-bit octahedral normal projection/reconstruction helpers mapping unit 3D normals onto 2 bytes (VK\_FORMAT\_R8G8\_SNORM).
+- [`ParticleEmitterConfig`](/reference/smoke-graphics-abstractions/particleemitterconfig/) (struct): Emission and simulation parameters for a zero-allocation ParticleSystem.
+- [`ParticleFlipbookConfig`](/reference/smoke-graphics-abstractions/particleflipbookconfig/) (struct): Grid layout and playback settings for flipbook texture atlas animation on particles.
+- [`ParticleSystem`](/reference/smoke-graphics-abstractions/particlesystem/) (class): Fixed-capacity, deterministic, zero-allocation particle simulator that outputs ViewportMeshInstance poses ready for GPU-instanced rendering with MaterialAlphaMode.Blend.
+- [`PipelineCacheDiagnosticSummary`](/reference/smoke-graphics-abstractions/pipelinecachediagnosticsummary/) (struct): Pipeline cache startup statistics exposed without referencing a concrete graphics backend.
+- [`PngImageWriter`](/reference/smoke-graphics-abstractions/pngimagewriter/) (class): Native AOT-compatible, BCL-only PNG encoder writing valid non-interlaced 8-bit RGBA images using uncompressed DEFLATE / Zlib blocks and CRC-32 / Adler-32 checksums.
+- [`PostProcessRenderGraphHandles`](/reference/smoke-graphics-abstractions/postprocessrendergraphhandles/) (struct): Image handles used when recording post-process pass transitions in a RenderGraphStateTracker.
+- [`PostProcessSchedule`](/reference/smoke-graphics-abstractions/postprocessschedule/) (struct): Resolved set of offscreen post-processing passes scheduled for a frame.
+- [`PostProcessScheduleInput`](/reference/smoke-graphics-abstractions/postprocessscheduleinput/) (struct): Inputs for scheduling optional offscreen post-processing passes for a single frame.
+- [`PostProcessScheduler`](/reference/smoke-graphics-abstractions/postprocessscheduler/) (class): Portable, zero-allocation scheduler for optional post-processing passes and their render-graph image transitions.
+- [`PrefilteredSkyCubemapBuilder`](/reference/smoke-graphics-abstractions/prefilteredskycubemapbuilder/) (class): Builds a 5-mip 64×64 prefiltered HDR sky environment cubemap (FP16 RGBA) from atmospheric horizon, sky, and ground colors.
+- [`RainOcclusionLayout`](/reference/smoke-graphics-abstractions/rainocclusionlayout/) (class): Layout of the rain occlusion map: the height in world metres of the highest static surface over each cell of a square window around the camera.
+- [`ReflectionProbe`](/reference/smoke-graphics-abstractions/reflectionprobe/) (struct): Local reflection probe with parallax box projection inside an axis-aligned world-space volume.
+- [`RenderGraphImageHandle`](/reference/smoke-graphics-abstractions/rendergraphimagehandle/) (struct): Typed handle identifying an image resource tracked by a RenderGraphStateTracker.
+- [`RenderGraphImageTransition`](/reference/smoke-graphics-abstractions/rendergraphimagetransition/) (struct): Planned state transition emitted by RenderGraphStateTracker for barrier batching.
+- [`RenderGraphImageUsage`](/reference/smoke-graphics-abstractions/rendergraphimageusage/) (enum): Semantic GPU usage state of a render-graph image resource.
+- [`RenderGraphStateTracker`](/reference/smoke-graphics-abstractions/rendergraphstatetracker/) (class): Portable, zero-allocation declarative resource-state tracker for frame render graphs.
+- [`RgbaTextureImage`](/reference/smoke-graphics-abstractions/rgbatextureimage/) (struct): Top-down, tightly packed pixel or block-compressed mip-chain image with color space and format metadata.
+- [`RibbonAlignment`](/reference/smoke-graphics-abstractions/ribbonalignment/) (enum): Orientation mode for ribbon cross-sections.
+- [`RibbonTrailConfig`](/reference/smoke-graphics-abstractions/ribbontrailconfig/) (struct): Configuration for a zero-allocation RibbonTrailSystem.
+- [`RibbonTrailSystem`](/reference/smoke-graphics-abstractions/ribbontrailsystem/) (class): Fixed-capacity, zero-allocation ribbon/trail emitter that stores points in a ring buffer, ages and expires points in place, and writes triangle-list strip geometry directly into caller-provided spans.
+- [`ScreenSizeCullingPolicy`](/reference/smoke-graphics-abstractions/screensizecullingpolicy/) (struct): Screen-space projected pixel-diameter culling and optional soft dither fade margin for visible instances.
+- [`ScreenSizeVisibility`](/reference/smoke-graphics-abstractions/screensizevisibility/) (class): Zero-allocation screen-space projected size and dither opacity helpers.
+- [`ShaderFeatureDefinition`](/reference/smoke-graphics-abstractions/shaderfeaturedefinition/) (struct): Describes one toggleable material shader feature bit with optional dependency and conflict masks.
+- [`ShaderFeatureSet`](/reference/smoke-graphics-abstractions/shaderfeatureset/) (class): Immutable, Native AOT-compatible set of shader features (up to 64 bits) supporting transitive dependency resolution, conflict checking, and canonical variant suffix formatting.
+- [`ShadowCascadeCacheTracker`](/reference/smoke-graphics-abstractions/shadowcascadecachetracker/) (class): Allocation-free per-cascade cache tracker deciding which directional shadow cascades must re-render on a frame.
+- [`ShadowCascadeFitRequest`](/reference/smoke-graphics-abstractions/shadowcascadefitrequest/) (struct): Inputs for fitting directional shadow cascades around the camera frustum and scene bounds.
+- [`ShadowCascadeFitter`](/reference/smoke-graphics-abstractions/shadowcascadefitter/) (class): Pure-math directional shadow cascade fitter with texel-snapped orthographic projections and conservative light-space frusta for caster culling.
+- [`ShadowCascadeUpdatePolicy`](/reference/smoke-graphics-abstractions/shadowcascadeupdatepolicy/) (struct): Configuration for staggered cascade shadow map updates in IRenderSettings.ShadowCascadePolicy.
+- [`SkinnedBatchHandle`](/reference/smoke-graphics-abstractions/skinnedbatchhandle/) (struct): Typed handle identifying a GPU-skinned mesh batch owned by an IViewportRenderer.
+- [`SkinnedMeshComposition`](/reference/smoke-graphics-abstractions/skinnedmeshcomposition/) (class): Combines meshes expressed in the same joint and texture index spaces.
+- [`SkinnedMeshData`](/reference/smoke-graphics-abstractions/skinnedmeshdata/) (class): A triangle-list mesh in bind space with per-vertex joint influences for GPU skinning.
+- [`SkyIrradiance`](/reference/smoke-graphics-abstractions/skyirradiance/) (class): Diffuse sky lighting as nine spherical-harmonic coefficients, replacing the two-colour hemisphere ambient.
+- [`SoftwareOcclusionBuffer`](/reference/smoke-graphics-abstractions/softwareocclusionbuffer/) (class): Low-resolution CPU hierarchical depth buffer (rasterized occluder boxes + conservative max-Z mip chain) for rejecting completely occluded scene instances with zero per-frame heap allocations.
+- [`SolarPosition`](/reference/smoke-graphics-abstractions/solarposition/) (class): Solar direction for a time, latitude and declination in world coordinates.
+- [`SphericalHarmonicsL2`](/reference/smoke-graphics-abstractions/sphericalharmonicsl2/) (struct): Nine L2 real spherical-harmonic RGB irradiance coefficients (bands 0 to 2), using the same axis order (L00, L1-1 (y), L10 (z), L11 (x), L2-2 (xy), L2-1 (yz), L20 (3z²-1), L21 (xz), L22 (x²-y²)) and pre-applied cosine-lobe factors (1, 2/3, 1/4) as SkyIrradiance.
+- [`SplatControlRect`](/reference/smoke-graphics-abstractions/splatcontrolrect/) (struct): World-space XZ rectangle (origin and size in metres) covered by a terrain splat control map.
+- [`SplatPainter`](/reference/smoke-graphics-abstractions/splatpainter/) (delegate): Writes the ground-layer weights at a world position into weights (one entry per layer).
+- [`SubsurfaceProfile`](/reference/smoke-graphics-abstractions/subsurfaceprofile/) (struct): Wrap diffuse and backlit subsurface scattering parameters for skin, foliage, wax, and thin organics.
+- [`TerrainGridIndices`](/reference/smoke-graphics-abstractions/terraingridindices/) (class): Writes a regular surface grid with upward-facing triangles and a consistent cell diagonal.
+- [`TerrainSplatControlMap`](/reference/smoke-graphics-abstractions/terrainsplatcontrolmap/) (class): Rasterizes ground paint into the per-pixel control map of an array terrain splat (MeshMaterial.SplatControlTextureIndex).
+- [`TextureAddressMode`](/reference/smoke-graphics-abstractions/textureaddressmode/) (enum)
+- [`TextureColorSpace`](/reference/smoke-graphics-abstractions/texturecolorspace/) (enum): Color space of a sampled texture image (sRGB for color maps, Linear for normal/roughness/metallic/AO data).
+- [`TextureFilter`](/reference/smoke-graphics-abstractions/texturefilter/) (enum)
+- [`TextureMipResidencyState`](/reference/smoke-graphics-abstractions/texturemipresidencystate/) (struct): Current residency and priority snapshot of a tracked texture slot.
+- [`TextureMipStreamingOrchestrator`](/reference/smoke-graphics-abstractions/texturemipstreamingorchestrator/) (class): Fixed-capacity, zero-allocation mip-streaming orchestrator enforcing a hard VRAM budget with priority-based promotion/demotion, per-frame upload throttling, and hysteresis.
+- [`TextureMipStreamingSettings`](/reference/smoke-graphics-abstractions/texturemipstreamingsettings/) (struct): Hard-VRAM-ceiling dynamic mip-streaming policy paired with Vulkan Host Image Copy and staging uploads.
+- [`TextureMipStreamingStats`](/reference/smoke-graphics-abstractions/texturemipstreamingstats/) (struct): Live diagnostics for Vulkan Host Image Copy uploads and dynamic mip residency.
+- [`TexturePixelFormat`](/reference/smoke-graphics-abstractions/texturepixelformat/) (enum): Pixel or GPU block-compression storage format for cooked texture mip levels.
+- [`TextureTriangleRasterizer`](/reference/smoke-graphics-abstractions/texturetrianglerasterizer/) (class): Fills RGB channels of an RGBA8 image at covered pixel centers.
+- [`ToneMapper`](/reference/smoke-graphics-abstractions/tonemapper/) (enum): Curve that brings linear scene colour into display range.
+- [`TransientAliasPlanSummary`](/reference/smoke-graphics-abstractions/transientaliasplansummary/) (struct): Aggregate aliasing efficiency metrics emitted by TransientResourceAliasPlanner.
+- [`TransientImageDescriptor`](/reference/smoke-graphics-abstractions/transientimagedescriptor/) (struct): Lifetime and memory requirements for a transient render-graph image target.
+- [`TransientMemoryPlacement`](/reference/smoke-graphics-abstractions/transientmemoryplacement/) (struct): Planned heap offset assignment for a transient render-graph target.
+- [`TransientResourceAliasPlanner`](/reference/smoke-graphics-abstractions/transientresourcealiasplanner/) (class): Zero-allocation lifetime-interval memory aliaser for transient render-graph targets.
+- [`TransmissionProfile`](/reference/smoke-graphics-abstractions/transmissionprofile/) (struct): Optical transmission, refraction, and Beer-Lambert volume attenuation parameters for glass, windows, and scopes.
+- [`UIColorRgba`](/reference/smoke-graphics-abstractions/uicolorrgba/) (struct): Packed 8-bit sRGB/alpha UI color convertible to linear shader floats.
+- [`UIDrawList`](/reference/smoke-graphics-abstractions/uidrawlist/) (class): Pre-allocated, zero-allocation per-frame UI draw list collecting MSDF glyph quads and panel rectangles alongside a fixed scratch character buffer for dynamic tabular numbers.
+- [`UIGlyphQuad`](/reference/smoke-graphics-abstractions/uiglyphquad/) (struct): GPU-ready textured MSDF glyph quad emitted into pre-allocated draw lists.
+- [`UIPalette`](/reference/smoke-graphics-abstractions/uipalette/) (class): Official UI color palette for overlays and menus.
+- [`UIPanelQuad`](/reference/smoke-graphics-abstractions/uipanelquad/) (struct): A solid or image-backed UI panel emitted alongside MSDF glyph quads.
+- [`ViewportAtmosphere`](/reference/smoke-graphics-abstractions/viewportatmosphere/) (struct): Linear sky colors, hemisphere ambient fill, and radial/height fog parameters in world units.
+- [`ViewportFrameStats`](/reference/smoke-graphics-abstractions/viewportframestats/) (struct): Per-frame CPU submission, visibility, shadow, and skinning diagnostics from a viewport renderer.
+- [`ViewportGpuFrameTiming`](/reference/smoke-graphics-abstractions/viewportgpuframetiming/) (struct): Elapsed GPU time for a successful present.
+- [`ViewportMemoryHeapBudget`](/reference/smoke-graphics-abstractions/viewportmemoryheapbudget/) (struct): Capacity and driver estimates for a graphics memory heap, in bytes.
+- [`ViewportMemorySnapshot`](/reference/smoke-graphics-abstractions/viewportmemorysnapshot/) (struct): Retained GPU memory vs.
+- [`ViewportMeshInstance`](/reference/smoke-graphics-abstractions/viewportmeshinstance/) (struct): A mesh pose with positive scale applied before rotation and translation.
+- [`ViewportOverlayRectangle`](/reference/smoke-graphics-abstractions/viewportoverlayrectangle/) (struct): A filled rectangle in drawable pixels, measured from the top left.
+- [`ViewportRainCloud`](/reference/smoke-graphics-abstractions/viewportraincloud/) (struct): World-space rain footprint and cloud base rendered above it.
+- [`ViewportRenderScale`](/reference/smoke-graphics-abstractions/viewportrenderscale/) (class): Picks a render scale (IRenderSettings.RenderScale) for an output size.
+- [`ViewportSurfaceWetness`](/reference/smoke-graphics-abstractions/viewportsurfacewetness/) (struct): How wet the world's surfaces are.
+- [`ViewportSwell`](/reference/smoke-graphics-abstractions/viewportswell/) (struct): Four (kx, kz, angular speed, amplitude) harmonics.
+- [`ViewportUpscalerMode`](/reference/smoke-graphics-abstractions/viewportupscalermode/) (enum): Spatial upscaling and sharpening mode applied by the post-process composite pass.
+- [`VolumetricCloudDrift`](/reference/smoke-graphics-abstractions/volumetricclouddrift/) (struct): How far the wind has carried each noise octave, in metres, and where it blows.
+- [`VolumetricCloudEffector`](/reference/smoke-graphics-abstractions/volumetriccloudeffector/) (struct): Adds (positive power) or carves (negative power) cloud inside a sphere.
+- [`VolumetricCloudLight`](/reference/smoke-graphics-abstractions/volumetriccloudlight/) (struct): A light inside the cloud layer.
+- [`VolumetricCloudNoise`](/reference/smoke-graphics-abstractions/volumetriccloudnoise/) (class): The noise textures used by the volumetric cloud density field.
+- [`VolumetricCloudQuality`](/reference/smoke-graphics-abstractions/volumetriccloudquality/) (enum): Cost of the cloud layer, cheapest first.
+- [`VolumetricCloudSettings`](/reference/smoke-graphics-abstractions/volumetriccloudsettings/) (struct): Look and cost of the volumetric cloud layer.
+- [`VolumetricFogSettings`](/reference/smoke-graphics-abstractions/volumetricfogsettings/) (struct): Participating medium near the camera, lit by the scene's directional light through its shadows, by the sky ambient and by local lights.
+- [`VramBudgetSnapshot`](/reference/smoke-graphics-abstractions/vrambudgetsnapshot/) (struct): Point-in-time snapshot of GPU device-local VRAM budget and usage reported by the graphics backend.
+- [`WaterRippleLayout`](/reference/smoke-graphics-abstractions/waterripplelayout/) (class): Layout of the water ripple map: a square window of cells, row by row along +Z, that holds how far bodies in the water have moved its surface.
+- [`WorldSpaceUIBillboardMode`](/reference/smoke-graphics-abstractions/worldspaceuibillboardmode/) (enum): Camera-facing alignment mode for a WorldSpaceUISurface.
+- [`WorldSpaceUIHit`](/reference/smoke-graphics-abstractions/worldspaceuihit/) (struct): Result of intersecting a 3D Ray3 with a WorldSpaceUISurface.
+- [`WorldSpaceUISurface`](/reference/smoke-graphics-abstractions/worldspaceuisurface/) (struct): Portable description of a 3D diegetic UI quad in world space backed by a UIDrawList.
