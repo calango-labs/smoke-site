@@ -50,6 +50,7 @@ public float TimeHorizon { get; init; }
 public float SeparationWeight { get; init; }
 public float VelocityObstacleWeight { get; init; }
 public float MaxAcceleration { get; init; }
+public float VerticalSeparation { get; init; }
 ```
 
 ## Operators

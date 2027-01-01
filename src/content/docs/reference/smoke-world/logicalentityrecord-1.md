@@ -8,7 +8,7 @@ next: false
 
 Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/PersistentEntityRegistry.cs)
 
-Live logical record associating a durable [`PersistentEntityId`](/reference/smoke-world/persistententityid/) with its temporary generational [`SlotHandle`](/reference/smoke-world/slothandle/) and owning region metadata, without any scene dependency.
+Live logical record associating a durable [`PersistentEntityId`](/reference/smoke-world/persistententityid/) with its temporary generational [`SlotHandle`](/reference/smoke-core/slothandle/) and owning region metadata, without any scene dependency.
 
 ```csharp
 public readonly struct LogicalEntityRecord<TRegionKey> : IEquatable<LogicalEntityRecord<TRegionKey>> where TRegionKey : notnull
@@ -22,7 +22,7 @@ public readonly struct LogicalEntityRecord<TRegionKey> : IEquatable<LogicalEntit
 public LogicalEntityRecord(PersistentEntityId Id, SlotHandle Handle, TRegionKey OriginRegion, TRegionKey CurrentRegion, uint TransferCount)
 ```
 
-Live logical record associating a durable [`PersistentEntityId`](/reference/smoke-world/persistententityid/) with its temporary generational [`SlotHandle`](/reference/smoke-world/slothandle/) and owning region metadata, without any scene dependency.
+Live logical record associating a durable [`PersistentEntityId`](/reference/smoke-world/persistententityid/) with its temporary generational [`SlotHandle`](/reference/smoke-core/slothandle/) and owning region metadata, without any scene dependency.
 
 ## Properties
 
@@ -43,4 +43,4 @@ public static bool operator ==(LogicalEntityRecord<TRegionKey> left, LogicalEnti
 
 ## Related types
 
-[`PersistentEntityId`](/reference/smoke-world/persistententityid/), [`SlotHandle`](/reference/smoke-world/slothandle/)
+[`SlotHandle`](/reference/smoke-core/slothandle/), [`PersistentEntityId`](/reference/smoke-world/persistententityid/)

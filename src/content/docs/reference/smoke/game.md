@@ -60,7 +60,7 @@ The scene drawn automatically each frame. Add entities during [`Game.Load`](/ref
 protected FollowCameraController Camera { get; }
 ```
 
-The default camera, submitted each frame before [`Game.Draw`](/reference/smoke/game/). Call [`ISceneRenderQueue.SetCamera`](/reference/smoke-graphics-abstractions/iscenerenderqueue/) in Draw to replace it.
+The default camera, submitted through [`Game.GetViewCamera`](/reference/smoke/game/) each frame before [`Game.Draw`](/reference/smoke/game/).
 
 ### Movement
 
@@ -69,6 +69,16 @@ protected Vector3 Movement { get; }
 ```
 
 Movement held on the keyboard, with a length of at most 1. X is D minus A, Y is E minus Q, and Z is S minus W, so W points to -Z.
+
+### InterpolationAlpha
+
+```csharp
+protected float InterpolationAlpha { get; }
+```
+
+Progress of the drawn frame from the last fixed step to the next, from 0 to 1. Read it in [`Game.Draw`](/reference/smoke/game/).
+
+[`Game.Scene`](/reference/smoke/game/) and the view camera are already blended with it. It is 1 while the simulation is paused, which draws the current state.
 
 ## Methods
 
@@ -93,6 +103,16 @@ public static Task RunAsync<T>(CancellationToken cancellationToken) where T : Ga
 ```
 
 Runs the game with default options until the window closes or `cancellationToken` is canceled.
+
+### Configure(GameHostBuilder)
+
+```csharp
+protected virtual void Configure(GameHostBuilder host)
+```
+
+Override to add subsystems, modules and services to the host that runs this game, such as weather, physics or audio cues. Runs once, before [`Game.Load`](/reference/smoke/game/), on the thread that creates the game's window.
+
+The game is registered first. Subsystems with the same [`GameSubsystem.ExecutionOrder`](/reference/smoke-hosting/gamesubsystem/) load and update after it. Register disposable services with [`GameHostBuilder.UseOwned`](/reference/smoke-hosting/gamehostbuilder/) to have the host release them.
 
 ### Load()
 
@@ -121,6 +141,8 @@ protected virtual bool HandleInput(in InputEvent input)
 ```
 
 Return true to consume a window event before default restart and exit shortcuts. Called once per event on the window thread. Held movement keys are polled separately.
+
+To read actions in [`Game.Update`](/reference/smoke/game/), pass the event to [`InputActionMap.Process`](/reference/smoke-platform/inputactionmap-1/) here and call [`InputActionMap.EndStep`](/reference/smoke-platform/inputactionmap-1/) at the end of Update. Each press then reaches exactly one step at any frame rate.
 
 ### Update(float)
 
@@ -172,7 +194,27 @@ Override to set up lighting, atmosphere and other renderer state. Runs once on t
 protected virtual void Draw(IViewportRenderer renderer)
 ```
 
-Override to submit per-frame rendering such as overlays or a custom camera. Runs once per rendered frame on the renderer thread, after the frame's updates and after [`Game.Scene`](/reference/smoke/game/) and [`Game.Camera`](/reference/smoke/game/) are submitted. Change game state in [`Game.Update`](/reference/smoke/game/).
+Override to submit per-frame rendering such as overlays or a custom camera. Runs once per rendered frame on the renderer thread, after the frame's updates and after [`Game.Scene`](/reference/smoke/game/) and [`Game.GetViewCamera`](/reference/smoke/game/) are submitted. Change game state in [`Game.Update`](/reference/smoke/game/).
+
+The scene is drawn between the last two steps. Blend other moving things with [`Game.InterpolationAlpha`](/reference/smoke/game/) to keep them aligned with it.
+
+### GetViewCamera()
+
+```csharp
+public virtual Camera3D GetViewCamera()
+```
+
+The camera submitted each frame, also for tools and tests to read. Override to use another camera than [`Game.Camera`](/reference/smoke/game/).
+
+Read it without advancing camera state: update the camera in [`Game.Update`](/reference/smoke/game/). A camera set in [`Game.Draw`](/reference/smoke/game/) with [`ISceneRenderQueue.SetCamera`](/reference/smoke-graphics-abstractions/iscenerenderqueue/) replaces the submitted one and is not reported here. The submitted camera blends changes made in [`Game.Update`](/reference/smoke/game/) across the step. Changes made elsewhere, such as in [`Game.HandleInput`](/reference/smoke/game/), show at once. Call [`Game.CutView`](/reference/smoke/game/) when the view jumps.
+
+### CutView()
+
+```csharp
+protected void CutView()
+```
+
+Shows the next view at once instead of blending to it. Call it in [`Game.Update`](/reference/smoke/game/) when the camera jumps, such as on a teleport or a change of camera. [`Entity.ResetMotion`](/reference/smoke-hosting/entity/) does the same for an entity.
 
 ### OnInitialize()
 
@@ -236,4 +278,4 @@ Queues explicit graphics quality settings to be resolved and applied on the rend
 
 ## Related types
 
-[`ApplicationWindow`](/reference/smoke/applicationwindow/), [`FollowCameraController`](/reference/smoke-camera/followcameracontroller/), [`GameOptions`](/reference/smoke/gameoptions/), [`GraphicsQualityLevel`](/reference/smoke-graphics-abstractions/graphicsqualitylevel/), [`GraphicsQualityProfile`](/reference/smoke-graphics-abstractions/graphicsqualityprofile/), [`GraphicsQualitySettings`](/reference/smoke-graphics-abstractions/graphicsqualitysettings/), [`IViewportRenderer`](/reference/smoke-graphics-abstractions/iviewportrenderer/), [`FixedStepContext`](/reference/smoke-hosting/fixedstepcontext/), [`GameScene`](/reference/smoke-hosting/gamescene/), [`GameSubsystem`](/reference/smoke-hosting/gamesubsystem/), [`InputEvent`](/reference/smoke-platform/inputevent/)
+[`ApplicationWindow`](/reference/smoke/applicationwindow/), [`FollowCameraController`](/reference/smoke-camera/followcameracontroller/), [`GameOptions`](/reference/smoke/gameoptions/), [`GraphicsQualityLevel`](/reference/smoke-graphics-abstractions/graphicsqualitylevel/), [`GraphicsQualityProfile`](/reference/smoke-graphics-abstractions/graphicsqualityprofile/), [`GraphicsQualitySettings`](/reference/smoke-graphics-abstractions/graphicsqualitysettings/), [`IViewportRenderer`](/reference/smoke-graphics-abstractions/iviewportrenderer/), [`FixedStepContext`](/reference/smoke-hosting/fixedstepcontext/), [`GameHostBuilder`](/reference/smoke-hosting/gamehostbuilder/), [`GameScene`](/reference/smoke-hosting/gamescene/), [`GameSubsystem`](/reference/smoke-hosting/gamesubsystem/), [`Camera3D`](/reference/smoke-mathematics/camera3d/), [`InputEvent`](/reference/smoke-platform/inputevent/)

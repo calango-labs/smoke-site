@@ -24,6 +24,16 @@ public AnimationClip(string name, int jointCount, ReadOnlySpan<AnimationTrack> t
 
 ## Properties
 
+### SkeletonLayout
+
+```csharp
+public ulong? SkeletonLayout { get; init; }
+```
+
+The [`Skeleton.Layout`](/reference/smoke-animation/skeleton/) that the clip was made for, or null when its source did not name the joints.
+
+Signatures without a description:
+
 ```csharp
 public string Name { get; }
 public int JointCount { get; }

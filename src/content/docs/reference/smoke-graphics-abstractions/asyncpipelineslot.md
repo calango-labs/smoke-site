@@ -35,3 +35,5 @@ public enum AsyncPipelineSlot
 - `SceneInstancedSimpleOpaque = 16`
 - `SceneSimpleDepthEqual = 17`
 - `SceneInstancedSimpleDepthEqual = 18`
+- `SkinnedSimpleOpaque = 19`
+- `SkinnedSimpleDepthEqual = 20`

@@ -32,6 +32,26 @@ public Vector3 Position { get; set; }
 
 The world-space position. Must be finite. Can change at any time, including after the scene is sealed. The change appears on the next draw and moves attached parts too.
 
+### Orientation
+
+```csharp
+public Quaternion Orientation { get; set; }
+```
+
+World rotation of the entity and its attached parts, stored normalized. Defaults to `Identity`. The first non-default orientation or scale set after sealing may allocate once.
+
+- Throws `ArgumentOutOfRangeException`: The quaternion is non-finite or has a near-zero norm.
+
+### Scale
+
+```csharp
+public Vector3 Scale { get; set; }
+```
+
+Multiplier applied over each part's [`MeshVisual.Scale`](/reference/smoke-hosting/meshvisual/) and attachment offset. Defaults to `One`. The first non-default orientation or scale set after sealing may allocate once.
+
+- Throws `ArgumentOutOfRangeException`: An axis is non-finite or not positive.
+
 ### Visible
 
 ```csharp
@@ -39,6 +59,16 @@ public bool Visible { get; set; }
 ```
 
 Whether the entity and its attached parts are drawn. True when created. Toggle it to show and hide objects during play.
+
+## Methods
+
+### ResetMotion()
+
+```csharp
+public void ResetMotion()
+```
+
+Starts a new motion history on the next draw, so motion blur and temporal filtering do not connect the old place to the new one. Call it after a teleport or respawn. It covers the entity and its attached parts. The first call after sealing may allocate once.
 
 ## Operators
 

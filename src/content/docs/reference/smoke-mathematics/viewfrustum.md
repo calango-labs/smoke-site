@@ -11,7 +11,7 @@ Namespace [`Smoke.Mathematics`](/reference/smoke-mathematics/), assembly `Smoke.
 A conservative visibility test for a row-vector clip transform with depth in \[0, w\].
 
 ```csharp
-public readonly struct ViewFrustum
+public readonly struct ViewFrustum : IEquatable<ViewFrustum>
 ```
 
 ## Constructors
@@ -61,6 +61,13 @@ public int IntersectsAxisAlignedBoxes(ReadOnlySpan<float> centerX, ReadOnlySpan<
 ```
 
 Evaluates frustum intersection for a Structure-of-Arrays batch of world-space axis-aligned bounding boxes (center + half-extents) using portable `Vector` SIMD lanes. Writes `1` (visible) or `0` (culled) to `visible` and returns the number of visible boxes. Zero heap allocations.
+
+## Operators
+
+```csharp
+public static bool operator !=(ViewFrustum left, ViewFrustum right)
+public static bool operator ==(ViewFrustum left, ViewFrustum right)
+```
 
 ## Related types
 

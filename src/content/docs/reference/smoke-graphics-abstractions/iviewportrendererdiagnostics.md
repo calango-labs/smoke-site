@@ -16,6 +16,16 @@ public interface IViewportRendererDiagnostics
 
 ## Properties
 
+### IgnoredSettings
+
+```csharp
+IgnoredRenderSettings IgnoredSettings { get; }
+```
+
+The opt-in settings that are on but have no effect right now.
+
+Signatures without a description:
+
 ```csharp
 string DeviceName { get; }
 Version? ApiVersion { get; }
@@ -46,4 +56,4 @@ int QueryMemoryHeapBudgets(Span<ViewportMemoryHeapBudget> destination)
 
 ## Related types
 
-[`DynamicRenderScaleStats`](/reference/smoke-graphics-abstractions/dynamicrenderscalestats/), [`GraphicsHardwareAssessment`](/reference/smoke-graphics-abstractions/graphicshardwareassessment/), [`MeshMemoryRecord`](/reference/smoke-graphics-abstractions/meshmemoryrecord/), [`MeshUploadTiming`](/reference/smoke-graphics-abstractions/meshuploadtiming/), [`ViewportFrameStats`](/reference/smoke-graphics-abstractions/viewportframestats/), [`ViewportGpuFrameTiming`](/reference/smoke-graphics-abstractions/viewportgpuframetiming/), [`ViewportMemoryHeapBudget`](/reference/smoke-graphics-abstractions/viewportmemoryheapbudget/), [`ViewportMemorySnapshot`](/reference/smoke-graphics-abstractions/viewportmemorysnapshot/)
+[`DynamicRenderScaleStats`](/reference/smoke-graphics-abstractions/dynamicrenderscalestats/), [`GraphicsHardwareAssessment`](/reference/smoke-graphics-abstractions/graphicshardwareassessment/), [`IgnoredRenderSettings`](/reference/smoke-graphics-abstractions/ignoredrendersettings/), [`MeshMemoryRecord`](/reference/smoke-graphics-abstractions/meshmemoryrecord/), [`MeshUploadTiming`](/reference/smoke-graphics-abstractions/meshuploadtiming/), [`ViewportFrameStats`](/reference/smoke-graphics-abstractions/viewportframestats/), [`ViewportGpuFrameTiming`](/reference/smoke-graphics-abstractions/viewportgpuframetiming/), [`ViewportMemoryHeapBudget`](/reference/smoke-graphics-abstractions/viewportmemoryheapbudget/), [`ViewportMemorySnapshot`](/reference/smoke-graphics-abstractions/viewportmemorysnapshot/)

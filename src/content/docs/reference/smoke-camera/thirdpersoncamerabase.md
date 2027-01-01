@@ -8,7 +8,7 @@ next: false
 
 Namespace [`Smoke.Camera`](/reference/smoke-camera/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Camera/ThirdPersonCameraBase.cs)
 
-Extensible third-person orbit/spring-arm camera base class. Games subclass and override only the framing or collision rules that differ ([`ThirdPersonCameraBase.ComputePivot`](/reference/smoke-camera/thirdpersoncamerabase/), [`ThirdPersonCameraBase.ComputeLocalOffset`](/reference/smoke-camera/thirdpersoncamerabase/), [`ThirdPersonCameraBase.ComputeDesiredDistance`](/reference/smoke-camera/thirdpersoncamerabase/), [`ThirdPersonCameraBase.ResolveCollisionDistance`](/reference/smoke-camera/thirdpersoncamerabase/), [`ThirdPersonCameraBase.ComputeVerticalFovRadians`](/reference/smoke-camera/thirdpersoncamerabase/)).
+Extensible third-person orbit/spring-arm camera base class. Games subclass and override only the framing or collision rules that differ ([`ThirdPersonCameraBase.ComputePivot`](/reference/smoke-camera/thirdpersoncamerabase/), [`ThirdPersonCameraBase.ComputeLocalOffset`](/reference/smoke-camera/thirdpersoncamerabase/), [`ThirdPersonCameraBase.ComputeDesiredDistance`](/reference/smoke-camera/thirdpersoncamerabase/), [`ThirdPersonCameraBase.ResolveCollisionDistance`](/reference/smoke-camera/thirdpersoncamerabase/), [`ThirdPersonCameraBase.ComputeVerticalFovRadians`](/reference/smoke-camera/thirdpersoncamerabase/), [`ThirdPersonCameraBase.ComputeLookSensitivityScale`](/reference/smoke-camera/thirdpersoncamerabase/)).
 
 ```csharp
 public class ThirdPersonCameraBase
@@ -162,6 +162,14 @@ public CameraPose ComputePose(Vector3 anchorPosition)
 ```
 
 Computes the camera pose around `anchorPosition` without allocating.
+
+### ComputeLookSensitivityScale()
+
+```csharp
+protected virtual float ComputeLookSensitivityScale()
+```
+
+Override to scale look input, for example while aiming. The default is 1.
 
 ### ComputePivot(Vector3)
 

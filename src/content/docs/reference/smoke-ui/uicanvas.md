@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.UI`](/reference/smoke-ui/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/UI/UICanvas.Widgets.cs)
+Namespace [`Smoke.UI`](/reference/smoke-ui/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/UI/UICanvas.Strokes.cs)
 
 Allocation-free immediate-mode UI drawing facade over [`UIDrawList`](/reference/smoke-graphics-abstractions/uidrawlist/), [`MsdfFontAtlasSet`](/reference/smoke-graphics-abstractions/msdffontatlasset/), and [`UITheme`](/reference/smoke-ui/uitheme/).
 
@@ -53,6 +53,32 @@ public void DrawProgressBar(UIRect rect, float fillRatio, UIColorRgba? fillColor
 ```
 
 Draws a horizontal progress bar clamped to \[0, 1\].
+
+### DrawLine(Vector2, Vector2, UIColorRgba, float, UIRect?)
+
+```csharp
+public void DrawLine(Vector2 from, Vector2 to, UIColorRgba color, float thickness = 1, UIRect? clip = null)
+```
+
+Draws a straight stroke with flat ends.
+
+- `clip`: Keeps the stroke inside this rectangle, for example a minimap.
+
+### DrawPolyline(ReadOnlySpan&lt;Vector2>, UIColorRgba, float, bool, UIRect?)
+
+```csharp
+public void DrawPolyline(ReadOnlySpan<Vector2> points, UIColorRgba color, float thickness = 1, bool closed = false, UIRect? clip = null)
+```
+
+Draws connected segments. Repeated and non-finite points are skipped. `closed` also joins the last point to the first.
+
+### DrawArc(Vector2, float, float, float, UIColorRgba, float, UIRect?)
+
+```csharp
+public void DrawArc(Vector2 center, float radius, float startRadians, float sweepRadians, UIColorRgba color, float thickness = 1, UIRect? clip = null)
+```
+
+Draws a circular arc stroke centred on `radius`. Angles are in radians from +X and grow clockwise on screen; the sweep is limited to one turn. A wide stroke makes a ring gauge.
 
 ### DrawHorizontalRule(float, float, float, UIColorRgba, float)
 

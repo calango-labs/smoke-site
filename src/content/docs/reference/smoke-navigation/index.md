@@ -1,6 +1,6 @@
 ---
 title: Smoke.Navigation
-description: "Public types in Smoke.Navigation: 62."
+description: "Public types in Smoke.Navigation: 74."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -16,6 +16,18 @@ next: false
 - [`ContextualRouteStatus`](/reference/smoke-navigation/contextualroutestatus/) (enum): Outcome of a contextual route planning request.
 - [`ContextualTraversalLink`](/reference/smoke-navigation/contextualtraversallink/) (struct): Directional off-mesh/contextual connection with consumer-supplied cost, availability, required capabilities, opaque action tag, and optional tile ownership.
 - [`ContextualTraversalPlanner`](/reference/smoke-navigation/contextualtraversalplanner/) (class): Pure-navigation contextual route planner that combines walkable NavMeshQuery segments with directional, capability-gated ContextualTraversalLink connections.
+- [`CourseCarState`](/reference/smoke-navigation/coursecarstate/) (struct): The driven car at the start of a step, with its place on the course (see CourseProgress).
+- [`CourseDriveCommand`](/reference/smoke-navigation/coursedrivecommand/) (struct): Controls for one step, for the game to map onto its vehicle.
+- [`CourseDriveLimits`](/reference/smoke-navigation/coursedrivelimits/) (struct): What a vehicle can do, used to build a CourseDriveProfile.
+- [`CourseDriveProfile`](/reference/smoke-navigation/coursedriveprofile/) (class): A driving line over a CoursePath and the speed to hold along it, computed once for a vehicle capability.
+- [`CourseDriver`](/reference/smoke-navigation/coursedriver/) (class): Drives one car along a CourseDriveProfile with pure-pursuit steering and feed-forward speed control, passing or following the opponents it is given.
+- [`CourseDriverSettings`](/reference/smoke-navigation/coursedriversettings/) (struct): Per-car geometry and tuning of a CourseDriver.
+- [`CourseOpponent`](/reference/smoke-navigation/courseopponent/) (struct): Another car near the driven one, in course coordinates.
+- [`CoursePath`](/reference/smoke-navigation/coursepath/) (class): An immutable 3D course centreline: a centripetal Catmull-Rom spline through control points, addressed by distance in meters and tabulated at a fixed spacing.
+- [`CoursePoint`](/reference/smoke-navigation/coursepoint/) (struct): A control point of a CoursePath.
+- [`CourseProgress`](/reference/smoke-navigation/courseprogress/) (struct): One participant's progress along a CoursePath, accumulated as signed, unwrapped distance.
+- [`CourseProjection`](/reference/smoke-navigation/courseprojection/) (struct): The nearest centreline point to a world position, expressed in the course frame there.
+- [`CourseSample`](/reference/smoke-navigation/coursesample/) (struct): The course at one distance.
 - [`FormationSlotOffset`](/reference/smoke-navigation/formationslotoffset/) (struct): Relative formation slot offset in the reference frame (+X right, +Y up, +Z forward).
 - [`GraphRouteSearch`](/reference/smoke-navigation/graphroutesearch/) (class): Shortest paths over a fixed directed graph with caller-supplied edge costs.
 - [`GroupFormationCoordinator`](/reference/smoke-navigation/groupformationcoordinator/) (class): Opt-in, allocation-conscious 3D group formation coordinator that assigns stable, exclusive relative targets around a moving reference frame, handles member entry/exit and blocked/narrow-corridor slots, caches per-step slot reachability queries under a work budget, and integrates with LocalAvoidanceS

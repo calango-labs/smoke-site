@@ -1,6 +1,6 @@
 ---
 title: Smoke.Physics
-description: "Public types in Smoke.Physics: 74."
+description: "Public types in Smoke.Physics: 81."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -22,6 +22,9 @@ next: false
 - [`CharacterRecoverySpaceQuery`](/reference/smoke-physics/characterrecoveryspacequery/) (struct): Parameters for validating whether an upright character capsule can safely occupy a recovery location.
 - [`CharacterRecoverySpaceResult`](/reference/smoke-physics/characterrecoveryspaceresult/) (struct): Result of validating a candidate recovery position against the physics world.
 - [`CharacterState`](/reference/smoke-physics/characterstate/) (struct): A character's resolved state after a step.
+- [`ClothCapsule`](/reference/smoke-physics/clothcapsule/) (struct): A capsule that cloth cannot enter, such as a limb or the torso of a character.
+- [`ClothSettings`](/reference/smoke-physics/clothsettings/) (class): How a ClothSimulation behaves.
+- [`ClothSimulation`](/reference/smoke-physics/clothsimulation/) (class): A rectangular piece of cloth, such as a cape, a flag or a curtain, moved by gravity, wind and the particles that the game pins.
 - [`CollisionFilter`](/reference/smoke-physics/collisionfilter/) (struct): Layer membership, collision mask, and optional self-collision exclusion group for a physics collider.
 - [`CollisionLayer`](/reference/smoke-physics/collisionlayer/) (enum): Bitmask layers used for physics contact filtering and spatial queries (raycasts, overlaps).
 - [`CookedChildShape`](/reference/smoke-physics/cookedchildshape/) (struct): A single primitive child inside a cooked CookedShapeKind.Compound shape.
@@ -73,11 +76,15 @@ next: false
 - [`VehicleContact`](/reference/smoke-physics/vehiclecontact/) (struct): Closing contact sampled before the solver.
 - [`VehicleContactResistance`](/reference/smoke-physics/vehiclecontactresistance/) (enum)
 - [`VehicleController`](/reference/smoke-physics/vehiclecontroller/) (class): Allocation-free raycast suspension vehicle controller running on PhysicsWorld (BepuPhysics v2).
+- [`VehicleDynamicsSettings`](/reference/smoke-physics/vehicledynamicssettings/) (struct): Tire, drivetrain and aerodynamic parameters for VehicleController.EnableWheelDynamics.
 - [`VehicleInput`](/reference/smoke-physics/vehicleinput/) (struct)
 - [`VehicleSettings`](/reference/smoke-physics/vehiclesettings/) (struct): Configuration parameters for a raycast suspension VehicleController.
 - [`VehicleState`](/reference/smoke-physics/vehiclestate/) (struct): Snapshot of the vehicle chassis and its wheels after a physics step (unused slots stay default).
+- [`VehicleTorquePoint`](/reference/smoke-physics/vehicletorquepoint/) (struct): One point of an engine torque curve.
 - [`VehicleWheelBuffer`](/reference/smoke-physics/vehiclewheelbuffer/) (struct)
 - [`VehicleWheelCondition`](/reference/smoke-physics/vehiclewheelcondition/) (struct): Normalized driver control inputs for a single vehicle physics step.
+- [`VehicleWheelDynamics`](/reference/smoke-physics/vehiclewheeldynamics/) (class): Slip-based tires, engine, gearbox, differential and aerodynamics of one vehicle, attached by VehicleController.EnableWheelDynamics.
 - [`VehicleWheelLayout`](/reference/smoke-physics/vehiclewheellayout/) (enum): How many wheels carry a VehicleController chassis and where they sit.
 - [`VehicleWheelState`](/reference/smoke-physics/vehiclewheelstate/) (struct): Per-wheel suspension, contact, steering, and spin telemetry.
+- [`VehicleWheelTelemetry`](/reference/smoke-physics/vehiclewheeltelemetry/) (struct): Per-wheel telemetry of VehicleWheelDynamics after the last step.
 - [`WorldHeightmapDescriptor`](/reference/smoke-physics/worldheightmapdescriptor/) (struct): Shared 16-bit heightmap terrain descriptor (Gaea-compatible) covering the 4 km × 4 km open world (16 × 16 chunks of 250 m × 250 m) for both Vulkan rendering and BepuPhysics v2 chunk terrain meshes.

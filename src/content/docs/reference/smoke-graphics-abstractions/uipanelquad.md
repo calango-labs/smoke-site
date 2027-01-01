@@ -16,6 +16,14 @@ public readonly struct UIPanelQuad
 
 ## Constructors
 
+### UIPanelQuad(Vector2, Vector2, UIColorRgba, UIColorRgba, float, float)
+
+```csharp
+public UIPanelQuad(Vector2 minPosition, Vector2 maxPosition, UIColorRgba fillColor, UIColorRgba borderColor, float borderThickness, float rotationRadians)
+```
+
+A solid panel rotated about its centre, with a border blended in over the pixels inside its edges.
+
 ### UIPanelQuad(Vector2, Vector2, Vector4, UIColorRgba, float, bool)
 
 ```csharp

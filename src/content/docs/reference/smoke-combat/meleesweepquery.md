@@ -8,7 +8,7 @@ next: false
 
 Namespace [`Smoke.Combat`](/reference/smoke-combat/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Combat/MeleeSweep.cs)
 
-Allocation-free multi-target melee arc sweep built on [`MeleeArcQuery`](/reference/smoke/meleearcquery/) and [`MeleeContact`](/reference/smoke-combat/meleecontact/). Collects up to `maxTargets` unoccluded living targets sorted by planar distance ascending.
+Allocation-free multi-target melee arc sweep built on [`MeleeArcQuery`](/reference/smoke-combat/meleearcquery/) and [`MeleeContact`](/reference/smoke-combat/meleecontact/). Collects up to `maxTargets` unoccluded living targets sorted by planar distance ascending.
 
 ```csharp
 public static class MeleeSweepQuery
@@ -22,4 +22,4 @@ public static int CollectHits(in MeleeArcQuery arc, IRaycastSource physicsWorld,
 
 ## Related types
 
-[`MeleeSweepHit`](/reference/smoke-combat/meleesweephit/), [`MeleeArcQuery`](/reference/smoke/meleearcquery/), [`IRaycastSource`](/reference/smoke-physics/iraycastsource/)
+[`MeleeArcQuery`](/reference/smoke-combat/meleearcquery/), [`MeleeSweepHit`](/reference/smoke-combat/meleesweephit/), [`IRaycastSource`](/reference/smoke-physics/iraycastsource/)

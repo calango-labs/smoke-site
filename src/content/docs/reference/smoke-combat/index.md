@@ -1,6 +1,6 @@
 ---
 title: Smoke.Combat
-description: "Public types in Smoke.Combat: 43."
+description: "Public types in Smoke.Combat: 44."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -26,6 +26,7 @@ next: false
 - [`LocalizedHitKind`](/reference/smoke-combat/localizedhitkind/) (enum): Kind of surface contacted by a localized hitscan or projectile query.
 - [`LocalizedHitscanResult`](/reference/smoke-combat/localizedhitscanresult/) (struct): Result of a localized hitscan trace resolving world occluders and skeletal hit volumes together.
 - [`LocalizedProjectileImpact`](/reference/smoke-combat/localizedprojectileimpact/) (struct): Impact summary produced by ProjectileFlight.StepLocalized.
+- [`MeleeArcQuery`](/reference/smoke-combat/meleearcquery/) (struct): A frontal melee reach: a horizontal radius, an arc around the attack direction in XZ and a vertical tolerance, so a strike reaches targets on the same layer but not those on a bridge above or a trench below.
 - [`MeleeContact`](/reference/smoke-combat/meleecontact/) (class): Checks the reach and physical clearance of a melee contact.
 - [`MeleeContactTracker`](/reference/smoke-combat/meleecontacttracker/) (class): Opt-in, fixed-capacity deduplication tracker for multi-step melee sweeps.
 - [`MeleeSweepHit`](/reference/smoke-combat/meleesweephit/) (struct): One target collected by a multi-target melee arc sweep, ordered from closest to furthest.

@@ -16,10 +16,10 @@ public sealed record CookedRegionEntity : IEquatable<CookedRegionEntity>
 
 ## Constructors
 
-### CookedRegionEntity(string?, string, string, int?, int, SceneVector, SceneQuaternion, SceneVector, SceneVector, SceneQuaternion, SceneVector, SceneVector, SceneVector, string?, string?, string\[\], CookedColliderBox?, bool, bool, string?, string?, string?, string?, CookedExtraProperty\[\])
+### CookedRegionEntity(string?, string, string, int?, int, SceneVector, SceneQuaternion, SceneVector, SceneVector, SceneQuaternion, SceneVector, SceneVector, SceneVector, string?, string?, string\[\], CookedColliderBox?, bool, bool, string?, string?, string?, string?, CookedExtraProperty\[\], bool, uint)
 
 ```csharp
-public CookedRegionEntity(string? SemanticId, string LocalKey, string Name, int? ParentIndex, int SourceNodeIndex, SceneVector LocalPosition, SceneQuaternion LocalRotation, SceneVector LocalScale, SceneVector WorldPosition, SceneQuaternion WorldRotation, SceneVector WorldScale, SceneVector WorldBoundsMin, SceneVector WorldBoundsMax, string? AssetHash, string? MeshName, string[] MaterialNames, CookedColliderBox? Collider, bool IsWalkable, bool HasCollision, string? Role, string? Interaction, string? TargetRegion, string? TargetPortal, CookedExtraProperty[] Extras)
+public CookedRegionEntity(string? SemanticId, string LocalKey, string Name, int? ParentIndex, int SourceNodeIndex, SceneVector LocalPosition, SceneQuaternion LocalRotation, SceneVector LocalScale, SceneVector WorldPosition, SceneQuaternion WorldRotation, SceneVector WorldScale, SceneVector WorldBoundsMin, SceneVector WorldBoundsMax, string? AssetHash, string? MeshName, string[] MaterialNames, CookedColliderBox? Collider, bool IsWalkable, bool HasCollision, string? Role, string? Interaction, string? TargetRegion, string? TargetPortal, CookedExtraProperty[] Extras, bool HasMeshCollider = false, uint SurfaceTag = 0)
 ```
 
 One prepared entity inside a cooked world region.
@@ -51,6 +51,10 @@ public string? Interaction { get; init; }
 public string? TargetRegion { get; init; }
 public string? TargetPortal { get; init; }
 public CookedExtraProperty[] Extras { get; init; }
+[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+public bool HasMeshCollider { get; init; }
+[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+public uint SurfaceTag { get; init; }
 public string EffectiveId { get; }
 ```
 

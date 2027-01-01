@@ -1,6 +1,6 @@
 ---
 title: Smoke.World
-description: "Public types in Smoke.World: 145."
+description: "Public types in Smoke.World: 150."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -48,7 +48,6 @@ next: false
 - [`EnvironmentPassageId`](/reference/smoke-world/environmentpassageid/) (struct): Stable identifier of a mutable passage connecting two 3D environment volumes.
 - [`EnvironmentVolume3D`](/reference/smoke-world/environmentvolume3d/) (struct): Axis-aligned 3D environment volume with overlap priority and optional region ownership.
 - [`EnvironmentVolumeId`](/reference/smoke-world/environmentvolumeid/) (struct): Stable identifier of a 3D environment volume.
-- [`GenerationalSlotPool`](/reference/smoke-world/generationalslotpool/) (class): Fixed-capacity, zero-allocation generational slot pool with dense active-index iteration.
 - [`GrassFieldBuilder`](/reference/smoke-world/grassfieldbuilder/) (class): Samples a world's heightmap, grass cover and water into the description of a GPU grass field.
 - [`GridChunkCoord`](/reference/smoke-world/gridchunkcoord/) (struct): Integer coordinate of a 2D open-world streaming chunk.
 - [`GridChunkResidency`](/reference/smoke-world/gridchunkresidency/) (class): Reusable, zero-allocation 2D chunk residency tracker for open-world streaming across Active, Background, and Unloaded tiers.
@@ -82,6 +81,7 @@ next: false
 - [`OrbitalFlockPhase`](/reference/smoke-world/orbitalflockphase/) (enum): Lifecycle phase of an orbital flock volume circling a world anchor.
 - [`OrbitalFlockSimulator`](/reference/smoke-world/orbitalflocksimulator/) (class): Allocation-free, fixed-capacity simulator for high-altitude orbital bird flocks that gather over active world anchors, circle steadily with smooth altitude/bank motion, and disperse gradually when anchors clear.
 - [`OrbitalFlockVolume`](/reference/smoke-world/orbitalflockvolume/) (struct): Persistent state of one active orbital flock volume.
+- [`PersistedEntityRecord<TRegionKey, TEntityPayload>`](/reference/smoke-world/persistedentityrecord-2/) (struct): Durable serialized representation of a logical entity without temporary SlotHandle or scene object references.
 - [`PersistentEntityId`](/reference/smoke-world/persistententityid/) (struct): Durable logical identity for an entity that survives scene detachment, region unload/reload, region transfer, and slot reuse.
 - [`PersistentEntityRegistry<TRegionKey>`](/reference/smoke-world/persistententityregistry-1/) (class): Explicit opt-in registry separating durable PersistentEntityId identities from temporary SlotHandle handles backed by GenerationalSlotPool.
 - [`PhysicsBoundsRenderer`](/reference/smoke-world/physicsboundsrenderer/) (class): Draws nearby simulation geometry using depth-tested edges.
@@ -96,8 +96,14 @@ next: false
 - [`RainPresentationSubsystem`](/reference/smoke-world/rainpresentationsubsystem/) (class)
 - [`RainPresenter`](/reference/smoke-world/rainpresenter/) (class): Streams RainPresentation particles during GameHost.RenderFrame driven automatically by the registered IWeatherState.
 - [`RainRegion`](/reference/smoke-world/rainregion/) (struct): Forms a drifting rain cell with a continuous core, a feathered edge, and dry ground outside its footprint.
+- [`RegionalDeltaRegionSnapshot<TRegionKey, TEntityPayload>`](/reference/smoke-world/regionaldeltaregionsnapshot-2/) (class): Immutable regional delta payload captured at a specific change version.
+- [`RegionalDeltaSaveStore<TRegionKey, TEntityPayload, TEventPayload>`](/reference/smoke-world/regionaldeltasavestore-3/) (class): Crash-safe, versioned regional incremental persistence store.
+- [`RegionalDeltaSnapshot<TRegionKey, TEntityPayload, TEventPayload>`](/reference/smoke-world/regionaldeltasnapshot-3/) (class): Immutable point-in-time incremental save snapshot suitable for off-thread serialization and SaveSession&lt;TSnapshot> queuing.
+- [`RegionalDeltaTracker<TRegionKey>`](/reference/smoke-world/regionaldeltatracker-1/) (class): Tracks per-region and global dirty versions, origin-object removals, and cross-region departures on the simulation thread so incremental saves write only modified regions and an earlier capture commit never clears mutations made after capture.
 - [`RegionalPopulation`](/reference/smoke-world/regionalpopulation/) (class): Tracks regional population totals combining abstract aggregated headcounts with individually active PersistentEntityId members.
 - [`RegionalPopulationStatus`](/reference/smoke-world/regionalpopulationstatus/) (enum): Outcome of a validated RegionalPopulation operation.
+- [`RegionalSaveCommitResult<TRegionKey>`](/reference/smoke-world/regionalsavecommitresult-1/) (class): Summary returned after committing a RegionalDeltaSnapshot&lt;TRegionKey, TEntityPayload, TEventPayload>.
+- [`RegionalSaveLoadResult<TRegionKey>`](/reference/smoke-world/regionalsaveloadresult-1/) (class): Summary returned after loading a regional delta save into live simulation state.
 - [`SceneBehaviorAttribute`](/reference/smoke-world/scenebehaviorattribute/) (class): Marks a scene behavior factory for compile-time discovery.
 - [`SceneBehaviorBinding`](/reference/smoke-world/scenebehaviorbinding/) (class)
 - [`SceneBehaviorVisualPose`](/reference/smoke-world/scenebehaviorvisualpose/) (struct): World-space pose of a behavior-owned dynamic visual.
@@ -113,7 +119,6 @@ next: false
 - [`SimulationCadenceStepResult`](/reference/smoke-world/simulationcadencestepresult/) (struct): Summary metrics for a single fixed-step evaluation of SimulationCadenceScheduler.
 - [`SimulationCadenceTier`](/reference/smoke-world/simulationcadencetier/) (enum): Simulation update cadence tier selected from consumer-supplied relevance.
 - [`SimulationLodHandle`](/reference/smoke-world/simulationlodhandle/) (struct): Generational handle identifying a registered entity in a SimulationCadenceScheduler.
-- [`SlotHandle`](/reference/smoke-world/slothandle/) (struct): Generational handle identifying a live slot in a GenerationalSlotPool.
 - [`SoilSaturationTracker`](/reference/smoke-world/soilsaturationtracker/) (struct): Allocation-free soil moisture accumulator tracking rainfall saturation and solar/wind drying for mud traction coupling.
 - [`SolarLighting`](/reference/smoke-world/solarlighting/) (class): Reusable solar trajectory, mood weighting, and atmosphere preset blending utilities.
 - [`SolarLightingProfile`](/reference/smoke-world/solarlightingprofile/) (class): Data-driven solar path, preset palette, cloud wind drift, and look adjustments for SolarLighting and AtmosphereLightingController.

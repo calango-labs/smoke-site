@@ -1,6 +1,6 @@
 ---
 title: Smoke.Hosting
-description: "Public types in Smoke.Hosting: 46."
+description: "Public types in Smoke.Hosting: 51."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -12,9 +12,13 @@ next: false
 - [`AudioCueSubsystem`](/reference/smoke-hosting/audiocuesubsystem/) (class): Delivers fixed and variable update cues before the host clears its frame channels.
 - [`BannerNoticeEvent`](/reference/smoke-hosting/bannernoticeevent/) (struct): Standard zero-allocation transient HUD banner notice published over GameEventBus.
 - [`CameraImpulseEvent`](/reference/smoke-hosting/cameraimpulseevent/) (struct): Standard zero-allocation camera impulse/shake published over GameEventBus.
+- [`CheckpointCoordinator`](/reference/smoke-hosting/checkpointcoordinator/) (class): Composes SaveArchiveBase and ISaveParticipant for transactional, version-validated checkpoints in memory or through SaveSession&lt;TSnapshot>.
+- [`CheckpointHeader`](/reference/smoke-hosting/checkpointheader/) (struct): Header metadata captured inside a checkpoint archive.
+- [`CheckpointTransitionPolicy`](/reference/smoke-hosting/checkpointtransitionpolicy/) (enum): Policy when a checkpoint capture is requested while a stage transition is in progress.
 - [`ConcurrentTransitionPolicy`](/reference/smoke-hosting/concurrenttransitionpolicy/) (enum): Policy when a new transition is requested while another transition is already in progress.
 - [`Entity`](/reference/smoke-hosting/entity/) (struct): A handle into one append-only scene.
 - [`EntityPart`](/reference/smoke-hosting/entitypart/) (struct): Read-only geometry and entity-relative placement of one visual part belonging to an Entity.
+- [`EntityPool`](/reference/smoke-hosting/entitypool/) (class): A fixed set of copies of one prototype entity, spawned and despawned at runtime without allocating.
 - [`EntryPointDefinition`](/reference/smoke-hosting/entrypointdefinition/) (struct): Stable authored entry point inside a stage with world position and orientation.
 - [`EquipmentInspectionController`](/reference/smoke-hosting/equipmentinspectioncontroller/) (class): Opt-in 3D equipment inspection camera and isolated preview scene controller.
 - [`FeedbackEventsHostBuilderExtensions`](/reference/smoke-hosting/feedbackeventshostbuilderextensions/) (class): Builder extensions for reserving standard framework feedback channels on GameEventBus.
@@ -25,7 +29,7 @@ next: false
 - [`GameEventBus`](/reference/smoke-hosting/gameeventbus/) (class): Typed, zero-allocation per-frame event bus for decoupled subsystem communication.
 - [`GameHost`](/reference/smoke-hosting/gamehost/) (class): Core gameplay host orchestrating services, zero-allocation events, fixed-step simulation, and ordered GameSubsystem execution.
 - [`GameHostBuilder`](/reference/smoke-hosting/gamehostbuilder/) (class): Fluent builder for composing a GameHost with default framework services, game/provider overrides, ordered GameSubsystem instances, and IGameModule bundles.
-- [`GameScene`](/reference/smoke-hosting/gamescene/) (class): Translation-only scene that batches entities by shared mesh for instanced rendering.
+- [`GameScene`](/reference/smoke-hosting/gamescene/) (class): Scene that batches entities by shared mesh for instanced rendering.
 - [`GameServiceRegistry`](/reference/smoke-hosting/gameserviceregistry/) (class): Static-slot O(1) service registry designed for Native AOT and zero-allocation hot-path lookups.
 - [`GameSubsystem`](/reference/smoke-hosting/gamesubsystem/) (class): Base class for modular gameplay systems managed by GameHost.
 - [`HapticPulseEvent`](/reference/smoke-hosting/hapticpulseevent/) (struct): Standard zero-allocation gamepad vibration pulse published over GameEventBus.
@@ -47,6 +51,7 @@ next: false
 - [`SceneLayer`](/reference/smoke-hosting/scenelayer/) (struct): A typed handle identifying one visual layer owned by a SceneLayerController.
 - [`SceneLayerController`](/reference/smoke-hosting/scenelayercontroller/) (class): Optional visual layer controller for a GameScene.
 - [`SceneResidencyController`](/reference/smoke-hosting/sceneresidencycontroller/) (class): Opt-in multi-scene residency controller that manages independent GameScene instances (persistent and additive areas) with generational handles, off-tick CPU preparation, atomic frame-boundary commit/replace, batch-budget enforcement, renderer ownership enforcement, and safe deferred GPU resource ret
+- [`SkinnedVisual`](/reference/smoke-hosting/skinnedvisual/) (struct): A skinned mesh, its model-space bounds and optional textures for GameScene.AddSkinned.
 - [`StageCatalog`](/reference/smoke-hosting/stagecatalog/) (class): Validated, order-independent progression graph of stages, entry points, and directed transitions.
 - [`StageDefinition`](/reference/smoke-hosting/stagedefinition/) (class): Immutable definition of one stage and its stable entry points.
 - [`StageTransitionCompletedEvent`](/reference/smoke-hosting/stagetransitioncompletedevent/) (struct): Event published exactly once on a committed stage transition.

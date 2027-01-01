@@ -415,6 +415,16 @@ public PhysicsBodyId AddDynamicBox(Vector3 size, Vector3 position, Quaternion or
 
 Adds an oriented box at rest given its full dimensions, world-space center, orientation and mass.
 
+### AddKinematicBox(Vector3, Vector3, Quaternion, CollisionFilter?)
+
+```csharp
+public PhysicsBodyId AddKinematicBox(Vector3 size, Vector3 position, Quaternion orientation, CollisionFilter? filter = null)
+```
+
+Adds an oriented kinematic box at rest given its full dimensions, world-space center and orientation.
+
+Contacts and gravity never move the body. Move it with [`PhysicsWorld.DriveKinematicBody`](/reference/smoke-physics/physicsworld/), for example as a platform, lift or door. `filter` defaults to [`CollisionFilter.DefaultDynamic`](/reference/smoke-physics/collisionfilter/), because queries limited to [`CollisionLayer.WorldStatic`](/reference/smoke-physics/collisionlayer/) expect geometry that stays in place.
+
 ### AddDynamicCompoundBox(ReadOnlySpan&lt;(Vector3 Size, Vector3 LocalOffset, float Mass)>, Vector3, Quaternion, CollisionFilter?, bool)
 
 ```csharp
@@ -685,6 +695,34 @@ public int OverlapSphere(Vector3 center, float radius, CollisionLayer layerMask,
 ```
 
 Queries the broad phase for dynamic bodies whose bounds intersect a sphere centered at `center`. Returns the number of body IDs written to `results`.
+
+### AddStaticMesh(ReadOnlySpan&lt;Vector3>, ReadOnlySpan&lt;uint>, Vector3, Quaternion, CollisionFilter?, uint)
+
+```csharp
+public PhysicsStaticId AddStaticMesh(ReadOnlySpan<Vector3> vertices, ReadOnlySpan<uint> indices, Vector3 position, Quaternion orientation, CollisionFilter? filter = null, uint surfaceTag = 0)
+```
+
+Adds a stationary triangle-mesh collider, for surfaces that boxes and heightmaps cannot represent.
+
+- `vertices`: Positions relative to `position`, before rotation.
+- `indices`: Three vertex indices per triangle.
+- `position`: World position of the mesh origin.
+- `orientation`: World orientation, a unit quaternion.
+- `filter`: Defaults to [`CollisionFilter.DefaultStatic`](/reference/smoke-physics/collisionfilter/).
+- `surfaceTag`: See [`PhysicsWorld.SetStaticSurfaceTag`](/reference/smoke-physics/physicsworld/). Zero leaves the collider untagged.
+- Throws `ArgumentException`: A vertex is not finite, or no triangle has an area.
+
+Triangles are one-sided and use the winding of engine render meshes: a face is solid on the side from which its vertices appear counter-clockwise, so its outward normal is `cross(b - a, c - a)`. Rays and bodies arriving from the other side pass through. The vertices and indices are copied. Degenerate triangles are dropped.
+
+### SetStaticSurfaceTag(PhysicsStaticId, uint)
+
+```csharp
+public void SetStaticSurfaceTag(PhysicsStaticId staticId, uint surfaceTag)
+```
+
+Attaches a value to a static collider, reported as [`PhysicsRayHit.SurfaceTag`](/reference/smoke-physics/physicsrayhit/) by rays and sphere sweeps that hit it. The game defines what values mean; zero is untagged.
+
+A trigger has one value: this replaces the `userTag` it was added with.
 
 ### SweepSphere(Vector3, float, Vector3, CollisionLayer, out float)
 

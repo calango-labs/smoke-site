@@ -1,0 +1,20 @@
+---
+title: "CheckpointTransitionPolicy"
+description: "Policy when a checkpoint capture is requested while a stage transition is in progress."
+editUrl: false
+prev: false
+next: false
+---
+
+Namespace [`Smoke.Hosting`](/reference/smoke-hosting/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Hosting/CheckpointCoordinator.cs)
+
+Policy when a checkpoint capture is requested while a stage transition is in progress.
+
+```csharp
+public enum CheckpointTransitionPolicy : byte
+```
+
+## Values
+
+- `RejectDuringTransition = 0`: Reject capture until the transition completes or is cancelled.
+- `CaptureStableActive = 1`: Capture the stable active stage and ignore the in-progress transition.

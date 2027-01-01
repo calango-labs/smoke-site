@@ -8,7 +8,7 @@ next: false
 
 Namespace [`Smoke.World`](/reference/smoke-world/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/World/PersistentEntityRegistry.cs)
 
-Explicit opt-in registry separating durable [`PersistentEntityId`](/reference/smoke-world/persistententityid/) identities from temporary [`SlotHandle`](/reference/smoke-world/slothandle/) handles backed by [`GenerationalSlotPool`](/reference/smoke-world/generationalslotpool/). Distinguishes unloaded references from permanent removals, enforces duplicate-ID rejection, preserves handles across region transfers, and invalidates stale handles on slot reuse. Owned by a single simulation thread (not thread-safe for concurrent mutations).
+Explicit opt-in registry separating durable [`PersistentEntityId`](/reference/smoke-world/persistententityid/) identities from temporary [`SlotHandle`](/reference/smoke-core/slothandle/) handles backed by [`GenerationalSlotPool`](/reference/smoke-core/generationalslotpool/). Distinguishes unloaded references from permanent removals, enforces duplicate-ID rejection, preserves handles across region transfers, and invalidates stale handles on slot reuse. Owned by a single simulation thread (not thread-safe for concurrent mutations).
 
 ```csharp
 public sealed class PersistentEntityRegistry<TRegionKey> where TRegionKey : notnull
@@ -65,7 +65,7 @@ Advances the sequential ID cursor so future [`PersistentEntityRegistry.AllocateI
 public EntityRegistrationStatus TryRegister(PersistentEntityId id, TRegionKey region, out SlotHandle handle)
 ```
 
-Registers a durable `id` in `region` and allocates a temporary [`SlotHandle`](/reference/smoke-world/slothandle/). Rejects invalid IDs, permanently removed IDs, duplicate IDs, and exhausted capacity without mutating existing records.
+Registers a durable `id` in `region` and allocates a temporary [`SlotHandle`](/reference/smoke-core/slothandle/). Rejects invalid IDs, permanently removed IDs, duplicate IDs, and exhausted capacity without mutating existing records.
 
 ### TryRegister(PersistentEntityId, TRegionKey, TRegionKey, uint, out SlotHandle)
 
@@ -89,7 +89,7 @@ Resolves `id` without requiring any scene object, distinguishing [`EntityResolut
 public EntityTransferStatus TryTransfer(PersistentEntityId id, TRegionKey destinationRegion)
 ```
 
-Transfers a live logical entity to `destinationRegion` while preserving both its [`PersistentEntityId`](/reference/smoke-world/persistententityid/) and its temporary [`SlotHandle`](/reference/smoke-world/slothandle/).
+Transfers a live logical entity to `destinationRegion` while preserving both its [`PersistentEntityId`](/reference/smoke-world/persistententityid/) and its temporary [`SlotHandle`](/reference/smoke-core/slothandle/).
 
 ### TryTransfer(SlotHandle, TRegionKey)
 
@@ -105,7 +105,7 @@ Transfers a live logical entity identified by `handle` to `destinationRegion` wh
 public bool Unload(PersistentEntityId id)
 ```
 
-Unloads a live entity from the active pool without permanently removing it. Its [`SlotHandle`](/reference/smoke-world/slothandle/) is invalidated and the slot may be reused with a higher generation; subsequent lookups of `id` return [`EntityResolutionStatus.NotLoaded`](/reference/smoke-world/entityresolutionstatus/) and the ID may be registered again later.
+Unloads a live entity from the active pool without permanently removing it. Its [`SlotHandle`](/reference/smoke-core/slothandle/) is invalidated and the slot may be reused with a higher generation; subsequent lookups of `id` return [`EntityResolutionStatus.NotLoaded`](/reference/smoke-world/entityresolutionstatus/) and the ID may be registered again later.
 
 ### Unload(SlotHandle)
 
@@ -113,7 +113,7 @@ Unloads a live entity from the active pool without permanently removing it. Its 
 public bool Unload(SlotHandle handle)
 ```
 
-Unloads a live entity by its temporary [`SlotHandle`](/reference/smoke-world/slothandle/) without tombstoning its ID.
+Unloads a live entity by its temporary [`SlotHandle`](/reference/smoke-core/slothandle/) without tombstoning its ID.
 
 ### UnloadRegion(TRegionKey)
 
@@ -137,7 +137,7 @@ Permanently removes `id`, releasing its active slot if loaded and recording a to
 public bool RemovePermanently(SlotHandle handle)
 ```
 
-Permanently removes a live entity by its temporary [`SlotHandle`](/reference/smoke-world/slothandle/).
+Permanently removes a live entity by its temporary [`SlotHandle`](/reference/smoke-core/slothandle/).
 
 ### CopyRegionEntities(TRegionKey, Span&lt;PersistentEntityId>)
 
@@ -161,7 +161,7 @@ Copies all permanently removed (tombstoned) IDs into `destination`.
 public void Clear()
 ```
 
-Clears all active records, region indices, and tombstones while advancing slot generations so all previously issued [`SlotHandle`](/reference/smoke-world/slothandle/) values remain invalid.
+Clears all active records, region indices, and tombstones while advancing slot generations so all previously issued [`SlotHandle`](/reference/smoke-core/slothandle/) values remain invalid.
 
 Signatures without a description:
 
@@ -179,4 +179,4 @@ public int GetRegionEntityCount(TRegionKey region)
 
 ## Related types
 
-[`EntityRegistrationStatus`](/reference/smoke-world/entityregistrationstatus/), [`EntityResolutionStatus`](/reference/smoke-world/entityresolutionstatus/), [`EntityTransferStatus`](/reference/smoke-world/entitytransferstatus/), [`PersistentEntityId`](/reference/smoke-world/persistententityid/), [`SlotHandle`](/reference/smoke-world/slothandle/)
+[`SlotHandle`](/reference/smoke-core/slothandle/), [`EntityRegistrationStatus`](/reference/smoke-world/entityregistrationstatus/), [`EntityResolutionStatus`](/reference/smoke-world/entityresolutionstatus/), [`EntityTransferStatus`](/reference/smoke-world/entitytransferstatus/), [`PersistentEntityId`](/reference/smoke-world/persistententityid/)

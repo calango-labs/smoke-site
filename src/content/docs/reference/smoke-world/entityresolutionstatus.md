@@ -18,5 +18,5 @@ public enum EntityResolutionStatus : byte
 
 - `Invalid = 0`: The supplied ID is [`PersistentEntityId.Invalid`](/reference/smoke-world/persistententityid/).
 - `NotLoaded = 1`: The ID is valid and has not been permanently removed, but is not currently loaded.
-- `Alive = 2`: The ID maps to a live logical record with a valid temporary [`SlotHandle`](/reference/smoke-world/slothandle/).
+- `Alive = 2`: The ID maps to a live logical record with a valid temporary [`SlotHandle`](/reference/smoke-core/slothandle/).
 - `PermanentlyRemoved = 3`: The ID was permanently removed (tombstoned) and must not be treated as unloaded.

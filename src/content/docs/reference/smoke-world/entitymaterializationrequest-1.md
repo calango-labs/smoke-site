@@ -42,4 +42,4 @@ public static bool operator ==(EntityMaterializationRequest<TRegionKey> left, En
 
 ## Related types
 
-[`PersistentEntityId`](/reference/smoke-world/persistententityid/), [`SlotHandle`](/reference/smoke-world/slothandle/)
+[`SlotHandle`](/reference/smoke-core/slothandle/), [`PersistentEntityId`](/reference/smoke-world/persistententityid/)

@@ -32,7 +32,23 @@ public const int MaximumJoints = 256
 
 Upper bound on palette entries per skinned mesh.
 
+Signatures without a description:
+
+```csharp
+public const int MaximumLods = 8
+```
+
 ## Properties
+
+### Lods
+
+```csharp
+public ReadOnlyMemory<SkinnedMeshLod> Lods { get; }
+```
+
+Simpler triangle lists for instances that are small on screen. Empty unless [`SkinnedMeshData.WithLods`](/reference/smoke-graphics-abstractions/skinnedmeshdata/) added them.
+
+Signatures without a description:
 
 ```csharp
 public MeshData Mesh { get; }
@@ -50,6 +66,19 @@ public static SkinnedMeshData CreateFromOwnedArrays(MeshData mesh, MeshSkinWeigh
 
 Creates skinned mesh data by taking ownership of `weights`, avoiding a second copy.
 
+### WithLods(params ReadOnlySpan&lt;SkinnedMeshLod>)
+
+```csharp
+public SkinnedMeshData WithLods(params ReadOnlySpan<SkinnedMeshLod> lods)
+```
+
+Returns a mesh that shares this geometry and has the given levels of detail in place of any it had.
+
+- `lods`: The levels, from the largest screen size to the smallest.
+- Throws `ArgumentException`: A level does not fit this mesh, or the screen sizes do not decrease.
+
+Meshes built from this one, such as merged or masked meshes, do not keep the levels. Add them to the final mesh.
+
 ## Related types
 
-[`MeshData`](/reference/smoke-graphics-abstractions/meshdata/), [`MeshSkinWeights`](/reference/smoke-graphics-abstractions/meshskinweights/)
+[`MeshData`](/reference/smoke-graphics-abstractions/meshdata/), [`MeshSkinWeights`](/reference/smoke-graphics-abstractions/meshskinweights/), [`SkinnedMeshLod`](/reference/smoke-graphics-abstractions/skinnedmeshlod/)

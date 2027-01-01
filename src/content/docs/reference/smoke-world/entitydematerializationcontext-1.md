@@ -43,4 +43,4 @@ public static bool operator ==(EntityDematerializationContext<TRegionKey> left, 
 
 ## Related types
 
-[`EntityDematerializationReason`](/reference/smoke-world/entitydematerializationreason/), [`PersistentEntityId`](/reference/smoke-world/persistententityid/), [`SlotHandle`](/reference/smoke-world/slothandle/)
+[`SlotHandle`](/reference/smoke-core/slothandle/), [`EntityDematerializationReason`](/reference/smoke-world/entitydematerializationreason/), [`PersistentEntityId`](/reference/smoke-world/persistententityid/)

@@ -81,6 +81,14 @@ public float SmoothedSteer { get; }
 
 Steering input after the critically damped smoothing the wheels follow, in \[-1, 1\]; positive steers right.
 
+### WheelDynamics
+
+```csharp
+public VehicleWheelDynamics? WheelDynamics { get; }
+```
+
+The object returned by [`VehicleController.EnableWheelDynamics`](/reference/smoke-physics/vehiclecontroller/), or null for the default tire model.
+
 Signatures without a description:
 
 ```csharp
@@ -116,6 +124,17 @@ public void EnableContactTracking()
 ```
 
 Enables per-step closing-contact tracking and ragdoll fling handling for this vehicle. Calling this method only from games that need contact telemetry allows Native AOT to trim the tracker when unused.
+
+### EnableWheelDynamics(in VehicleDynamicsSettings)
+
+```csharp
+public VehicleWheelDynamics EnableWheelDynamics(in VehicleDynamicsSettings settings)
+```
+
+Replaces the default tire forces and visual wheel spin with slip-based tires, a drivetrain and aerodynamics. Suspension, anti-roll, steering, sleep and contacts are unchanged. Only callers of this method keep the implementation in a Native AOT build. [`VehicleSettings.MaxDriveForceNewtons`](/reference/smoke-physics/vehiclesettings/), [`VehicleSettings.LateralGripCoefficient`](/reference/smoke-physics/vehiclesettings/) and [`VehicleSettings.RollingResistance`](/reference/smoke-physics/vehiclesettings/) no longer apply, and gearing and drag set the forward top speed.
+
+- Throws `ArgumentOutOfRangeException`: A parameter is invalid.
+- Throws `InvalidOperationException`: Wheel dynamics are already enabled.
 
 ### DrainContacts(Span&lt;VehicleContact>)
 
@@ -181,4 +200,4 @@ public void Dispose()
 
 ## Related types
 
-[`CollisionFilter`](/reference/smoke-physics/collisionfilter/), [`PhysicsBodyId`](/reference/smoke-physics/physicsbodyid/), [`PhysicsWorld`](/reference/smoke-physics/physicsworld/), [`VehicleContact`](/reference/smoke-physics/vehiclecontact/), [`VehicleInput`](/reference/smoke-physics/vehicleinput/), [`VehicleSettings`](/reference/smoke-physics/vehiclesettings/), [`VehicleState`](/reference/smoke-physics/vehiclestate/), [`VehicleWheelCondition`](/reference/smoke-physics/vehiclewheelcondition/)
+[`CollisionFilter`](/reference/smoke-physics/collisionfilter/), [`PhysicsBodyId`](/reference/smoke-physics/physicsbodyid/), [`PhysicsWorld`](/reference/smoke-physics/physicsworld/), [`VehicleContact`](/reference/smoke-physics/vehiclecontact/), [`VehicleDynamicsSettings`](/reference/smoke-physics/vehicledynamicssettings/), [`VehicleInput`](/reference/smoke-physics/vehicleinput/), [`VehicleSettings`](/reference/smoke-physics/vehiclesettings/), [`VehicleState`](/reference/smoke-physics/vehiclestate/), [`VehicleWheelCondition`](/reference/smoke-physics/vehiclewheelcondition/), [`VehicleWheelDynamics`](/reference/smoke-physics/vehiclewheeldynamics/)

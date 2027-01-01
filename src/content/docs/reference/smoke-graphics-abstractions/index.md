@@ -1,6 +1,6 @@
 ---
 title: Smoke.Graphics.Abstractions
-description: "Public types in Smoke.Graphics.Abstractions: 201."
+description: "Public types in Smoke.Graphics.Abstractions: 204."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -25,7 +25,7 @@ next: false
 - [`DecalPool`](/reference/smoke-graphics-abstractions/decalpool/) (class): Fixed-capacity, zero-allocation ring buffer of surface-aligned world decals rendered via GPU instancing with MaterialAlphaMode.Blend.
 - [`DecalSpawnInfo`](/reference/smoke-graphics-abstractions/decalspawninfo/) (struct): Immutable descriptor for spawning a surface-aligned world decal.
 - [`DepthOfFieldSettings`](/reference/smoke-graphics-abstractions/depthoffieldsettings/) (struct): Optional depth-of-field post-processing settings for IRenderSettings.DepthOfField.
-- [`DepthSort`](/reference/smoke-graphics-abstractions/depthsort/) (class): Allocation-free sorting helpers for front-to-back opaque draw ordering.
+- [`DepthSort`](/reference/smoke-graphics-abstractions/depthsort/) (class): Allocation-free sorting helpers for draw ordering.
 - [`DirectionalLight`](/reference/smoke-graphics-abstractions/directionallight/) (struct): Primary directional light parameters in linear RGB and world/scene space.
 - [`DrawIndexedIndirectCommand`](/reference/smoke-graphics-abstractions/drawindexedindirectcommand/) (struct): Matches Vulkan's native VkDrawIndexedIndirectCommand 20-byte struct layout for GPU-driven rendering.
 - [`DynamicRenderScaleController`](/reference/smoke-graphics-abstractions/dynamicrenderscalecontroller/) (class): Allocation-free closed-loop controller adjusting render scale from completed ViewportGpuFrameTiming samples using exponential moving average smoothing, hysteresis watermarks, and frame cooldowns.
@@ -44,6 +44,7 @@ next: false
 - [`GpuParticleSystemDescription`](/reference/smoke-graphics-abstractions/gpuparticlesystemdescription/) (class): Configuration for the optional compute-backed GPU particle simulation pass.
 - [`GraphicsAdapterType`](/reference/smoke-graphics-abstractions/graphicsadaptertype/) (enum): Hardware class of a graphics adapter, ordered from lowest to highest capability.
 - [`GraphicsDeviceInfo`](/reference/smoke-graphics-abstractions/graphicsdeviceinfo/) (class): Stable, API-independent information about a graphics adapter.
+- [`GraphicsDeviceLostException`](/reference/smoke-graphics-abstractions/graphicsdevicelostexception/) (class): The graphics device stopped responding, for example after a driver reset or update.
 - [`GraphicsFeatureFallback`](/reference/smoke-graphics-abstractions/graphicsfeaturefallback/) (struct): Diagnostic entry explaining one automatic feature degradation or hardware limit clamp.
 - [`GraphicsFeatureFallbackKind`](/reference/smoke-graphics-abstractions/graphicsfeaturefallbackkind/) (enum): Category of automatic degradation or clamp applied for hardware resilience.
 - [`GraphicsFeatureFlags`](/reference/smoke-graphics-abstractions/graphicsfeatureflags/) (enum): Optional GPU features probed at device selection time.
@@ -77,6 +78,7 @@ next: false
 - [`IVolumetricCloudRenderer`](/reference/smoke-graphics-abstractions/ivolumetriccloudrenderer/) (interface): Optional renderer capability: a ray-marched cloud layer over the opaque scene and under translucent geometry.
 - [`IVolumetricFogRenderer`](/reference/smoke-graphics-abstractions/ivolumetricfogrenderer/) (interface): A renderer that draws VolumetricFogSettings.
 - [`IVramBudgetProvider`](/reference/smoke-graphics-abstractions/ivrambudgetprovider/) (interface): Backend-agnostic provider of live device-local VRAM budget snapshots for headless-testable mip streaming.
+- [`IgnoredRenderSettings`](/reference/smoke-graphics-abstractions/ignoredrendersettings/) (enum): Opt-in settings that are on but change nothing, because something they need is missing.
 - [`LakeWater`](/reference/smoke-graphics-abstractions/lakewater/) (struct): Look of the built-in lake surface: wind waves, refraction, depth tint, shore foam and traced reflections.
 - [`LightProbeBaker`](/reference/smoke-graphics-abstractions/lightprobebaker/) (class): Headless offline and procedural baker for SphericalHarmonicsL2 probes and LightProbeVolume grids from environment maps, sky atmosphere, and local lights.
 - [`LightProbeVolume`](/reference/smoke-graphics-abstractions/lightprobevolume/) (class): Regular 3D world-space grid of L2 spherical-harmonic light probes providing diffuse global illumination via trilinear interpolation and smooth box-boundary blending.
@@ -155,6 +157,7 @@ next: false
 - [`SkinnedBatchHandle`](/reference/smoke-graphics-abstractions/skinnedbatchhandle/) (struct): Typed handle identifying a GPU-skinned mesh batch owned by an IViewportRenderer.
 - [`SkinnedMeshComposition`](/reference/smoke-graphics-abstractions/skinnedmeshcomposition/) (class): Combines meshes expressed in the same joint and texture index spaces.
 - [`SkinnedMeshData`](/reference/smoke-graphics-abstractions/skinnedmeshdata/) (class): A triangle-list mesh in bind space with per-vertex joint influences for GPU skinning.
+- [`SkinnedMeshLod`](/reference/smoke-graphics-abstractions/skinnedmeshlod/) (class): A simpler triangle list for a SkinnedMeshData, drawn while an instance is small on screen.
 - [`SkyIrradiance`](/reference/smoke-graphics-abstractions/skyirradiance/) (class): Diffuse sky lighting as nine spherical-harmonic coefficients, replacing the two-colour hemisphere ambient.
 - [`SoftwareOcclusionBuffer`](/reference/smoke-graphics-abstractions/softwareocclusionbuffer/) (class): Low-resolution CPU hierarchical depth buffer (rasterized occluder boxes + conservative max-Z mip chain) for rejecting completely occluded scene instances with zero per-frame heap allocations.
 - [`SolarPosition`](/reference/smoke-graphics-abstractions/solarposition/) (class): Solar direction for a time, latitude and declination in world coordinates.

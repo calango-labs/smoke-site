@@ -17,10 +17,20 @@ public readonly struct VehicleWheelState
 ## Constructors
 
 ```csharp
-public VehicleWheelState(bool isGrounded, float compressionRatio, float suspensionLength, float steerAngleRadians, float spinAngleRadians, Vector3 hubWorldPosition, Vector3 contactPoint, Vector3 contactNormal)
+public VehicleWheelState(bool isGrounded, float compressionRatio, float suspensionLength, float steerAngleRadians, float spinAngleRadians, Vector3 hubWorldPosition, Vector3 contactPoint, Vector3 contactNormal, uint surfaceTag = 0)
 ```
 
 ## Properties
+
+### SurfaceTag
+
+```csharp
+public uint SurfaceTag { get; }
+```
+
+The [`PhysicsRayHit.SurfaceTag`](/reference/smoke-physics/physicsrayhit/) under the wheel, zero when untagged or airborne. Map it to [`VehicleWheelCondition.GripScale`](/reference/smoke-physics/vehiclewheelcondition/) for the next step.
+
+Signatures without a description:
 
 ```csharp
 public bool IsGrounded { get; }

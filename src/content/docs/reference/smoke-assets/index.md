@@ -1,6 +1,6 @@
 ---
 title: Smoke.Assets
-description: "Public types in Smoke.Assets: 69."
+description: "Public types in Smoke.Assets: 70."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -65,6 +65,7 @@ next: false
 - [`SceneWaterGrade`](/reference/smoke-assets/scenewatergrade/) (class)
 - [`SceneWaterLobe`](/reference/smoke-assets/scenewaterlobe/) (class)
 - [`SceneWorldBox`](/reference/smoke-assets/sceneworldbox/) (struct)
+- [`SkinnedModelAsset`](/reference/smoke-assets/skinnedmodelasset/) (class): A skinned model with its skeleton, clips and sockets.
 - [`SpatialBounds`](/reference/smoke-assets/spatialbounds/) (class): Axis-aligned world bounding box for spatial scene inspection.
 - [`SpatialEntityDump`](/reference/smoke-assets/spatialentitydump/) (class): One entity record in the spatial scene dump.
 - [`SpatialPhysicsState`](/reference/smoke-assets/spatialphysicsstate/) (class): Runtime physics properties for an entity in the spatial scene dump.
