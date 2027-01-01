@@ -11,9 +11,9 @@ export const GET: APIRoute = async () => {
 
 > A modular 3D engine in C# for .NET 11. Games are plain C# projects without an editor. They run on Windows and macOS with Vulkan, and their logic can be tested without a window.
 
-This documentation describes ${engine.version ? `version ${engine.version}` : 'an unreleased preview'}, engine commit ${engine.commit}. If your game uses another commit, trust the engine source. Smoke is not on NuGet yet. The NuGet package named "Smoke" is an unrelated project.
+This documentation describes ${engine.version ? `version ${engine.version}` : 'an unreleased preview'}, engine commit ${engine.commit}. If your game uses another commit, trust the engine source. Use Calango.Smoke for games, Calango.Smoke.Testing for tests and Calango.Smoke.Cli for the command line. The NuGet package named "Smoke" is an unrelated project.
 
-Rules that the compiler does not check: add entities only in Load. Update runs in fixed steps of 1/60 second, not once per frame. Units are metres, seconds and radians. Y is up and forward is -Z.
+Rules that the compiler does not check: add entities only in Load. By default, Update runs in fixed steps of 1/60 second, not once per frame. Units are metres, seconds and radians. Y is up and forward is -Z.
 
 ## Start
 

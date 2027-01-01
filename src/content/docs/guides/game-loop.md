@@ -57,6 +57,7 @@ sealed class Countdown : Game
 
 | Method | When it runs | Use it to |
 | --- | --- | --- |
+| `Configure` | Once before loading | Register subsystems with `host.AddSubsystem` and set timing with `host.UseFixedStep` |
 | `Load` or `LoadAsync` | Once, before the first step, on a worker thread | Create entities, worlds and data |
 | `ConfigureRenderer` | Once, on the renderer thread, after loading | Set light, sky and post-processing |
 | `HandleInput` | Once per window event | React to a key press or a click |
@@ -71,9 +72,9 @@ If you override `LoadAsync`, the engine does not call `Load` unless your method 
 
 ## Fixed steps
 
-- One step is 1/60 of a second. A 144 Hz display has frames without a step. A slow frame runs several steps.
-- A frame runs at most five steps. Time beyond that is discarded, so the game slows down after a long stall instead of jumping ahead.
-- Nothing blends two steps for you. The scene draws the positions of the last step. [`FrameStepContext`](/reference/smoke-hosting/framestepcontext/) provides `InterpolationAlphaF` in `OnLateUpdate` if you want to blend a custom camera.
+- By default, one step is 1/60 of a second. A 144 Hz display has frames without a step. A slow frame runs several steps.
+- By default, a frame runs at most five steps. Time beyond that is discarded, so the game slows down after a long stall instead of jumping ahead.
+- The renderer blends scene motion and the view camera between fixed steps. Use `InterpolationAlpha` in `Draw` for custom motion. Call `CutView()` after a camera cut.
 - The simulation pauses while the window is minimized.
 
 ## Events between systems
@@ -124,5 +125,4 @@ public sealed class Timer : Game
 
 ## Limits
 
-- `Game.RunAsync` runs one `Game`. It has no public option to add other [`GameSubsystem`](/reference/smoke-hosting/gamesubsystem/) objects or to change the step length. Create your own systems as fields and call them from `Update`.
 - `Game.RunAsync` supports Windows and macOS. On other systems it throws `PlatformNotSupportedException`.

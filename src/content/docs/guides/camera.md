@@ -3,7 +3,7 @@ title: Control the camera
 description: Follow an entity, orbit around it or supply a camera of your own.
 ---
 
-Every game has a [`FollowCameraController`](/reference/smoke-camera/followcameracontroller/) in its `Camera` property. For anything it does not cover, compute a [`Camera3D`](/reference/smoke-mathematics/camera3d/) and submit it in `Draw`.
+Every game has a [`FollowCameraController`](/reference/smoke-camera/followcameracontroller/) in its `Camera` property. For anything it does not cover, compute a [`Camera3D`](/reference/smoke-mathematics/camera3d/) in `GetViewCamera()`.
 
 ## Example
 
@@ -66,7 +66,7 @@ The default camera draws from 0.1 to 500 metres. Setting `Pitch` or `Distance` d
 
 ## Supply your own camera
 
-The engine submits the default camera first and then calls `Draw`. A `SetCamera` call in `Draw` replaces it for that frame.
+Override `GetViewCamera()` so the renderer, tools and tests see the same camera. Calling `SetCamera` in `Draw` changes only the rendered frame.
 
 ```csharp
 using Smoke;
@@ -83,10 +83,10 @@ sealed class TopDown : Game
 
     protected override void Update(float deltaTime) => _player.Position += Movement * (6 * deltaTime);
 
-    protected override void Draw(IViewportRenderer renderer)
+    public override Camera3D GetViewCamera()
     {
         Vector3 target = _player.Position;
-        renderer.SetCamera(new Camera3D(target + new Vector3(0, 18, 6), target, Vector3.UnitY, MathF.PI / 4, .1f, 200));
+        return new Camera3D(target + new Vector3(0, 18, 6), target, Vector3.UnitY, MathF.PI / 4, .1f, 200);
     }
 }
 ```
@@ -97,7 +97,7 @@ For an orbit camera with shoulder offset or collision, derive from [`ThirdPerson
 
 - Moving the player along world axes while the camera can turn. Rotate the input with `Camera3D.ProjectGroundMovement`, as the first example does.
 - Passing an `up` vector parallel to the view direction, such as a camera that looks straight down with `Vector3.UnitY`. Move the camera slightly aside or use another up vector.
-- Changing the camera state in `Draw`. `Draw` runs once per frame at a variable rate. Update the state in `Update` or `OnLateUpdate` and only submit it in `Draw`.
+- Changing the camera state in `Draw`. `Draw` runs once per frame at a variable rate. Update the state in `Update` or `OnLateUpdate` and read it in `GetViewCamera()`.
 - Expecting the follow camera to avoid walls. It has a fixed distance and no collision.
 
 ## Check it

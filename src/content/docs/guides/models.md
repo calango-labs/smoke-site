@@ -89,9 +89,9 @@ Use `TextureColorSpace.Srgb` for base color and emissive images. Use `TextureCol
 
 ## Draw and move models
 
-Entities that share one untextured `MeshData` are drawn as instances. Every textured `Scene.Add` call creates its own batch and uploads its own copy, so keep the number of textured entities small.
+Reuse the same `MeshVisual` across calls to `Scene.Add` to draw copies in one batch. The scene groups instances by mesh identity. Textured instances must also share the same image and texture memory ranges.
 
-A scene entity lets you change its position and visibility. Its scale and tint are fixed when you add it, and it has no rotation. To rotate a rigid mesh, call `AddMeshBatch` in `ConfigureRenderer` and `SetMeshBatchInstance` in `Draw` on the [`IViewportRenderer`](/reference/smoke-graphics-abstractions/iviewportrenderer/) with a `ViewportMeshInstance`.
+Set `Entity.Orientation` to rotate the model and `Entity.Scale` to resize it. The tint stays fixed.
 
 ## Load a cooked model
 
@@ -174,7 +174,7 @@ A headless session uploads nothing to a renderer, so it does not validate textur
 
 ## Limits
 
-- `GameScene` draws rigid meshes only. For skinned meshes see [animation](/guides/animation/).
+- Use `Scene.AddSkinned` for [skinned meshes](/guides/animation/).
 - `GameScene` draws `Mesh` and does not switch to `Lod1Mesh` or `Lod2Mesh`.
 - The default image decoder reads non-interlaced 8-bit PNG only.
 - The GLB importer reads triangle lists from one embedded buffer. It rejects external buffers and sparse accessors.

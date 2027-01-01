@@ -7,14 +7,16 @@ description: Drive a real game with simulated input and time, and assert its sta
 
 ## Create the test project
 
-Run this next to the game and the engine from [Create a game](/start/create-a-game/). Make the classes you test `public`, or give the test project access with `InternalsVisibleTo`.
+Run this next to the game from [Create a game](/start/create-a-game/). Make the classes you test `public`, or give the test project access with `InternalsVisibleTo`.
 
 ```sh
 dotnet new xunit -n Flight.Tests -f net11.0
 dotnet add Flight.Tests/Flight.Tests.csproj reference Flight/Flight.csproj
-dotnet add Flight.Tests/Flight.Tests.csproj reference smoke-engine/src/Smoke.Testing/Smoke.Testing.csproj
+dotnet add Flight.Tests/Flight.Tests.csproj package Calango.Smoke.Testing --version 0.1.0
 dotnet test Flight.Tests -c Release
 ```
+
+If the game references the engine source, replace the package command with `dotnet add Flight.Tests/Flight.Tests.csproj reference smoke-engine/src/Smoke.Testing/Smoke.Testing.csproj`.
 
 ## Example
 
@@ -128,7 +130,19 @@ public sealed class Walker : Game
 - Forgetting `await using`. The session owns the game and calls `Unload` when it is disposed.
 - Referencing `Smoke.Testing` from the game itself. Keep it in the test project.
 
+## Install the command line tools
+
+Run these commands in the game repository. Skip the first command if the repository already has a tool manifest.
+
+```sh
+dotnet new tool-manifest
+dotnet tool install Calango.Smoke.Cli --version 0.1.0
+dotnet smoke --help
+```
+
+The CLI checks worlds, compares captures and works with shaders. See the [command reference](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/src/Smoke.Cli/README.md).
+
 ## Go further
 
-- [Record and replay a simulation](https://github.com/calango-labs/smoke-engine/blob/main/docs/simulation-replay.md) finds the first step where two runs differ.
-- [Validate a 3D world](https://github.com/calango-labs/smoke-engine/blob/main/docs/world-validation.md) checks a GLB world for collisions, reachability and missing ground.
+- [Record and replay a simulation](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/docs/simulation-replay.md) finds the first step where two runs differ.
+- [Validate a 3D world](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/docs/world-validation.md) checks a GLB world for collisions, reachability and missing ground.

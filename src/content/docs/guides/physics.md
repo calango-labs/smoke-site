@@ -89,7 +89,7 @@ sealed class BallYard : Game
 
 - Defaults in [`CharacterControllerSettings`](/reference/smoke-physics/charactercontrollersettings/): radius 0.35, height 1.8, `MaxStepHeight` 0.3, `MaxSlopeDegrees` 45, `GroundSnapDistance` 0.3, `JumpSpeed` 5 m/s, `PushForce` 0 N.
 - The constructor throws if `Height` is not more than twice the radius, or `MaxStepHeight` is not below the radius.
-- A jump applies only if the character is grounded when the step starts. After creation or `Teleport`, it is not grounded until a `Step` finds ground.
+- By default, a jump applies only if the character is grounded when the step starts. After creation or `Teleport`, it is not grounded until a `Step` finds ground. Set `CoyoteTime` in seconds to allow a jump just after leaving a ledge. Set `MaxAirJumps` for extra jumps in the air.
 - `TrySetHeight(1.1f)` crouches with the feet fixed. Call `TrySetHeight(Settings.Height)` to stand. It returns `false` and changes nothing when the space above is blocked.
 - The capsule stands along world +Y. `State.Position` is its feet. `Teleport` places them without collision checks and clears velocity.
 - Set `EnableCharacterContacts = true` if rays, triggers, other opted-in characters or dynamic bodies must detect the character.
@@ -118,17 +118,7 @@ int count = world.OverlapSphere(eye, 3, CollisionLayer.Debris, nearby); // dynam
 
 ## Draw a rotating body
 
-`Entity` has `Position` and `Visible` only, and the scene draws every part unrotated. A tumbling box drawn as an entity stays axis aligned while its collider rotates. To show rotation, submit your own mesh batch from your `Game`:
-
-```csharp fragment
-private MeshBatchHandle _batch;
-private ViewportMeshInstance Pose() => new(_world.GetBodyState(_crate).Position,
-    _world.GetBodyState(_crate).Orientation, Vector3.One); // the last value is the scale
-
-protected override void ConfigureRenderer(IViewportRenderer renderer) =>
-    _batch = renderer.AddMeshBatch(Primitives.Cube().Mesh, [Pose()]);
-protected override void Draw(IViewportRenderer renderer) => renderer.SetMeshBatchInstance(_batch, 0, Pose());
-```
+After each physics step, read the body with `GetBodyState`. Copy its `Position` and `Orientation` to the scene entity. The scene rotates attached parts with the entity.
 
 ## Common mistakes
 

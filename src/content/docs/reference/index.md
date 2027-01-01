@@ -27,12 +27,15 @@ The Vulkan renderer and the Windows and SDL window backends are left out. Games 
 | [`Smoke.Graphics.Abstractions`](/reference/smoke-graphics-abstractions/) | 204 |
 | [`Smoke.Hosting`](/reference/smoke-hosting/) | 51 |
 | [`Smoke.Input`](/reference/smoke-input/) | 5 |
+| [`Smoke.Inspection`](/reference/smoke-inspection/) | 59 |
+| [`Smoke.Inspection.Visual`](/reference/smoke-inspection-visual/) | 27 |
 | [`Smoke.Interaction`](/reference/smoke-interaction/) | 11 |
 | [`Smoke.Inventory`](/reference/smoke-inventory/) | 31 |
 | [`Smoke.Localization`](/reference/smoke-localization/) | 1 |
 | [`Smoke.Mathematics`](/reference/smoke-mathematics/) | 16 |
 | [`Smoke.Narrative`](/reference/smoke-narrative/) | 13 |
 | [`Smoke.Navigation`](/reference/smoke-navigation/) | 74 |
+| [`Smoke.Networking`](/reference/smoke-networking/) | 29 |
 | [`Smoke.Perception`](/reference/smoke-perception/) | 21 |
 | [`Smoke.Persistence`](/reference/smoke-persistence/) | 12 |
 | [`Smoke.Physics`](/reference/smoke-physics/) | 81 |
