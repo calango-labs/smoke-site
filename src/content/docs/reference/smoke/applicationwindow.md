@@ -38,7 +38,7 @@ How the pointer behaves over the window. Lock it for mouse look. Set it from the
 public int Width { get; }
 ```
 
-Current logical window width in window units/points (cached).
+Width of the window content in the units of [`ApplicationWindow.Resize`](/reference/smoke/applicationwindow/). These are points on macOS and pixels on Windows. Use [`ApplicationWindow.FramebufferWidth`](/reference/smoke/applicationwindow/) for UI.
 
 ### Height
 
@@ -46,7 +46,7 @@ Current logical window width in window units/points (cached).
 public int Height { get; }
 ```
 
-Current logical window height in window units/points (cached).
+Height of the window content in the units of [`ApplicationWindow.Resize`](/reference/smoke/applicationwindow/). These are points on macOS and pixels on Windows. Use [`ApplicationWindow.FramebufferHeight`](/reference/smoke/applicationwindow/) for UI.
 
 ### RequestedWidth
 
@@ -70,7 +70,7 @@ Most recently requested logical window height.
 public int FramebufferWidth { get; }
 ```
 
-Current drawable framebuffer width in physical pixels (cached).
+Width of the drawn image in pixels. Lay out and scale UI with the framebuffer size. Pointer positions in [`InputEvent`](/reference/smoke-platform/inputevent/) use the same pixels.
 
 ### FramebufferHeight
 
@@ -78,7 +78,7 @@ Current drawable framebuffer width in physical pixels (cached).
 public int FramebufferHeight { get; }
 ```
 
-Current drawable framebuffer height in physical pixels (cached).
+Height of the drawn image in pixels. Lay out and scale UI with the framebuffer size. Pointer positions in [`InputEvent`](/reference/smoke-platform/inputevent/) use the same pixels.
 
 ### IsResizable
 

@@ -52,7 +52,7 @@ The window, the simulation and the renderer share one thread. `Load` is the exce
 | How does a game start? | `src/Smoke/Game.cs` and `src/Smoke/GameWindow.cs` |
 | How are entities drawn? | `src/Smoke.GameFramework/Hosting/GameScene.cs` |
 | How does the main loop work? | `src/Smoke.Runtime/SmokeRuntime.cs` |
-| How do optional features stay optional? | [`docs/architecture/modularity.md`](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/docs/architecture/modularity.md) |
-| How is the engine tested? | [`docs/verification.md`](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/docs/verification.md) |
+| How do optional features stay optional? | [`docs/architecture/modularity.md`](https://github.com/calango-labs/smoke-engine/blob/v0.2.0/docs/architecture/modularity.md) |
+| How is the engine tested? | [`docs/verification.md`](https://github.com/calango-labs/smoke-engine/blob/v0.2.0/docs/verification.md) |
 
-To contribute, read [`AGENTS.md`](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/AGENTS.md) in the engine repository. It applies to people as well.
+To contribute, read [`AGENTS.md`](https://github.com/calango-labs/smoke-engine/blob/v0.2.0/AGENTS.md) in the engine repository. It applies to people as well.

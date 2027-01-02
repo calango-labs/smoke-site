@@ -63,6 +63,24 @@ public ReadOnlyMemory<MeshTexture> Textures { get; }
 
 The textures referenced by the mesh materials. Empty for an untextured mesh.
 
+### Lods
+
+```csharp
+public ReadOnlyMemory<MeshLod> Lods { get; init; }
+```
+
+Simpler meshes for distant entities, from the largest screen size to the smallest. Empty by default. Shadows use the level that the camera sees. Reuse the same memory across entities to draw them together.
+
+- Throws `ArgumentException`: A level has no mesh, other material slots or a screen size that does not decrease.
+
+### MaxDrawDistance
+
+```csharp
+public float MaxDrawDistance { get; init; }
+```
+
+The distance in world units between the camera and the origin of the mesh at which its color and shadow stop being drawn. Zero, the default, draws it at any distance.
+
 ## Related types
 
-[`MeshData`](/reference/smoke-graphics-abstractions/meshdata/), [`MeshTexture`](/reference/smoke-graphics-abstractions/meshtexture/), [`RgbaTextureImage`](/reference/smoke-graphics-abstractions/rgbatextureimage/)
+[`MeshData`](/reference/smoke-graphics-abstractions/meshdata/), [`MeshTexture`](/reference/smoke-graphics-abstractions/meshtexture/), [`RgbaTextureImage`](/reference/smoke-graphics-abstractions/rgbatextureimage/), [`MeshLod`](/reference/smoke-hosting/meshlod/)

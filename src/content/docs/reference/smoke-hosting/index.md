@@ -1,12 +1,15 @@
 ---
 title: Smoke.Hosting
-description: "Public types in Smoke.Hosting: 51."
+description: "Public types in Smoke.Hosting: 55."
 editUrl: false
 tableOfContents: false
 prev: false
 next: false
 ---
 
+- [`AssetReload<T>`](/reference/smoke-hosting/assetreload-1/) (class): A new version of a watched value, ready to replace the one in use.
+- [`AssetReloadReport`](/reference/smoke-hosting/assetreloadreport/) (struct): The outcome of one reload, for a log or an on-screen message.
+- [`AssetReloader`](/reference/smoke-hosting/assetreloader/) (class): Development tool that loads files again when they change, while the game keeps running.
 - [`AudioCueEvent`](/reference/smoke-hosting/audiocueevent/) (struct): Standard zero-allocation 3D audio cue published over GameEventBus.
 - [`AudioCueHostBuilderExtensions`](/reference/smoke-hosting/audiocuehostbuilderextensions/) (class)
 - [`AudioCueSubsystem`](/reference/smoke-hosting/audiocuesubsystem/) (class): Delivers fixed and variable update cues before the host clears its frame channels.
@@ -38,6 +41,7 @@ next: false
 - [`IPhysicsStepMode<TFrame, TState>`](/reference/smoke-hosting/iphysicsstepmode-2/) (interface): Supplies gameplay work on both sides of a shared physics step.
 - [`IRenderSubsystem`](/reference/smoke-hosting/irendersubsystem/) (interface): Optional rendering hook implemented by GameSubsystem instances that participate in GameHost.RenderFrame in deterministic GameSubsystem.ExecutionOrder.
 - [`IRendererResourceOwner`](/reference/smoke-hosting/irendererresourceowner/) (interface): Releases renderer-bound state even when the subsystem is disabled.
+- [`MeshLod`](/reference/smoke-hosting/meshlod/) (struct): A simpler mesh that replaces the one of a MeshVisual while it is small on screen.
 - [`MeshVisual`](/reference/smoke-hosting/meshvisual/) (struct): Describes a renderable mesh representation with an instance scale and optional textures.
 - [`PhysicsModule`](/reference/smoke-hosting/physicsmodule/) (class): Queries borrow the world.
 - [`PhysicsStepSubsystem`](/reference/smoke-hosting/physicsstepsubsystem/) (class)

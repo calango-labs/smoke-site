@@ -16,12 +16,21 @@ public struct RagdollMotorProfile
 
 ## Fields
 
+### MaxTorque
+
+```csharp
+public float MaxTorque
+```
+
+For an average adult. The rig scales it with the mass and height of its [`RagdollShape`](/reference/smoke-physics/ragdollshape/).
+
+Signatures without a description:
+
 ```csharp
 public const int BoneCount = 11
 public float GlobalStrength
 public float SpringFrequency
 public float DampingRatio
-public float MaxTorque
 public float MaximumSpeed
 public RagdollBoneMultipliers BoneMultipliers
 ```

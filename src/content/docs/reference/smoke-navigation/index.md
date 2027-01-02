@@ -1,6 +1,6 @@
 ---
 title: Smoke.Navigation
-description: "Public types in Smoke.Navigation: 74."
+description: "Public types in Smoke.Navigation: 75."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -39,6 +39,7 @@ next: false
 - [`HeightfieldRoute`](/reference/smoke-navigation/heightfieldroute/) (class): Follows a local route and rebuilds it from the current cell when its destination or obstacle revision changes.
 - [`HeightfieldScratch`](/reference/smoke-navigation/heightfieldscratch/) (class): Reusable search scratch buffers for one logical caller (zero steady-state allocations).
 - [`HeightfieldSearch`](/reference/smoke-navigation/heightfieldsearch/) (class): Deterministic A\* and Dial's shortest-path search over a layered heightfield tile.
+- [`INavMeshPolygonVisitor`](/reference/smoke-navigation/inavmeshpolygonvisitor/) (interface): Receives the walkable polygons of a NavMeshWorld.
 - [`INavigationLayoutSource`](/reference/smoke-navigation/inavigationlayoutsource/) (interface): Supplies the layered heightfield of every region of a NavigationGrid, such as a procedural generator or an authored tile set.
 - [`LocalAvoidanceSolver`](/reference/smoke-navigation/localavoidancesolver/) (class): Zero-allocation, deterministic local crowd avoidance solver in the XZ plane combining personal-space separation with time-horizon velocity-obstacle steering.
 - [`NavMeshArea`](/reference/smoke-navigation/navmesharea/) (enum): Semantic surface area identifiers stored per NavMesh polygon.

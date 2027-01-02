@@ -45,7 +45,9 @@ export default defineConfig({
     lastUpdated: false,
     sidebar: [
       { label: 'Start', items: ['start/create-a-game', 'start/ai-agents', 'start/samples'] },
-      { label: 'Guides', items: ['game-loop', 'scenes', 'camera', 'input', 'physics', 'navigation', 'ui', 'audio', 'models', 'animation', 'graphics', 'saving', 'testing', 'publish'].map(name => `guides/${name}`) },
+      { label: 'Game Framework', items: ['framework', 'game-loop', 'scenes', 'camera', 'input', 'ui'].map(name => `guides/${name}`) },
+      { label: 'Subsystems', items: ['subsystems', 'physics', 'navigation', 'audio', 'models', 'animation', 'graphics', 'saving'].map(name => `guides/${name}`) },
+      { label: 'Test and publish', items: ['guides/testing', 'guides/publish'] },
       { label: 'Engine', items: ['engine/limits', 'engine/architecture'] },
       { label: 'API reference', collapsed: true, items: ['reference', ...namespaces] },
     ],

@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke`, [source](/source/src/Smoke/Characters/AnimatedCharacter.cs)
+Namespace [`Smoke.Characters`](/reference/smoke-characters/), assembly `Smoke`, [source](/source/src/Smoke/Characters/AnimatedCharacter.Replacement.cs)
 
 One animated, skinned character in a [`GameScene`](/reference/smoke-hosting/gamescene/). Create it during Load.
 
@@ -46,6 +46,14 @@ public Entity Entity { get; }
 ```
 
 The entity that draws the body. Entities attached to a socket have their own visibility.
+
+### AnimationSet
+
+```csharp
+public CharacterAnimationSet AnimationSet { get; }
+```
+
+The model and clips in use. [`AnimatedCharacter.ReplaceAnimationSet`](/reference/smoke-characters/animatedcharacter/) changes them.
 
 ### Animator
 
@@ -105,18 +113,19 @@ Makes a rigid entity, such as a weapon, follow a socket. Call it only while load
 
 The entity keeps its own culling bounds and visibility: hide it together with the body. Animated joint scale does not reach it, but [`Entity.Scale`](/reference/smoke-hosting/entity/) of the character does. It must stay uniform: [`AnimatedCharacter.Commit`](/reference/smoke-characters/animatedcharacter/) refuses any other scale.
 
-### SetOverlay(AnimationClip?, BoneMask?, float)
+### AddLayer(BoneMask?, float, bool, bool)
 
 ```csharp
-public void SetOverlay(AnimationClip? clip, BoneMask? mask = null, float weight = 1)
+public CharacterLayer AddLayer(BoneMask? mask = null, float fade = 0.12, bool overAction = false, bool isAdditive = false)
 ```
 
-Blends a looping clip over the locomotion and below the current action, starting with the next [`AnimatedCharacter.Advance`](/reference/smoke-characters/animatedcharacter/). It stays until changed. Call it every step to change the weight: the same clip keeps its time.
+Adds a layer above the ones added before it, to show clips at the same time as the locomotion and the action. Create layers while loading. Only characters with layers pay for them.
 
-- `clip`: A clip of the model, such as an aim pose, or null to remove the overlay.
 - `mask`: The joints it moves. The whole body when null.
-- `weight`: The blend from 0 to 1.
-- Throws `ArgumentException`: The clip or mask does not belong to the model.
+- `fade`: Seconds of every transition of the layer.
+- `overAction`: Draws it over the action of the [`AnimatedCharacter.Animator`](/reference/smoke-characters/animatedcharacter/), such as a hit during an attack, instead of under it, such as an aim pose.
+- `isAdditive`: Adds the movement since the first frame of the clip to the pose below, instead of replacing that pose.
+- Throws `ArgumentException`: The mask does not belong to the model.
 
 ### Advance(float, in CharacterState, Vector3)
 
@@ -147,11 +156,29 @@ Draws the current [`AnimatedCharacter.LocalPose`](/reference/smoke-characters/an
 public void Restart(Vector3 position, Vector3 facing)
 ```
 
-Moves the character to a new place in its initial pose, for a respawn or teleport, and commits it. Cancels the action and overlay, clears [`AnimatedCharacter.Events`](/reference/smoke-characters/animatedcharacter/), and restarts the motion history of the body and attached entities, so the jump causes no motion blur. The animator's parameters and triggers are kept.
+Moves the character to a new place in its initial pose, for a respawn or teleport, and commits it. Cancels the action and the layers, clears [`AnimatedCharacter.Events`](/reference/smoke-characters/animatedcharacter/), and restarts the motion history of the body and attached entities, so the jump causes no motion blur. The animator's parameters and triggers are kept.
 
 - `position`: The world-space position.
 - `facing`: The world direction to face, as in [`AnimatedCharacter.Advance`](/reference/smoke-characters/animatedcharacter/).
 
+### ReplaceAnimationSet(CharacterAnimationSet)
+
+```csharp
+public void ReplaceAnimationSet(CharacterAnimationSet set)
+```
+
+Changes the model and clips while the character lives, for example after its file was edited. Call it between steps, on the renderer thread. It also works after the scene is sealed.
+
+- Throws `ArgumentException`: The model has joints with other names, order or parents, or lacks the socket of an attached entity. The character keeps its current set, as it does when the renderer refuses the new mesh.
+
+The entity, place, locomotion, animator parameters and attached entities stay. The pose also stays until the next [`AnimatedCharacter.Advance`](/reference/smoke-characters/animatedcharacter/).
+
+The action keeps its index and its time in seconds, up to the duration of the new clip. A marker that was already reported is not reported again, even if it moved. Markers are told apart by their identifiers, and one that now lies before the current time is reported by the next [`AnimatedCharacter.Advance`](/reference/smoke-characters/animatedcharacter/). An action that `set` does not have is canceled.
+
+Each [`CharacterLayer`](/reference/smoke-characters/characterlayer/) continues with the clip of the same name, at the same time and weight, and stops at once if there is none. Sockets are found again by name. The game must get clips again before it passes them to a layer.
+
+A new mesh reaches every entity that shares the old one, so replace the set of each of them in the same step. They are still drawn as instances. A [`CharacterRagdoll`](/reference/smoke-characters/characterragdoll/) keeps the proportions of the model it was made from.
+
 ## Related types
 
-[`AnimationClip`](/reference/smoke-animation/animationclip/), [`BoneMask`](/reference/smoke-animation/bonemask/), [`JointTransform`](/reference/smoke-animation/jointtransform/), [`AssetSocketBinding`](/reference/smoke-assets/assetsocketbinding/), [`CharacterAnimationSet`](/reference/smoke-characters/characteranimationset/), [`CharacterAnimator`](/reference/smoke-characters/characteranimator/), [`Entity`](/reference/smoke-hosting/entity/), [`GameScene`](/reference/smoke-hosting/gamescene/), [`Transform3`](/reference/smoke-mathematics/transform3/), [`CharacterState`](/reference/smoke-physics/characterstate/)
+[`BoneMask`](/reference/smoke-animation/bonemask/), [`JointTransform`](/reference/smoke-animation/jointtransform/), [`AssetSocketBinding`](/reference/smoke-assets/assetsocketbinding/), [`CharacterAnimationSet`](/reference/smoke-characters/characteranimationset/), [`CharacterAnimator`](/reference/smoke-characters/characteranimator/), [`CharacterLayer`](/reference/smoke-characters/characterlayer/), [`Entity`](/reference/smoke-hosting/entity/), [`GameScene`](/reference/smoke-hosting/gamescene/), [`Transform3`](/reference/smoke-mathematics/transform3/), [`CharacterState`](/reference/smoke-physics/characterstate/)

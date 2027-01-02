@@ -1,6 +1,6 @@
 ---
 title: Smoke.World
-description: "Public types in Smoke.World: 150."
+description: "Public types in Smoke.World: 149."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -84,7 +84,6 @@ next: false
 - [`PersistedEntityRecord<TRegionKey, TEntityPayload>`](/reference/smoke-world/persistedentityrecord-2/) (struct): Durable serialized representation of a logical entity without temporary SlotHandle or scene object references.
 - [`PersistentEntityId`](/reference/smoke-world/persistententityid/) (struct): Durable logical identity for an entity that survives scene detachment, region unload/reload, region transfer, and slot reuse.
 - [`PersistentEntityRegistry<TRegionKey>`](/reference/smoke-world/persistententityregistry-1/) (class): Explicit opt-in registry separating durable PersistentEntityId identities from temporary SlotHandle handles backed by GenerationalSlotPool.
-- [`PhysicsBoundsRenderer`](/reference/smoke-world/physicsboundsrenderer/) (class): Draws nearby simulation geometry using depth-tested edges.
 - [`RainAmbience`](/reference/smoke-world/rainambience/) (struct): Blends rain gain and occlusion as a listener moves between open air and cover.
 - [`RainCell`](/reference/smoke-world/raincell/) (struct): Single drifting convective rain cell with progressive cloud condensation and radial rainfall profile.
 - [`RainCellField`](/reference/smoke-world/raincellfield/) (struct): Allocation-free fixed-capacity pool of up to 12 mobile convective rain cells advected by wind, with 3-phase lifecycle (Nucleation -> Maturation -> Dissipation), radial rainfall zones, and distant thunder cues.

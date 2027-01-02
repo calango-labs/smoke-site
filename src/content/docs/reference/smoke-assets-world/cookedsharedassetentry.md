@@ -14,15 +14,19 @@ Metadata for a deduplicated shared cooked model asset referenced by one or more 
 public sealed record CookedSharedAssetEntry : IEquatable<CookedSharedAssetEntry>
 ```
 
+`ContentSha256` is the SHA-256 of the `.smasset` file; it is absent in indexes cooked before it existed. `TextureHashes` names the textures of the model, which the models of a world share. `CompressedBytes` excludes them.
+
 ## Constructors
 
-### CookedSharedAssetEntry(string, string, string, int, int, int, int, int, long, long, long)
+### CookedSharedAssetEntry(string, string, string, int, int, int, int, int, long, long, long, string?, string\[\]?)
 
 ```csharp
-public CookedSharedAssetEntry(string AssetHash, string AssetRelativePath, string MeshName, int VertexCount, int TriangleCount, int PrimitiveCount, int MaterialCount, int TextureCount, long CompressedBytes, long EstimatedCpuBytes, long EstimatedGpuBytes)
+public CookedSharedAssetEntry(string AssetHash, string AssetRelativePath, string MeshName, int VertexCount, int TriangleCount, int PrimitiveCount, int MaterialCount, int TextureCount, long CompressedBytes, long EstimatedCpuBytes, long EstimatedGpuBytes, string? ContentSha256 = null, string[]? TextureHashes = null)
 ```
 
 Metadata for a deduplicated shared cooked model asset referenced by one or more regions.
+
+`ContentSha256` is the SHA-256 of the `.smasset` file; it is absent in indexes cooked before it existed. `TextureHashes` names the textures of the model, which the models of a world share. `CompressedBytes` excludes them.
 
 ## Properties
 
@@ -38,7 +42,19 @@ public int TextureCount { get; init; }
 public long CompressedBytes { get; init; }
 public long EstimatedCpuBytes { get; init; }
 public long EstimatedGpuBytes { get; init; }
+public string? ContentSha256 { get; init; }
+public string[]? TextureHashes { get; init; }
 ```
+
+## Methods
+
+### GetTextureRelativePath(string)
+
+```csharp
+public static string GetTextureRelativePath(string hash)
+```
+
+Path of a texture of [`CookedSharedAssetEntry.TextureHashes`](/reference/smoke-assets-world/cookedsharedassetentry/), relative to the world directory.
 
 ## Operators
 

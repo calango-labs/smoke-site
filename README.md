@@ -24,7 +24,7 @@ The checks below also need the .NET 11 SDK and an engine checkout at the commit 
 
 ```sh
 npm run check:examples -- ../smoke-engine
-npm run reference -- ../smoke-engine 0.1.0
+npm run reference -- ../smoke-engine 0.2.0
 ```
 
 `check:examples` compiles each C# block, runs each example game without a window and runs the example tests. The saving example writes a small file to the local application data folder.

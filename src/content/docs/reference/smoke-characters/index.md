@@ -1,6 +1,6 @@
 ---
 title: Smoke.Characters
-description: "Public types in Smoke.Characters: 57."
+description: "Public types in Smoke.Characters: 60."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -22,9 +22,12 @@ next: false
 - [`CharacterAnimator`](/reference/smoke-characters/characteranimator/) (class): Character animation parameters and layers.
 - [`CharacterBehaviorAttribute`](/reference/smoke-characters/characterbehaviorattribute/) (class)
 - [`CharacterBehaviorHost`](/reference/smoke-characters/characterbehaviorhost/) (class): Runs one base behavior and one action.
+- [`CharacterLayer`](/reference/smoke-characters/characterlayer/) (class): One clip blended over what lies below it in an AnimatedCharacter, such as an aim pose or a hit reaction.
 - [`CharacterLayerPlayback`](/reference/smoke-characters/characterlayerplayback/) (struct): Playback state for one layer.
 - [`CharacterLayerSample`](/reference/smoke-characters/characterlayersample/) (struct)
 - [`CharacterMotion`](/reference/smoke-characters/charactermotion/) (struct): Portable observations from simulation.
+- [`CharacterRagdoll`](/reference/smoke-characters/characterragdoll/) (class): Hands the pose of an AnimatedCharacter to a RagdollRig and draws the simulated body.
+- [`CharacterRagdoll.Adjustment`](/reference/smoke-characters/characterragdoll-adjustment/) (delegate): Changes the measured body, in metres and in the order of RagdollBone, for example to ignore a wide skirt.
 - [`CharacterTickContext`](/reference/smoke-characters/charactertickcontext/) (struct)
 - [`CharacterVisualBatch<THandle>`](/reference/smoke-characters/charactervisualbatch-1/) (struct): Tracks visibility for a single-instance character attachment batch.
 - [`CharacterVisualSubmission`](/reference/smoke-characters/charactervisualsubmission/) (class)

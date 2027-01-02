@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](/source/src/Smoke.Navigation/NavMeshWorld.Streaming.cs)
+Namespace [`Smoke.Navigation`](/reference/smoke-navigation/), assembly `Smoke.Navigation`, [source](/source/src/Smoke.Navigation/NavMeshWorld.Polygons.cs)
 
 Baked 3D navigation mesh supporting solo static worlds and tiled worlds with runtime dynamic obstacles. Encapsulates DotRecast types behind Smoke's portable `Numerics` contracts.
 
@@ -153,6 +153,14 @@ public NavMeshQuery CreateQuery(int maxNodes = 2048)
 
 Creates a reusable query workspace bound to this NavMesh.
 
+### VisitPolygons(Vector3, Vector3, INavMeshPolygonVisitor)
+
+```csharp
+public void VisitPolygons(Vector3 min, Vector3 max, INavMeshPolygonVisitor visitor)
+```
+
+Visits the polygons whose bounds touch the box. Off-mesh links are left out. Call it on the thread that changes the mesh.
+
 ### TileWorldSize(in NavMeshBuildSettings)
 
 ```csharp
@@ -203,4 +211,4 @@ Unloads the tiles and links of a previously added set. Safe on tiles that never 
 
 ## Related types
 
-[`NavMeshBuildSettings`](/reference/smoke-navigation/navmeshbuildsettings/), [`NavMeshGeometryBuilder`](/reference/smoke-navigation/navmeshgeometrybuilder/), [`NavMeshObstacleId`](/reference/smoke-navigation/navmeshobstacleid/), [`NavMeshQuery`](/reference/smoke-navigation/navmeshquery/), [`NavMeshTileHandle`](/reference/smoke-navigation/navmeshtilehandle/), [`NavMeshTileSet`](/reference/smoke-navigation/navmeshtileset/)
+[`INavMeshPolygonVisitor`](/reference/smoke-navigation/inavmeshpolygonvisitor/), [`NavMeshBuildSettings`](/reference/smoke-navigation/navmeshbuildsettings/), [`NavMeshGeometryBuilder`](/reference/smoke-navigation/navmeshgeometrybuilder/), [`NavMeshObstacleId`](/reference/smoke-navigation/navmeshobstacleid/), [`NavMeshQuery`](/reference/smoke-navigation/navmeshquery/), [`NavMeshTileHandle`](/reference/smoke-navigation/navmeshtilehandle/), [`NavMeshTileSet`](/reference/smoke-navigation/navmeshtileset/)

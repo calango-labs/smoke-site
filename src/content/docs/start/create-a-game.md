@@ -12,19 +12,33 @@ A Smoke game is a normal .NET console project with one class that derives from [
 
 Building and testing game logic needs no GPU and also works on Linux.
 
-## Create the project
+## Generate a game and a test
+
+With Smoke 0.2.0, the CLI creates a moving cube and a headless movement test. Run these commands in a folder where you want to create `MyGame`.
+
+```sh
+dotnet tool install --global Calango.Smoke.Cli --version 0.2.0
+smoke new MyGame
+cd MyGame
+dotnet test
+dotnet run --project src/MyGame
+```
+
+Edit `src/MyGame/Program.cs` to change the game. Use `smoke new MyGame --empty` for an empty update loop and a startup test. Add `--no-test` to skip the test project.
+
+## Create the Flight example manually
 
 Run these commands in an empty folder.
 
 ```sh
 dotnet new console -n Flight -f net11.0
-dotnet add Flight/Flight.csproj package Calango.Smoke --version 0.1.0
+dotnet add Flight/Flight.csproj package Calango.Smoke --version 0.2.0
 ```
 
 To build from source instead, clone the matching tag and use a project reference in place of the package.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/calango-labs/smoke-engine.git
+git clone --branch v0.2.0 --depth 1 https://github.com/calango-labs/smoke-engine.git
 dotnet add Flight/Flight.csproj reference smoke-engine/src/Smoke/Smoke.csproj
 ```
 

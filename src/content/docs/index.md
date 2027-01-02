@@ -13,6 +13,12 @@ hero:
       variant: minimal
 ---
 
+## Explore Smoke 0.2.0
+
+- **[Game Framework](/guides/framework/)** — Build a pickup in a 3D scene and test it without a window.
+- **[Subsystem examples](/guides/subsystems/)** — Drop a ball in a physics world or give a guard a timed patrol.
+- **[Create a project](/start/create-a-game/)** — Run `smoke new` to generate a game and its first test.
+
 ## A whole game in one file
 
 Move the cube with WASD and collect the gold sphere.
@@ -67,7 +73,7 @@ Every page is also available as Markdown. [`llms.txt`](/llms.txt) indexes all of
 
 ## Before you start
 
-- These guides use [Calango.Smoke 0.1.0](https://www.nuget.org/packages/Calango.Smoke/0.1.0).
+- These guides use [Calango.Smoke 0.2.0](https://www.nuget.org/packages/Calango.Smoke/0.2.0).
 - Games run on Windows with Vulkan 1.3. A macOS backend exists. Game logic also builds and tests on Linux.
 - It targets 3D games only. The [limits](/engine/limits/) page lists what is missing.
 - It is open source under the MIT license.

@@ -1,6 +1,6 @@
 ---
 title: Smoke.Physics
-description: "Public types in Smoke.Physics: 81."
+description: "Public types in Smoke.Physics: 84."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -34,6 +34,7 @@ next: false
 - [`HeightmapChunkSlice`](/reference/smoke-physics/heightmapchunkslice/) (struct): Sample window within a 16-bit heightmap covering one 250 m × 250 m chunk.
 - [`IColliderGeometryVisitor`](/reference/smoke-physics/icollidergeometryvisitor/) (interface): Receives live collision geometry on the physics thread.
 - [`ICollisionQueries`](/reference/smoke-physics/icollisionqueries/) (interface): Read-only collision probes.
+- [`IContactVisitor`](/reference/smoke-physics/icontactvisitor/) (interface): Receives the contacts the solver holds, on the physics thread.
 - [`IFilteredRaycastSource`](/reference/smoke-physics/ifilteredraycastsource/) (interface): Optional raycast capability that excludes multiple character proxies during closest-hit selection.
 - [`IPhysicsReadView`](/reference/smoke-physics/iphysicsreadview/) (interface): Additional observations for traversal and contacts with moving supports.
 - [`IRaycastSource`](/reference/smoke-physics/iraycastsource/) (interface): Closest-hit queries in world metres.
@@ -64,6 +65,8 @@ next: false
 - [`RagdollLyingOrientation`](/reference/smoke-physics/ragdolllyingorientation/) (enum): Resting torso orientation detected once a fallen ragdoll settles on terrain.
 - [`RagdollMotorProfile`](/reference/smoke-physics/ragdollmotorprofile/) (struct): Zero-allocation motor strength, spring compliance, and per-limb modulation parameters for an active ragdoll.
 - [`RagdollRig`](/reference/smoke-physics/ragdollrig/) (class): Articulated 11-bone humanoid active ragdoll built on BepuPhysics constraints and angular servos.
+- [`RagdollSegment`](/reference/smoke-physics/ragdollsegment/) (struct): One body part of a RagdollShape, in metres, measured on a character that stands up and looks along +Z.
+- [`RagdollShape`](/reference/smoke-physics/ragdollshape/) (class): The size, mass and joints of the body that a RagdollRig simulates.
 - [`RigOrientationQuery`](/reference/smoke-physics/rigorientationquery/) (class): Stateless geometric orientation queries for any rigid body segment without assuming humanoid bone names or layout.
 - [`RigOrientationResult`](/reference/smoke-physics/rigorientationresult/) (struct): Continuous, anatomy-agnostic geometric orientation data for a reference body relative to a support/up axis.
 - [`RigStabilityMetrics`](/reference/smoke-physics/rigstabilitymetrics/) (struct): Instantaneous physical motion and sleep metrics for an articulated rig.

@@ -213,6 +213,36 @@ Sends changed entities to the renderer, blended between the start and the end of
 - `renderer`: The renderer this scene is attached to.
 - `alpha`: Progress from the last step to the next, from 0 to 1. 1 draws the current state.
 
+### ReplaceVisual(in MeshVisual, in MeshVisual)
+
+```csharp
+public int ReplaceVisual(in MeshVisual current, in MeshVisual replacement)
+```
+
+Draws `replacement` wherever the scene draws `current`, including attached parts and pools. It works while loading, after [`GameScene.Seal`](/reference/smoke-hosting/gamescene/) and while attached to a renderer, in which case use the renderer thread.
+
+- `current`: The visual in use, with the same mesh, textures and [`MeshVisual.Lods`](/reference/smoke-hosting/meshvisual/) memory that the entities were added with or last replaced by.
+- `replacement`: The visual to draw. Pass it as `current` to replace it again.
+- Returns: The number of entities and attached parts that changed. Zero when none uses `current`.
+- Throws `Exception`: The renderer refused the new visual. The scene still draws the old one.
+
+Every entity keeps its handle, place, orientation, scale, color, visibility and draw distance. The [`MeshVisual.Scale`](/reference/smoke-hosting/meshvisual/) and [`MeshVisual.MaxDrawDistance`](/reference/smoke-hosting/meshvisual/) of both visuals are ignored, because each entity has its own. Levels of detail, materials and textures can differ. The upload blocks the frame, so this is meant for development tools.
+
+### ReplaceSkinnedVisual(in SkinnedVisual, in SkinnedVisual)
+
+```csharp
+public int ReplaceSkinnedVisual(in SkinnedVisual current, in SkinnedVisual replacement)
+```
+
+Draws `replacement` wherever the scene draws `current`, in the pose that each entity has. The rules of [`GameScene.ReplaceVisual`](/reference/smoke-hosting/gamescene/) apply.
+
+- `current`: The visual in use. Its bounds are ignored.
+- `replacement`: The visual to draw.
+- Returns: The number of entities that changed.
+- Throws `ArgumentException`: The meshes have different joint counts.
+
+The culling bounds become those of `replacement`. Entities that already draw its mesh and textures get bounds that hold both, so the same visual with larger bounds can be passed twice to grow them. The poses are not converted: the joints must have the same meaning in both meshes.
+
 ## Related types
 
 [`IViewportRenderer`](/reference/smoke-graphics-abstractions/iviewportrenderer/), [`Entity`](/reference/smoke-hosting/entity/), [`EntityPart`](/reference/smoke-hosting/entitypart/), [`MeshVisual`](/reference/smoke-hosting/meshvisual/), [`SkinnedVisual`](/reference/smoke-hosting/skinnedvisual/)

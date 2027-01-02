@@ -269,6 +269,16 @@ public void RemoveConstraint(PhysicsConstraintId constraintId)
 
 Removes a solver constraint from the simulation.
 
+### VisitContacts(IContactVisitor, Vector3, float)
+
+```csharp
+public void VisitContacts(IContactVisitor visitor, Vector3 observer, float range)
+```
+
+Visits the contacts of rigid bodies near `observer` as the last step left them.
+
+It only reads the solver. Contact events, such as [`VehicleController.DrainContacts`](/reference/smoke-physics/vehiclecontroller/), stay for the game, and a world that never calls it does no extra work. Characters move by sweeps and have no contacts here, except for their contact proxies.
+
 ### RegisterSharedBoxShape(Vector3)
 
 ```csharp
@@ -407,6 +417,8 @@ public PhysicsBodyId AddDynamicBox(Vector3 size, Vector3 position, float mass, C
 
 Adds a box at rest given its full dimensions, world-space center and mass.
 
+`continuousCollision` is described in [`PhysicsWorld.AddDynamicSphere`](/reference/smoke-physics/physicsworld/).
+
 ### AddDynamicBox(Vector3, Vector3, Quaternion, float, CollisionFilter?, bool)
 
 ```csharp
@@ -414,6 +426,8 @@ public PhysicsBodyId AddDynamicBox(Vector3 size, Vector3 position, Quaternion or
 ```
 
 Adds an oriented box at rest given its full dimensions, world-space center, orientation and mass.
+
+`continuousCollision` is described in [`PhysicsWorld.AddDynamicSphere`](/reference/smoke-physics/physicsworld/).
 
 ### AddKinematicBox(Vector3, Vector3, Quaternion, CollisionFilter?)
 
@@ -433,6 +447,8 @@ public PhysicsBodyId AddDynamicCompoundBox(ReadOnlySpan<(Vector3 Size, Vector3 L
 
 Adds a dynamic multi-box compound body (e.g. tiered vehicle chassis + cab) with shifted inertia.
 
+`continuousCollision` is described in [`PhysicsWorld.AddDynamicSphere`](/reference/smoke-physics/physicsworld/).
+
 ### AddDynamicSphere(float, Vector3, float, CollisionFilter?, bool)
 
 ```csharp
@@ -440,6 +456,8 @@ public PhysicsBodyId AddDynamicSphere(float radius, Vector3 position, float mass
 ```
 
 Adds a dynamic sphere at rest.
+
+Set `continuousCollision` for small or fast bodies that must not cross thin geometry within one step. It costs extra only near other colliders and during fast impacts. It does not cover a body moved by [`PhysicsWorld.SetBodyPose`](/reference/smoke-physics/physicsworld/), a second surface hit within the same step, or the swing of a long or compound body that hits at an angle. Against a static mesh, keep the displacement per step below about 7 meters.
 
 ### AddDynamicCapsule(float, float, Vector3, float, CollisionFilter?, bool)
 
@@ -449,6 +467,8 @@ public PhysicsBodyId AddDynamicCapsule(float radius, float cylinderLength, Vecto
 
 Adds a dynamic upright capsule at rest.
 
+`continuousCollision` is described in [`PhysicsWorld.AddDynamicSphere`](/reference/smoke-physics/physicsworld/).
+
 ### AddDynamicCapsule(float, float, Vector3, Quaternion, float, CollisionFilter?, bool)
 
 ```csharp
@@ -456,6 +476,8 @@ public PhysicsBodyId AddDynamicCapsule(float radius, float cylinderLength, Vecto
 ```
 
 Adds an oriented dynamic capsule at rest.
+
+`continuousCollision` is described in [`PhysicsWorld.AddDynamicSphere`](/reference/smoke-physics/physicsworld/).
 
 ### GetBodyState(PhysicsBodyId)
 
@@ -791,4 +813,4 @@ protected ~PhysicsWorld()
 
 ## Related types
 
-[`JobCoordinator`](/reference/smoke-core/jobcoordinator/), [`CharacterController`](/reference/smoke-physics/charactercontroller/), [`CharacterRecoverySpaceQuery`](/reference/smoke-physics/characterrecoveryspacequery/), [`CharacterRecoverySpaceResult`](/reference/smoke-physics/characterrecoveryspaceresult/), [`CollisionFilter`](/reference/smoke-physics/collisionfilter/), [`CollisionLayer`](/reference/smoke-physics/collisionlayer/), [`CookedCollisionShape`](/reference/smoke-physics/cookedcollisionshape/), [`IColliderGeometryVisitor`](/reference/smoke-physics/icollidergeometryvisitor/), [`ICollisionQueries`](/reference/smoke-physics/icollisionqueries/), [`IFilteredRaycastSource`](/reference/smoke-physics/ifilteredraycastsource/), [`IPhysicsReadView`](/reference/smoke-physics/iphysicsreadview/), [`IRaycastSource`](/reference/smoke-physics/iraycastsource/), [`ISphereSweepSource`](/reference/smoke-physics/ispheresweepsource/), [`JointServoSettings`](/reference/smoke-physics/jointservosettings/), [`JointSpringSettings`](/reference/smoke-physics/jointspringsettings/), [`PhysicsAllocationTracker`](/reference/smoke-physics/physicsallocationtracker/), [`PhysicsBodyId`](/reference/smoke-physics/physicsbodyid/), [`PhysicsBodyInfo`](/reference/smoke-physics/physicsbodyinfo/), [`PhysicsBodyState`](/reference/smoke-physics/physicsbodystate/), [`PhysicsConstraintId`](/reference/smoke-physics/physicsconstraintid/), [`PhysicsRayHit`](/reference/smoke-physics/physicsrayhit/), [`PhysicsShapeId`](/reference/smoke-physics/physicsshapeid/), [`PhysicsStaticId`](/reference/smoke-physics/physicsstaticid/), [`PhysicsWorld.PhysicsStepController`](/reference/smoke-physics/physicsworld-physicsstepcontroller/), [`PhysicsWorld.RayInput`](/reference/smoke-physics/physicsworld-rayinput/), [`StaticBoxSpec`](/reference/smoke-physics/staticboxspec/), [`TriggerOverlapEvent`](/reference/smoke-physics/triggeroverlapevent/), [`TriggerZoneKind`](/reference/smoke-physics/triggerzonekind/), [`WorldHeightmapDescriptor`](/reference/smoke-physics/worldheightmapdescriptor/)
+[`JobCoordinator`](/reference/smoke-core/jobcoordinator/), [`CharacterController`](/reference/smoke-physics/charactercontroller/), [`CharacterRecoverySpaceQuery`](/reference/smoke-physics/characterrecoveryspacequery/), [`CharacterRecoverySpaceResult`](/reference/smoke-physics/characterrecoveryspaceresult/), [`CollisionFilter`](/reference/smoke-physics/collisionfilter/), [`CollisionLayer`](/reference/smoke-physics/collisionlayer/), [`CookedCollisionShape`](/reference/smoke-physics/cookedcollisionshape/), [`IColliderGeometryVisitor`](/reference/smoke-physics/icollidergeometryvisitor/), [`ICollisionQueries`](/reference/smoke-physics/icollisionqueries/), [`IContactVisitor`](/reference/smoke-physics/icontactvisitor/), [`IFilteredRaycastSource`](/reference/smoke-physics/ifilteredraycastsource/), [`IPhysicsReadView`](/reference/smoke-physics/iphysicsreadview/), [`IRaycastSource`](/reference/smoke-physics/iraycastsource/), [`ISphereSweepSource`](/reference/smoke-physics/ispheresweepsource/), [`JointServoSettings`](/reference/smoke-physics/jointservosettings/), [`JointSpringSettings`](/reference/smoke-physics/jointspringsettings/), [`PhysicsAllocationTracker`](/reference/smoke-physics/physicsallocationtracker/), [`PhysicsBodyId`](/reference/smoke-physics/physicsbodyid/), [`PhysicsBodyInfo`](/reference/smoke-physics/physicsbodyinfo/), [`PhysicsBodyState`](/reference/smoke-physics/physicsbodystate/), [`PhysicsConstraintId`](/reference/smoke-physics/physicsconstraintid/), [`PhysicsRayHit`](/reference/smoke-physics/physicsrayhit/), [`PhysicsShapeId`](/reference/smoke-physics/physicsshapeid/), [`PhysicsStaticId`](/reference/smoke-physics/physicsstaticid/), [`PhysicsWorld.PhysicsStepController`](/reference/smoke-physics/physicsworld-physicsstepcontroller/), [`PhysicsWorld.RayInput`](/reference/smoke-physics/physicsworld-rayinput/), [`StaticBoxSpec`](/reference/smoke-physics/staticboxspec/), [`TriggerOverlapEvent`](/reference/smoke-physics/triggeroverlapevent/), [`TriggerZoneKind`](/reference/smoke-physics/triggerzonekind/), [`WorldHeightmapDescriptor`](/reference/smoke-physics/worldheightmapdescriptor/)

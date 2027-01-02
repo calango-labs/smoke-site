@@ -31,6 +31,21 @@ Creates a set. Every clip must be one of `model`'s, so that the culling bounds c
 - `airborneFade`: Seconds to blend into and out of `airborne`.
 - Throws `ArgumentException`: A clip or mask does not belong to the model.
 
+### CharacterAnimationSet(SkinnedModelAsset, DirectionalLocomotion, AnimationClip?, ReadOnlySpan&lt;CharacterAction>, float)
+
+```csharp
+public CharacterAnimationSet(SkinnedModelAsset model, DirectionalLocomotion directions, AnimationClip? airborne = null, ReadOnlySpan<CharacterAction> actions = default, float airborneFade = 0.12)
+```
+
+Creates a set for characters that move in any direction while they face another, such as while aiming.
+
+- `model`: The mesh, skeleton and clips.
+- `directions`: The clips of each direction, created with the model's skeleton.
+- `airborne`: A looping clip played while the character is not grounded. The locomotion continues when null.
+- `actions`: One-shot clips. [`CharacterAnimator.PlayAction`](/reference/smoke-characters/characteranimator/) takes an index into this list.
+- `airborneFade`: Seconds to blend into and out of `airborne`.
+- Throws `ArgumentException`: A clip or mask does not belong to the model.
+
 ## Properties
 
 ### Model
@@ -47,7 +62,15 @@ The mesh, skeleton and clips.
 public LocomotionBlend Locomotion { get; }
 ```
 
-The speed blend.
+The speed blend. With [`CharacterAnimationSet.Directions`](/reference/smoke-characters/characteranimationset/), the one that moves forward.
+
+### Directions
+
+```csharp
+public DirectionalLocomotion? Directions { get; }
+```
+
+The clips of each direction, or null when the character only moves the way it faces.
 
 ### Airborne
 
@@ -75,4 +98,4 @@ The one-shot clips, in the order given.
 
 ## Related types
 
-[`AnimationClip`](/reference/smoke-animation/animationclip/), [`LocomotionBlend`](/reference/smoke-animation/locomotionblend/), [`SkinnedModelAsset`](/reference/smoke-assets/skinnedmodelasset/), [`CharacterAction`](/reference/smoke-characters/characteraction/)
+[`AnimationClip`](/reference/smoke-animation/animationclip/), [`DirectionalLocomotion`](/reference/smoke-animation/directionallocomotion/), [`LocomotionBlend`](/reference/smoke-animation/locomotionblend/), [`SkinnedModelAsset`](/reference/smoke-assets/skinnedmodelasset/), [`CharacterAction`](/reference/smoke-characters/characteraction/)

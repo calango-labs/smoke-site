@@ -58,6 +58,14 @@ public int OverlayLineCount { get; }
 
 Number of overlay line segments recorded since the last [`DebugDrawList.Clear`](/reference/smoke-graphics-abstractions/debugdrawlist/).
 
+### DroppedLineCount
+
+```csharp
+public int DroppedLineCount { get; }
+```
+
+Number of line segments that did not fit since the last [`DebugDrawList.Clear`](/reference/smoke-graphics-abstractions/debugdrawlist/).
+
 ### DepthTestedVertices
 
 ```csharp

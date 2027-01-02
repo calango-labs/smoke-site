@@ -6,7 +6,7 @@ prev: false
 next: false
 ---
 
-Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](/source/src/Smoke.Assets/SkinnedModelAsset.cs)
+Namespace [`Smoke.Assets`](/reference/smoke-assets/), assembly `Smoke.Assets`, [source](/source/src/Smoke.Assets/SkinnedModelAsset.Cooked.cs)
 
 A skinned model with its skeleton, clips and sockets. Immutable, so any number of characters and threads can share one.
 
@@ -31,6 +31,16 @@ Creates a model and measures [`SkinnedModelAsset.AnimatedBounds`](/reference/smo
 - `clips`: The clips authored for `skeleton`.
 - `sockets`: The named nodes that [`SkinnedModelAsset.GetSocket`](/reference/smoke-assets/skinnedmodelasset/) can return.
 - `boundsMargin`: See [`SkinnedModelAsset.BoundsMargin`](/reference/smoke-assets/skinnedmodelasset/).
+
+## Fields
+
+### CookedExtension
+
+```csharp
+public const string CookedExtension = ".smchar"
+```
+
+Extension of a cooked character, which holds the model, skeleton, clips and sockets in one file.
 
 ## Properties
 
@@ -74,6 +84,14 @@ public ReadOnlySpan<AnimationClip> Clips { get; }
 
 Every clip of the model.
 
+### Sockets
+
+```csharp
+public ReadOnlySpan<AssetSocketBinding> Sockets { get; }
+```
+
+Every joint and named node that [`SkinnedModelAsset.GetSocket`](/reference/smoke-assets/skinnedmodelasset/) can return.
+
 ### BoundsMargin
 
 ```csharp
@@ -91,6 +109,30 @@ public BoundingBox3 AnimatedBounds { get; }
 A model-space box around the bind pose and every clip, plus [`SkinnedModelAsset.BoundsMargin`](/reference/smoke-assets/skinnedmodelasset/). It samples every key and at least 30 times per second, and covers the arc between two samples. Joints that turn against each other between two samples can leave that arc by a small distance, which the margin absorbs. The renderer culls with it. Objects held in a socket have their own bounds and do not need to fit.
 
 ## Methods
+
+### LoadCooked(string, HumanoidRigProfile?)
+
+```csharp
+public static SkinnedModelAsset LoadCooked(string path, HumanoidRigProfile? profile = null)
+```
+
+Loads a cooked `.smchar` character without referencing GLB or image importers.
+
+- `path`: The file written by [`SkinnedModelAsset.WriteCookedAsync`](/reference/smoke-assets/skinnedmodelasset/) or `smoke character cook`.
+- `profile`: The names of the humanoid joints. The file does not store it.
+- Throws `InvalidDataException`: The file is not a cooked character, is corrupt or has another version.
+
+### WriteCookedAsync(string, CancellationToken, bool)
+
+```csharp
+public Task WriteCookedAsync(string path, CancellationToken cancellationToken, bool compressTextures = false)
+```
+
+Writes a cooked `.smchar`. Images that are already cooked, such as those of a loaded character, are stored as they are.
+
+- `path`: The file to create or replace.
+- `cancellationToken`: Stops the write and keeps the previous file.
+- `compressTextures`: Compresses textures for the GPU, which reduces video memory and color precision.
 
 ### GetClip(string)
 
@@ -124,4 +166,4 @@ Returns a model that also contains `clips`, for example from a separate animatio
 
 ## Related types
 
-[`AnimationClip`](/reference/smoke-animation/animationclip/), [`Skeleton`](/reference/smoke-animation/skeleton/), [`AssetSocketBinding`](/reference/smoke-assets/assetsocketbinding/), [`MeshTexture`](/reference/smoke-graphics-abstractions/meshtexture/), [`RgbaTextureImage`](/reference/smoke-graphics-abstractions/rgbatextureimage/), [`SkinnedMeshData`](/reference/smoke-graphics-abstractions/skinnedmeshdata/), [`BoundingBox3`](/reference/smoke-mathematics/boundingbox3/)
+[`AnimationClip`](/reference/smoke-animation/animationclip/), [`HumanoidRigProfile`](/reference/smoke-animation/humanoidrigprofile/), [`Skeleton`](/reference/smoke-animation/skeleton/), [`AssetSocketBinding`](/reference/smoke-assets/assetsocketbinding/), [`MeshTexture`](/reference/smoke-graphics-abstractions/meshtexture/), [`RgbaTextureImage`](/reference/smoke-graphics-abstractions/rgbatextureimage/), [`SkinnedMeshData`](/reference/smoke-graphics-abstractions/skinnedmeshdata/), [`BoundingBox3`](/reference/smoke-mathematics/boundingbox3/)
