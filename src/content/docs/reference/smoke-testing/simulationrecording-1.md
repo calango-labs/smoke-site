@@ -14,6 +14,16 @@ public sealed class SimulationRecording<TGame> : IAsyncDisposable where TGame : 
 
 ## Properties
 
+### Setup
+
+```csharp
+public ReplaySetup Setup { get; }
+```
+
+The seed and parameters this run was created from.
+
+Signatures without a description:
+
 ```csharp
 public GameTestSession<TGame> Session { get; }
 ```

@@ -24,6 +24,16 @@ public HearingRange(float radius)
 
 - `radius`: Maximum audible distance in the caller's world units.
 
+## Properties
+
+### Radius
+
+```csharp
+public float Radius { get; }
+```
+
+Farthest distance heard.
+
 ## Methods
 
 ### WithRadiusScale(float)

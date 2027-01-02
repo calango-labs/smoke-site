@@ -12,7 +12,7 @@ Run this next to the game from [Create a game](/start/create-a-game/). Make the 
 ```sh
 dotnet new xunit -n Flight.Tests -f net11.0
 dotnet add Flight.Tests/Flight.Tests.csproj reference Flight/Flight.csproj
-dotnet add Flight.Tests/Flight.Tests.csproj package Calango.Smoke.Testing --version 0.1.0
+dotnet add Flight.Tests/Flight.Tests.csproj package Calango.Smoke.Testing --version 0.2.0
 dotnet test Flight.Tests -c Release
 ```
 
@@ -136,13 +136,13 @@ Run these commands in the game repository. Skip the first command if the reposit
 
 ```sh
 dotnet new tool-manifest
-dotnet tool install Calango.Smoke.Cli --version 0.1.0
+dotnet tool install Calango.Smoke.Cli --version 0.2.0
 dotnet smoke --help
 ```
 
-The CLI checks worlds, compares captures and works with shaders. See the [command reference](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/src/Smoke.Cli/README.md).
+The CLI checks worlds, compares captures and works with shaders. See the [command reference](https://github.com/calango-labs/smoke-engine/blob/v0.2.0/src/Smoke.Cli/README.md).
 
 ## Go further
 
-- [Record and replay a simulation](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/docs/simulation-replay.md) finds the first step where two runs differ.
-- [Validate a 3D world](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/docs/world-validation.md) checks a GLB world for collisions, reachability and missing ground.
+- [Record and replay a simulation](https://github.com/calango-labs/smoke-engine/blob/v0.2.0/docs/simulation-replay.md) finds the first step where two runs differ.
+- [Validate a 3D world](https://github.com/calango-labs/smoke-engine/blob/v0.2.0/docs/world-validation.md) checks a GLB world for collisions, reachability and missing ground.

@@ -104,6 +104,20 @@ public static Task RunAsync<T>(CancellationToken cancellationToken) where T : Ga
 
 Runs the game with default options until the window closes or `cancellationToken` is canceled.
 
+### RunAsync(Func&lt;Game>, Action&lt;GameOptions>?, CancellationToken)
+
+```csharp
+public static Task RunAsync(Func<Game> createGame, Action<GameOptions>? configure = null, CancellationToken cancellationToken = default)
+```
+
+Creates the game with `createGame`, opens its window and runs until the window closes.
+
+- `createGame`: Returns a new game. Runs once on the calling thread, before the window opens. Load resources in [`Game.Load`](/reference/smoke/game/), not here.
+- `configure`: Sets options before the game is created. Later changes to the options have no effect.
+- `cancellationToken`: Ends the game and cancels the returned task.
+
+Use it to pass launch options to the game's constructor. The threading rules of [`Game.RunAsync`](/reference/smoke/game/) apply.
+
 ### Configure(GameHostBuilder)
 
 ```csharp

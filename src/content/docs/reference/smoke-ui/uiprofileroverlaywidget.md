@@ -22,25 +22,40 @@ public UIProfilerOverlayWidget(FpsMetricsSubsystem metrics, IViewportRendererDia
 
 ## Properties
 
-### VisibleInOverlays
+### Order
 
 ```csharp
-public bool VisibleInOverlays { get; }
+public int Order { get; }
 ```
 
-When true, this widget stays visible even when a full-screen overlay or station menu is active.
+Lower values draw first. Ties keep registration order. Read once, before the first draw.
+
+The renderer draws the text of all widgets above all their boxes, so a box cannot cover the text of another widget.
 
 Signatures without a description:
 
 ```csharp
-public int Order { get; }
 public bool Enabled { get; set; }
 ```
 
 ## Methods
 
+### Draw(ref UICanvas, GameContext, float, float)
+
 ```csharp
 public void Draw(ref UICanvas canvas, GameContext context, float width, float height)
+```
+
+Draws the widget. Called once per rendered frame on the renderer thread, also while the simulation is paused.
+
+- `canvas`: The shared canvas, in the virtual coordinates of [`UIVirtualSpace`](/reference/smoke-ui/uivirtualspace/). They are scaled to the framebuffer after all widgets draw.
+- `context`: The host context.
+- `width`: The virtual width, which follows the aspect ratio of the framebuffer.
+- `height`: The virtual height, always [`UIVirtualSpace.VirtualHeight`](/reference/smoke-ui/uivirtualspace/).
+
+Signatures without a description:
+
+```csharp
 public void Draw(ref UICanvas canvas, float width, float height)
 ```
 

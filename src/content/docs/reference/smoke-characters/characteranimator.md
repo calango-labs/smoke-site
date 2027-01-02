@@ -28,6 +28,16 @@ public int ActionClip { get; }
 
 ## Methods
 
+### SeekAction(float)
+
+```csharp
+public void SeekAction(float seconds)
+```
+
+Makes the next [`CharacterAnimator.AdvanceAction`](/reference/smoke-characters/characteranimator/) go to this clip time instead of adding its step. Call it every step to make the action follow the simulation, so that a blow is seen in the step in which it does damage. Markers on the way are reported once.
+
+Signatures without a description:
+
 ```csharp
 public void SetFloat(int id, float value)
 public float GetFloat(int id)

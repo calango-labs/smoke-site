@@ -49,10 +49,10 @@ public bool TryGetEntity(string semanticId, out Entity entity)
 
 Finds the scene entity of an object with a mesh and a semantic ID. False before [`AuthoredWorld.Populate`](/reference/smoke/authoredworld/).
 
-### Populate(GameScene, PhysicsWorld?, Predicate&lt;CookedRegionEntity>?)
+### Populate(GameScene, PhysicsWorld?, Predicate&lt;CookedRegionEntity>?, Func&lt;CookedRegionEntity, float>?)
 
 ```csharp
-public void Populate(GameScene scene, PhysicsWorld? physics = null, Predicate<CookedRegionEntity>? hasStaticCollider = null)
+public void Populate(GameScene scene, PhysicsWorld? physics = null, Predicate<CookedRegionEntity>? hasStaticCollider = null, Func<CookedRegionEntity, float>? maxDrawDistance = null)
 ```
 
 Adds every mesh object to `scene` and its cooked colliders to `physics`.
@@ -60,11 +60,14 @@ Adds every mesh object to `scene` and its cooked colliders to `physics`.
 - `scene`: An unsealed scene.
 - `physics`: Receives one static box or triangle mesh per selected collider, with its surface tag. The caller owns and disposes it.
 - `hasStaticCollider`: Selects the colliders to add. Null selects all. Unused without physics.
+- `maxDrawDistance`: Returns the [`MeshVisual.MaxDrawDistance`](/reference/smoke-hosting/meshvisual/) of an object with a mesh, or zero to draw it at any distance. Null draws every object at any distance.
 - Throws `InvalidOperationException`: Already populated, sealed scene or a rejected collider.
+
+Objects whose model was cooked with levels of detail switch between them as [`StaticModelVisuals.ToVisual`](/reference/smoke/staticmodelvisuals/) describes.
 
 Transforms are baked to world space, so children do not follow a parent that moves. An object whose boolean `visible` extra is false is added hidden and keeps its collider.
 
-The predicate runs for every object with a collider before anything is changed. A null argument, a sealed scene, a disposed physics world or a throwing predicate leaves both untouched. Colliders are added first and removed again if one fails. The scene cannot remove entities: its inputs are validated by then, so only a fatal error such as running out of memory can leave it partially filled.
+The callbacks run for every object they apply to before anything is changed. A null argument, a sealed scene, a disposed physics world, an invalid distance or a throwing callback leaves both untouched. Colliders are added first and removed again if one fails. The scene cannot remove entities: its inputs are validated by then, so only a fatal error such as running out of memory can leave it partially filled.
 
 Signatures without a description:
 

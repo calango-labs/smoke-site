@@ -22,7 +22,7 @@ Save this file as `AGENTS.md` in the root of your game. Adjust the paths and the
 ```markdown
 # Rules for this game
 
-This is a 3D game in C# built with Smoke Engine. The game uses Calango.Smoke 0.1.0.
+This is a 3D game in C# built with Smoke Engine. The game uses Calango.Smoke 0.2.0.
 
 ## Before you write code
 - Read the engine documentation index at SMOKE_DOCS_URL/llms.txt and open the guide for the task.

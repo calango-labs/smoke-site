@@ -29,7 +29,7 @@ A static model projection and its material texture bindings.
 ### CookedLayoutTag
 
 ```csharp
-public const string CookedLayoutTag = "c4"
+public const string CookedLayoutTag = "c5"
 ```
 
 Cooked file-name tag; bumped whenever a cook adds data so older cooked copies are not reused.
@@ -102,6 +102,14 @@ public static StaticModelAsset LoadCooked(string path)
 
 Loads a cooked `.smasset` model without referencing GLB or PNG importers.
 
+### LoadCooked(string, IDictionary&lt;string, RgbaTextureImage>)
+
+```csharp
+public static StaticModelAsset LoadCooked(string path, IDictionary<string, RgbaTextureImage> sharedTextures)
+```
+
+Loads a cooked model of a world, reusing the textures that earlier calls with the same dictionary read. The keys are content hashes. Drop a texture by removing it, and do not share the dictionary between threads.
+
 ### ExtractSockets(ImportedScene)
 
 ```csharp
@@ -142,6 +150,14 @@ public static RgbaTextureImage CompressLayeredArray(in RgbaTextureImage source, 
 
 Cooks an RGBA8 array into BC3 with a mip chain per layer, keeping the mip-major layer layout the renderer uploads. The terrain's albedo array carries colour with the layer height in alpha, and its normal array is packed for BC3 (roughness in R, normal Y in G, normal X in A, the DXT5nm layout), so alpha keeps eight levels where it matters.
 
+### WriteCookedAsync(string, CancellationToken, bool)
+
+```csharp
+public Task WriteCookedAsync(string path, CancellationToken cancellationToken, bool compressTextures = false)
+```
+
+Writes a cooked `.smasset`. Images that are already cooked, such as those of a loaded model, are stored as they are.
+
 ### WriteCookedPrecompressed(string)
 
 ```csharp
@@ -154,7 +170,6 @@ Signatures without a description:
 
 ```csharp
 public static StaticModelAsset Load(string path)
-public Task WriteCookedAsync(string path, CancellationToken cancellationToken, bool compressTextures = false)
 ```
 
 ## Operators

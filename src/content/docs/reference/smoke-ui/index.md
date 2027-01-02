@@ -14,7 +14,7 @@ next: false
 - [`FpsOverlayWidget`](/reference/smoke-ui/fpsoverlaywidget/) (class): Reusable top-right FPS and frame-time HUD widget backed by FpsMetricsSubsystem.
 - [`GridCellLayout`](/reference/smoke-ui/gridcelllayout/) (struct): Square-cell grid geometry using an inclusive outer edge for pointer selection.
 - [`HudWidgetHostBuilderExtensions`](/reference/smoke-ui/hudwidgethostbuilderextensions/) (class): Builder extensions for registering IHudWidget contributors.
-- [`IHudWidget`](/reference/smoke-ui/ihudwidget/) (interface): Open extension point for contributing custom HUD overlays/widgets rendered onto UICanvas without modifying the host HUD renderer or frame data structs.
+- [`IHudWidget`](/reference/smoke-ui/ihudwidget/) (interface): A HUD overlay or menu drawn each frame onto UICanvas.
 - [`IOverlayActivation<TCommands>`](/reference/smoke-ui/ioverlayactivation-1/) (interface): Provides the activation rules of an overlay for a semantic command frame.
 - [`IOverlayBackdropSource`](/reference/smoke-ui/ioverlaybackdropsource/) (interface): Reports whether an active overlay or modal menu wants blurred background dimming.
 - [`MapPointerCommand`](/reference/smoke-ui/mappointercommand/) (struct)

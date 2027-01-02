@@ -40,6 +40,14 @@ bool SimplifyDistantTerrain { get; set; }
 
 Reduces layer sampling for distant terrain splats, with a transition from 90 to 150 world metres.
 
+### UniversalDitherFadeMeters
+
+```csharp
+float UniversalDitherFadeMeters { get; set; }
+```
+
+Width in metres of the dissolve at the limits of [`ViewportMeshInstance.DrawDistance`](/reference/smoke-graphics-abstractions/viewportmeshinstance/). Zero switches at once.
+
 ### RenderScale
 
 ```csharp
@@ -208,7 +216,6 @@ bool PostProcessingEnabled { get; set; }
 bool AmbientOcclusionEnabled { get; set; }
 bool CullUnexpandedGrassCards { get; set; }
 ScreenSizeCullingPolicy ScreenSizeCulling { get; set; }
-float UniversalDitherFadeMeters { get; set; }
 DynamicRenderScaleSettings DynamicRenderScale { get; set; }
 ViewportUpscalerMode UpscalerMode { get; set; }
 bool BloomEnabled { get; set; }

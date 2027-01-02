@@ -10,7 +10,7 @@ next: false
 - [`AtomicFile`](/reference/smoke-core/atomicfile/) (class): Writes and flushes a temporary sibling file before replacing the destination.
 - [`ChunkedEventLog<T>`](/reference/smoke-core/chunkedeventlog-1/) (class): Read-only snapshot of an append-only event log backed by fixed-size immutable blocks.
 - [`ChunkedEventLog<T>.Builder`](/reference/smoke-core/chunkedeventlog-1-builder/) (class): Mutable append-only builder whose completed blocks become immutable and shared across captures.
-- [`FileHotReloadTracker`](/reference/smoke-core/filehotreloadtracker/) (class): Debounced file-change watcher whose FileHotReloadTracker.TryConsumeChanged polling path allocates zero heap bytes.
+- [`FileChangeWatcher`](/reference/smoke-core/filechangewatcher/) (class): Reports which files changed, once their writes have settled.
 - [`FixedStepClock`](/reference/smoke-core/fixedstepclock/) (class): Fixed-timestep accumulator clock with catch-up clamping and render interpolation alpha.
 - [`GenerationalSlotPool`](/reference/smoke-core/generationalslotpool/) (class): Fixed-capacity, zero-allocation generational slot pool with dense active-index iteration.
 - [`IParallelJob`](/reference/smoke-core/iparalleljob/) (interface): Stateless or per-worker-indexed work item executed across a JobCoordinator.

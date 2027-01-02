@@ -23,6 +23,14 @@ public readonly int Clip { get; }
 
 ## Methods
 
+### Seek(float)
+
+```csharp
+public void Seek(float seconds)
+```
+
+Makes the next [`CharacterLayerPlayback.Advance`](/reference/smoke-characters/characterlayerplayback/) go to this clip time instead of adding its step.
+
 ### Advance&lt;TEvent>(float, float, float, float, ReadOnlySpan&lt;AnimationMarker&lt;TEvent>>, Span&lt;TEvent>, out CharacterLayerSample)
 
 ```csharp

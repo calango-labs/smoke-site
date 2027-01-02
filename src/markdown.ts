@@ -3,7 +3,7 @@ import { base, engineSource, site } from '../site.config.mjs';
 
 type Page = CollectionEntry<'docs'>;
 const sections = ['start', 'guides', 'engine', 'reference'];
-const guideOrder = ['create-a-game', 'ai-agents', 'samples', 'game-loop', 'scenes', 'camera', 'input', 'physics', 'navigation', 'ui', 'audio', 'models', 'animation', 'graphics', 'saving', 'testing', 'publish', 'limits', 'architecture'];
+const guideOrder = ['create-a-game', 'ai-agents', 'samples', 'framework', 'game-loop', 'scenes', 'camera', 'input', 'ui', 'subsystems', 'physics', 'navigation', 'audio', 'models', 'animation', 'graphics', 'saving', 'testing', 'publish', 'limits', 'architecture'];
 const name = (page: Page) => page.id.split('/').at(-1)!;
 
 export const isReference = (page: Page) => page.id === 'reference' || page.id.startsWith('reference/');

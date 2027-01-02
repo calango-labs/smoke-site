@@ -65,10 +65,10 @@ Signatures without a description:
 
 ```csharp
 public void Dispose()
-public ActiveRagdollSlotView TriggerHitReaction(int entityId, Vector3 rootPosition, Quaternion rootOrientation, RagdollBone bone, Vector3 impulse, Vector3 worldHitPoint, bool isFatal, in RagdollMotorProfile profile, ReadOnlySpan<RagdollBonePose> initialPose = default, uint absentBones = 0)
+public ActiveRagdollSlotView TriggerHitReaction(int entityId, Vector3 rootPosition, Quaternion rootOrientation, RagdollBone bone, Vector3 impulse, Vector3 worldHitPoint, bool isFatal, in RagdollMotorProfile profile, ReadOnlySpan<RagdollBonePose> initialPose = default, uint absentBones = 0, RagdollShape? shape = null)
 public void SetAnimationTarget(int entityId, ReadOnlySpan<Quaternion> target)
 ```
 
 ## Related types
 
-[`ActiveRagdollSlotView`](/reference/smoke-characters/activeragdollslotview/), [`PhysicsWorld`](/reference/smoke-physics/physicsworld/), [`RagdollBone`](/reference/smoke-physics/ragdollbone/), [`RagdollBonePose`](/reference/smoke-physics/ragdollbonepose/), [`RagdollMotorProfile`](/reference/smoke-physics/ragdollmotorprofile/)
+[`ActiveRagdollSlotView`](/reference/smoke-characters/activeragdollslotview/), [`PhysicsWorld`](/reference/smoke-physics/physicsworld/), [`RagdollBone`](/reference/smoke-physics/ragdollbone/), [`RagdollBonePose`](/reference/smoke-physics/ragdollbonepose/), [`RagdollMotorProfile`](/reference/smoke-physics/ragdollmotorprofile/), [`RagdollShape`](/reference/smoke-physics/ragdollshape/)

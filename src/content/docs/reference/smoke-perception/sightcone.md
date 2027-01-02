@@ -25,6 +25,24 @@ public SightCone(float range, float halfAngleCosine)
 - `range`: Maximum distance in the caller's world units.
 - `halfAngleCosine`: Cosine of the angle from the forward axis to the edge of the field of view.
 
+## Properties
+
+### Range
+
+```csharp
+public float Range { get; }
+```
+
+Farthest distance seen.
+
+### HalfAngleCosine
+
+```csharp
+public float HalfAngleCosine { get; }
+```
+
+Cosine of the angle between the facing direction and each side.
+
 ## Methods
 
 ### WithRangeScale(float)

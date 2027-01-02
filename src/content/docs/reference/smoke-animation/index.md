@@ -1,6 +1,6 @@
 ---
 title: Smoke.Animation
-description: "Public types in Smoke.Animation: 137."
+description: "Public types in Smoke.Animation: 145."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -11,10 +11,16 @@ next: false
 - [`AnatomicalPoseDiagnostics`](/reference/smoke-animation/anatomicalposediagnostics/) (struct): Per-pose anatomical excursion and capsule self-intersection diagnostics.
 - [`AnatomicalPoseInspector`](/reference/smoke-animation/anatomicalposeinspector/) (class): Allocation-free anatomical joint envelope and non-neighbor capsule self-intersection inspector.
 - [`AnimationCadenceLod`](/reference/smoke-animation/animationcadencelod/) (struct): Tracks which character and sample cadence own one cached joint palette slot.
+- [`AnimationCheckKind`](/reference/smoke-animation/animationcheckkind/) (enum): What AnimationClipChecker looks for.
+- [`AnimationCheckLimits`](/reference/smoke-animation/animationchecklimits/) (struct): Limits for AnimationClipChecker.
+- [`AnimationCheckMeasurement`](/reference/smoke-animation/animationcheckmeasurement/) (class): The worst value one check found, with the joint and time where it happened.
+- [`AnimationCheckOptions`](/reference/smoke-animation/animationcheckoptions/) (class): What is known about the clips being checked.
 - [`AnimationChooser<TContext, TResult>`](/reference/smoke-animation/animationchooser-2/) (class): Declarative, statically typed, zero-allocation chooser table inspired by Unreal Engine 5 Chooser Tables.
 - [`AnimationChooserMatch<TResult>`](/reference/smoke-animation/animationchoosermatch-1/) (struct): Selection outcome reported by AnimationChooser.Evaluate, including the winning rule name for debugging.
 - [`AnimationChooserRule<TContext, TResult>`](/reference/smoke-animation/animationchooserrule-2/) (struct): One declarative rule inside AnimationChooser&lt;TContext, TResult>.
 - [`AnimationClip`](/reference/smoke-animation/animationclip/) (class): A named set of joint tracks for one skeleton.
+- [`AnimationClipCheckResult`](/reference/smoke-animation/animationclipcheckresult/) (class)
+- [`AnimationClipChecker`](/reference/smoke-animation/animationclipchecker/) (class): Finds defects in clips without playing them: sliding feet, abrupt motion, bad loop seams, unexpected root displacement and mismatched skeletons.
 - [`AnimationClipMirror`](/reference/smoke-animation/animationclipmirror/) (class): Bakes a left-right mirrored copy of a clip, so one authored action (getting out of the driver door) also serves the other side (getting out of the passenger door).
 - [`AnimationConditionOp`](/reference/smoke-animation/animationconditionop/) (enum): Comparison operator evaluated by AnimationGraphTransition.
 - [`AnimationCullBounds`](/reference/smoke-animation/animationcullbounds/) (struct): Bounding sphere used by AnimationVisibilityCuller.
@@ -36,6 +42,8 @@ next: false
 - [`BoneMask`](/reference/smoke-animation/bonemask/) (class): Per-joint blend weights in \[0, 1\] for layered animation (e.g., upper-body aiming/melee over locomotion).
 - [`ClipMotionMetadata`](/reference/smoke-animation/clipmotionmetadata/) (class): Authored or validated offline motion metadata attached to an AnimationClip: progression curve, stride length, average velocity, and foot contact intervals.
 - [`Crossfade`](/reference/smoke-animation/crossfade/) (struct): A timed transition from one pose or blend target to another.
+- [`DirectionalLocomotion`](/reference/smoke-animation/directionallocomotion/) (class): Movement in any direction while the character faces another, made of one speed blend per direction.
+- [`DirectionalLocomotionState`](/reference/smoke-animation/directionallocomotionstate/) (struct): Per-character state of a DirectionalLocomotion.
 - [`DistanceMatcher`](/reference/smoke-animation/distancematcher/) (class): Allocation-free Distance Matching helpers (UE5 GASP pattern) that map physical start/stop distances to clip local times using offline progression curves in ClipMotionMetadata.
 - [`FingerRelaxation`](/reference/smoke-animation/fingerrelaxation/) (class): Prepared blend toward authored rest rotations for selected finger chains.
 - [`FootAnchorController`](/reference/smoke-animation/footanchorcontroller/) (class): Allocation-free bipedal foot anchor state machine that pins planted feet to world or moving supports, blends out smoothly on contact exit, and releases cleanly on airborne, teleport, pivot, or unreachable drift.

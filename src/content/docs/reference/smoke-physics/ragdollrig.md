@@ -27,7 +27,7 @@ Preallocates a parked rig that owns no bodies or constraints until activated.
 Signatures without a description:
 
 ```csharp
-public RagdollRig(PhysicsWorld world, Vector3 rootPosition, Quaternion rootOrientation, uint collisionGroupId, ReadOnlySpan<RagdollBonePose> initialPose = default, uint absentBones = 0)
+public RagdollRig(PhysicsWorld world, Vector3 rootPosition, Quaternion rootOrientation, uint collisionGroupId, ReadOnlySpan<RagdollBonePose> initialPose = default, uint absentBones = 0, RagdollShape? shape = null)
 ```
 
 ## Fields
@@ -37,6 +37,16 @@ public const int BoneCount = 11
 ```
 
 ## Properties
+
+### Shape
+
+```csharp
+public RagdollShape Shape { get; }
+```
+
+The proportions given to the last [`RagdollRig.Activate`](/reference/smoke-physics/ragdollrig/).
+
+Signatures without a description:
 
 ```csharp
 public uint CollisionGroupId { get; }
@@ -62,6 +72,20 @@ public static void Reserve(PhysicsWorld world, int rigCount)
 ```
 
 Reserves the world bookkeeping needed when activating pooled rigs.
+
+### Activate(Vector3, Quaternion, ReadOnlySpan&lt;RagdollBonePose>, uint, RagdollShape?)
+
+```csharp
+public void Activate(Vector3 rootPosition, Quaternion rootOrientation, ReadOnlySpan<RagdollBonePose> initialPose = default, uint absentBones = 0, RagdollShape? shape = null)
+```
+
+Adds the body to the world, in place of the one of an earlier activation.
+
+- `rootPosition`: The point on the ground below the character.
+- `rootOrientation`: The direction the character faces.
+- `initialPose`: The pose of each part, from the animation. The body stands up when empty.
+- `absentBones`: A bit per [`RagdollBone`](/reference/smoke-physics/ragdollbone/) that the character lost.
+- `shape`: The proportions of the character. [`RagdollShape.Average`](/reference/smoke-physics/ragdollshape/) when null.
 
 ### RemoveBone(RagdollBone)
 
@@ -186,10 +210,9 @@ Removes the rig from the world and retains its buffers for reuse.
 Signatures without a description:
 
 ```csharp
-public void Activate(Vector3 rootPosition, Quaternion rootOrientation, ReadOnlySpan<RagdollBonePose> initialPose = default, uint absentBones = 0)
 public void Dispose()
 ```
 
 ## Related types
 
-[`PhysicsBodyId`](/reference/smoke-physics/physicsbodyid/), [`PhysicsBodyState`](/reference/smoke-physics/physicsbodystate/), [`PhysicsWorld`](/reference/smoke-physics/physicsworld/), [`RagdollBone`](/reference/smoke-physics/ragdollbone/), [`RagdollBonePose`](/reference/smoke-physics/ragdollbonepose/), [`RagdollCapturePointState`](/reference/smoke-physics/ragdollcapturepointstate/), [`RagdollLodTier`](/reference/smoke-physics/ragdolllodtier/), [`RagdollLyingOrientation`](/reference/smoke-physics/ragdolllyingorientation/), [`RagdollMotorProfile`](/reference/smoke-physics/ragdollmotorprofile/)
+[`PhysicsBodyId`](/reference/smoke-physics/physicsbodyid/), [`PhysicsBodyState`](/reference/smoke-physics/physicsbodystate/), [`PhysicsWorld`](/reference/smoke-physics/physicsworld/), [`RagdollBone`](/reference/smoke-physics/ragdollbone/), [`RagdollBonePose`](/reference/smoke-physics/ragdollbonepose/), [`RagdollCapturePointState`](/reference/smoke-physics/ragdollcapturepointstate/), [`RagdollLodTier`](/reference/smoke-physics/ragdolllodtier/), [`RagdollLyingOrientation`](/reference/smoke-physics/ragdolllyingorientation/), [`RagdollMotorProfile`](/reference/smoke-physics/ragdollmotorprofile/), [`RagdollShape`](/reference/smoke-physics/ragdollshape/)

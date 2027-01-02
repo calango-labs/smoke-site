@@ -1,6 +1,6 @@
 ---
 title: "IHudWidget"
-description: "Open extension point for contributing custom HUD overlays/widgets rendered onto UICanvas without modifying the host HUD renderer or frame data structs."
+description: "A HUD overlay or menu drawn each frame onto UICanvas."
 editUrl: false
 prev: false
 next: false
@@ -8,7 +8,7 @@ next: false
 
 Namespace [`Smoke.UI`](/reference/smoke-ui/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/UI/IHudWidget.cs)
 
-Open extension point for contributing custom HUD overlays/widgets rendered onto [`UICanvas`](/reference/smoke-ui/uicanvas/) without modifying the host HUD renderer or frame data structs. Draws are issued in normalized virtual coordinates ([`UIVirtualSpace.VirtualHeight`](/reference/smoke-ui/uivirtualspace/)) prior to final swapchain scaling.
+A HUD overlay or menu drawn each frame onto [`UICanvas`](/reference/smoke-ui/uicanvas/). Register it with [`HudWidgetHostBuilderExtensions.AddHudWidget`](/reference/smoke-ui/hudwidgethostbuilderextensions/).
 
 ```csharp
 public interface IHudWidget
@@ -16,19 +16,15 @@ public interface IHudWidget
 
 ## Properties
 
-### VisibleInOverlays
-
-```csharp
-bool VisibleInOverlays { get; }
-```
-
-When true, this widget stays visible even when a full-screen overlay or station menu is active.
-
-Signatures without a description:
+### Order
 
 ```csharp
 int Order { get; }
 ```
+
+Lower values draw first. Ties keep registration order. Read once, before the first draw.
+
+The renderer draws the text of all widgets above all their boxes, so a box cannot cover the text of another widget.
 
 ## Methods
 
@@ -38,13 +34,20 @@ int Order { get; }
 void Initialize(GameServiceRegistry services)
 ```
 
-Called by the HUD owner after registration freezes and before the first draw.
+Resolves services. Called once on the renderer thread, after loading and before the first draw.
 
-Signatures without a description:
+### Draw(ref UICanvas, GameContext, float, float)
 
 ```csharp
 void Draw(ref UICanvas canvas, GameContext context, float width, float height)
 ```
+
+Draws the widget. Called once per rendered frame on the renderer thread, also while the simulation is paused.
+
+- `canvas`: The shared canvas, in the virtual coordinates of [`UIVirtualSpace`](/reference/smoke-ui/uivirtualspace/). They are scaled to the framebuffer after all widgets draw.
+- `context`: The host context.
+- `width`: The virtual width, which follows the aspect ratio of the framebuffer.
+- `height`: The virtual height, always [`UIVirtualSpace.VirtualHeight`](/reference/smoke-ui/uivirtualspace/).
 
 ## Related types
 

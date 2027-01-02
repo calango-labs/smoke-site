@@ -34,6 +34,14 @@ public int LayerCount { get; init; }
 
 Array layers of the image. A value above 1 is uploaded as a 2D array and sampled with `sampler2DArray`; all layers share the width, height, format and mip count. [`RgbaTextureImage.Pixels`](/reference/smoke-graphics-abstractions/rgbatextureimage/) is mip-major: for each mip level, every layer's mip follows the previous one, so one copy per level covers the whole array.
 
+### IsShared
+
+```csharp
+public bool IsShared { get; init; }
+```
+
+Lets the renderer keep one GPU copy for all the meshes that use this same image and [`RgbaTextureImage.Pixels`](/reference/smoke-graphics-abstractions/rgbatextureimage/) memory. The pixels must not change afterwards. Images with mips keep a copy per mesh while mip streaming is enabled.
+
 ### ExpectedByteSize
 
 ```csharp
