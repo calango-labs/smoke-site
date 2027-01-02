@@ -17,7 +17,7 @@ public struct AudioLoop
 ## Methods
 
 ```csharp
-public void Update(IAudioEngine engine, AudioClip clip, AudioBus bus, float volume, byte priority, float occlusion)
+public void Update(IAudioEngine engine, AudioClip clip, AudioBus bus, float volume, byte priority, float occlusion, float pitch = 1)
 public void Stop(IAudioEngine engine)
 ```
 

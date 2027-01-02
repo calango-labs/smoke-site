@@ -51,6 +51,7 @@ sealed class Turret : Game
             else if (_untilShot <= 0)
             {
                 ball.Position = new(0, .8f, -1.5f);
+                ball.ResetMotion();
                 ball.Visible = true;
                 _untilShot = Interval;
             }
@@ -68,10 +69,11 @@ sealed class Turret : Game
 ## Entities
 
 - `Scene.Add` returns a handle. Copies of the handle refer to the same object.
-- `Position` and `Visible` are the only things you can change after loading. A hidden entity keeps its position.
+- Change `Position`, `Orientation`, `Scale` and `Visible` after loading. The scene normalizes the rotation quaternion. Each scale axis must be finite and positive. Scale multiplies the visual scale and the attachment offsets.
+- Call `ResetMotion()` after a teleport or respawn.
 - `Scene.Attach` adds more shapes to an entity. They move and hide with it, and their offset is relative to the entity. An attached shape has no handle of its own.
 - To move many entities at once, pass two spans to `Scene.SetPositions`.
-- Entities that share a mesh are drawn together. All boxes share one mesh and all spheres share another, so hundreds of primitives stay cheap.
+- All boxes share one mesh and all spheres share another. For [textured models](/guides/models/), reuse the same visual to share a batch.
 
 ## Common mistakes
 
@@ -110,6 +112,6 @@ public sealed class Lift : Game
 
 ## Limits
 
-- Entities have no rotation and no scale after creation. To draw a rotated object, submit your own mesh batch to the renderer. See [Set light, sky and quality](/guides/graphics/).
+- An [EntityPool](/reference/smoke-hosting/entitypool/) has a fixed capacity. Create it in `Load` after attaching all prototype parts. `TrySpawn` returns false when all slots are in use.
 - You cannot remove an entity. Hide it instead.
 - Entities have no parent hierarchy, components or tags. Keep that data in your own classes.

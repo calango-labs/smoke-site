@@ -3,7 +3,7 @@ title: Animate a character
 description: Sample and blend clips on a skeleton, adjust a limb with IK, and send the skinned mesh to the renderer.
 ---
 
-A [`Skeleton`](/reference/smoke-animation/skeleton/) defines the joints, an [`AnimationClip`](/reference/smoke-animation/animationclip/) animates them, and [`SkeletonPose`](/reference/smoke-animation/skeletonpose/) turns a pose into skinning matrices. `GameScene` draws rigid meshes only, so your game submits skinned meshes to the renderer itself.
+A [`Skeleton`](/reference/smoke-animation/skeleton/) defines the joints, an [`AnimationClip`](/reference/smoke-animation/animationclip/) animates them, and [`SkeletonPose`](/reference/smoke-animation/skeletonpose/) turns a pose into skinning matrices. Use `Scene.AddSkinned` to add a skinned entity and `Scene.EditPalette` to update its joint matrices. The example below manages a renderer batch directly.
 
 ## Example
 
@@ -136,11 +136,11 @@ var pack = AnimationPackAuthoring.LoadGlb("source/hero.glb");
 pack.Save("assets/hero.smanim");
 ```
 
-A skinned mesh comes from `ImportedScene.CreateSkinnedMesh`, and `GlbMeshImporter.LoadScene` in the same tool project creates the `ImportedScene`.
+Use `SkinnedModelAuthoring.LoadGlb` in the authoring project to create a [SkinnedModelAsset](/reference/smoke-assets/skinnedmodelasset/) with a mesh, skeleton and clips.
 
 ## Common mistakes
 
-- You add a skinned mesh with `Scene.Add`. Use `AddSkinnedMeshBatch`.
+- You add a skinned mesh with `Scene.Add`. Use `Scene.AddSkinned` for a scene entity or `AddSkinnedMeshBatch` for a renderer batch.
 - You sample onto last frame's pose. Copy the rest pose first.
 - You pass model matrices to the renderer. Pass the palette from `ComputeJointPalette`.
 - You retarget a clip every frame. `HumanoidRetargeter` belongs in loading or offline tools.

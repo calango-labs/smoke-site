@@ -3,7 +3,7 @@ title: Save and load progress
 description: Write game progress to disk off the game thread without losing the previous save.
 ---
 
-[`SaveSession<TSnapshot>`](/reference/smoke-persistence/savesession-1/) queues writes of a snapshot and reloads it. [`AtomicFile`](/reference/smoke/atomicfile/) replaces the file safely, and you choose the bytes with a [`BinaryCodec`](/reference/smoke-persistence/binarycodec/) or your own `BinaryWriter` code.
+[`SaveSession<TSnapshot>`](/reference/smoke-persistence/savesession-1/) queues writes of a snapshot and reloads it. [`AtomicFile`](/reference/smoke-core/atomicfile/) replaces the file safely, and you choose the bytes with a [`BinaryCodec`](/reference/smoke-persistence/binarycodec/) or your own `BinaryWriter` code.
 
 ## Example
 
@@ -12,6 +12,7 @@ This game saves its score every five seconds and on exit, and loads it at startu
 ```csharp
 using System.Text;
 using Smoke;
+using Smoke.Core;
 using Smoke.Hosting;
 using Smoke.Persistence;
 await Game.RunAsync<CollectorGame>();
@@ -121,7 +122,7 @@ public sealed class CollectorGame : Game
 
 The write delegate runs on a thread pool thread. Capture the snapshot on the game thread, copy every array and list into it (for example `[.. _items]`), and do not change it afterwards. Do not let the delegate read live game fields.
 
-`SaveSession` and the [`SaveCoordinator<TSnapshot>`](/reference/smoke/savecoordinator-1/) inside it follow these rules:
+`SaveSession` and the [`SaveCoordinator<TSnapshot>`](/reference/smoke-persistence/savecoordinator-1/) inside it follow these rules:
 
 - Writes run one at a time in the order you queue them.
 - One write can run and one can wait. A third throws `InvalidOperationException`, so keep the returned task and check it.
@@ -142,14 +143,14 @@ Write a magic number and a version first. Read every version you have shipped, g
 
 [`SaveArchiveBase`](/reference/smoke-persistence/savearchivebase/) suits a game with several independent systems. Each [`ISaveParticipant`](/reference/smoke-persistence/isaveparticipant/) writes its own section with a `SchemaVersion`, the body is Zstandard-compressed with a checksum, and unknown sections are kept for the next save. `Load` does not roll back if a participant throws after others have read their sections. Call `SaveToBytes` on the game thread and use the `byte[]` as your snapshot.
 
-[`DeltaSaveArchive`](/reference/smoke-persistence/deltasavearchive/) writes only the sections of participants that changed. [`RegionalDeltaSaveStore`](/reference/smoke-persistence/regionaldeltasavestore-3/) stores changes by world region.
+[`DeltaSaveArchive`](/reference/smoke-persistence/deltasavearchive/) writes only the sections of participants that changed. [`RegionalDeltaSaveStore`](/reference/smoke-world/regionaldeltasavestore-3/) stores changes by world region.
 
 ## Common mistakes
 
 - You pass your live game object as the snapshot. Pass an immutable copy.
 - You queue a save every frame. Save at checkpoints or on a timer, and wait for the previous task.
 - You discard the returned task. A failed write then goes unnoticed.
-- You import both `Smoke` and `Smoke.Core` and call `AtomicFile`. The name is ambiguous, so qualify it.
+- You import only `Smoke`. Add `using Smoke.Core;` for `AtomicFile`.
 
 ## Check it
 

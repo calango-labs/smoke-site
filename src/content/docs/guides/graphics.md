@@ -60,7 +60,7 @@ sealed class Sunset : Game
 
 ## Draw a rotated mesh
 
-Scene entities cannot rotate. Add a mesh batch yourself and update its instance in `Draw`.
+Set `Entity.Orientation` to rotate a scene entity. This example shows how to manage a mesh batch directly when you need control over individual instances.
 
 ```csharp
 using Smoke;

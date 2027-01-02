@@ -24,6 +24,14 @@ public string Title { get; set; }
 
 The window title. Cannot be empty. Set it from the thread that created the window. A title set during loading is applied when loading ends.
 
+### CursorMode
+
+```csharp
+public CursorMode CursorMode { get; set; }
+```
+
+How the pointer behaves over the window. Lock it for mouse look. Set it from the thread that created the window. A mode set during loading is applied when loading ends.
+
 ### Width
 
 ```csharp
@@ -90,6 +98,14 @@ Whether [`ApplicationWindow.Close`](/reference/smoke/applicationwindow/) has bee
 
 ## Methods
 
+### SetGamepadVibration(float, float)
+
+```csharp
+public void SetGamepadVibration(float leftMotor, float rightMotor)
+```
+
+Sets the strength of both gamepad motors, from 0 to 1, until the next call. Does nothing without a window or gamepad. Call it from the thread that created the window.
+
 ### Resize(int, int)
 
 ```csharp
@@ -105,3 +121,7 @@ public void Close()
 ```
 
 Requests an orderly shutdown of the application window.
+
+## Related types
+
+[`CursorMode`](/reference/smoke-platform/cursormode/)

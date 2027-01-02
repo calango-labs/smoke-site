@@ -22,6 +22,16 @@ public BoneMask(ReadOnlySpan<float> weights)
 
 ## Properties
 
+### SkeletonLayout
+
+```csharp
+public ulong? SkeletonLayout { get; init; }
+```
+
+The [`Skeleton.Layout`](/reference/smoke-animation/skeleton/) that the mask was made for, or null when it was made from plain weights.
+
+Signatures without a description:
+
 ```csharp
 public int JointCount { get; }
 public ReadOnlySpan<float> Weights { get; }

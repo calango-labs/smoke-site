@@ -23,4 +23,4 @@ public static bool HasClearance(IRaycastSource world, Vector3 attackerFeet, Vect
 
 ## Related types
 
-[`MeleeArcQuery`](/reference/smoke/meleearcquery/), [`IRaycastSource`](/reference/smoke-physics/iraycastsource/)
+[`MeleeArcQuery`](/reference/smoke-combat/meleearcquery/), [`IRaycastSource`](/reference/smoke-physics/iraycastsource/)

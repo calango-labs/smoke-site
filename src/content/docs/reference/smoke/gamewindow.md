@@ -64,7 +64,7 @@ Optional hook called on the window thread immediately after the platform window 
 public virtual ValueTask PrepareAsync(Action<float> reportProgress, CancellationToken cancellationToken)
 ```
 
-Optional asynchronous preparation invoked by [`SmokeRuntime.RunAsync`](/reference/smoke-runtime/smokeruntime/) on a worker thread while the window remains responsive and renders loading frames. Implementations must not call renderer methods off the window thread.
+Optional asynchronous preparation invoked on a worker thread while the window remains responsive and renders loading frames. Implementations must not call renderer methods off the window thread.
 
 ### UpdateInput(KeyboardState, GamepadState)
 
@@ -97,6 +97,14 @@ public virtual bool OnPresented(IApplicationWindow window, IViewportRenderer ren
 ```
 
 Runs after a successful present. Returns false to end the loop.
+
+### OnShutdown(IViewportRenderer)
+
+```csharp
+public virtual void OnShutdown(IViewportRenderer renderer)
+```
+
+Optional hook called before the renderer and window are disposed.
 
 ### OnWindowDisposing()
 

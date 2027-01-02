@@ -33,4 +33,4 @@ public static bool TryEvaluateHearing(HearingRange hearing, Vector3 offset, floa
 
 ## Related types
 
-[`HearingRange`](/reference/smoke/hearingrange/), [`SightCone`](/reference/smoke/sightcone/)
+[`HearingRange`](/reference/smoke-perception/hearingrange/), [`SightCone`](/reference/smoke-perception/sightcone/)

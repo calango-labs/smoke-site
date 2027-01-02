@@ -22,16 +22,16 @@ Save this file as `AGENTS.md` in the root of your game. Adjust the paths and the
 ```markdown
 # Rules for this game
 
-This is a 3D game in C# built with Smoke Engine. The engine source is in ../smoke-engine.
+This is a 3D game in C# built with Smoke Engine. The game uses Calango.Smoke 0.1.0.
 
 ## Before you write code
 - Read the engine documentation index at SMOKE_DOCS_URL/llms.txt and open the guide for the task.
-- Confirm each engine type and method in ../smoke-engine/src before you use it. Never invent a member.
+- Confirm each engine type and method in the matching API reference or engine source before you use it. Never invent a member.
 - Do not edit the engine. If something is missing, say so.
 
 ## Rules the compiler does not catch
 - Add entities only in Load. The scene is sealed afterwards. Use Visible to show and hide.
-- Update runs 60 times per simulated second and can run zero or several times per frame.
+- By default, Update runs 60 times per simulated second and can run zero or several times per frame.
 - Change game state in Update. Draw only submits rendering.
 - Units are metres, seconds and radians. Y is up and forward is -Z.
 - Dispose what you create, such as PhysicsWorld, in Unload.

@@ -27,6 +27,7 @@ sealed class Flight : Game
 {
     private Entity _player;
     private Entity _goal;
+    public Entity Goal => _goal;
 
     protected override void Load()
     {
@@ -66,7 +67,7 @@ Every page is also available as Markdown. [`llms.txt`](/llms.txt) indexes all of
 
 ## Before you start
 
-- Smoke is a preview without a published release. Its API changes often.
+- These guides use [Calango.Smoke 0.1.0](https://www.nuget.org/packages/Calango.Smoke/0.1.0).
 - Games run on Windows with Vulkan 1.3. A macOS backend exists. Game logic also builds and tests on Linux.
 - It targets 3D games only. The [limits](/engine/limits/) page lists what is missing.
 - It is open source under the MIT license.

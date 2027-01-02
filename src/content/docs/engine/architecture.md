@@ -23,6 +23,8 @@ Your game
 
 References point down only, and tests in the engine enforce the main boundaries. `Smoke.GameFramework` knows nothing about Vulkan or windows, which is why a game can run in a test on a machine without a GPU.
 
+The NuGet package also includes [Smoke.Networking](/reference/smoke-networking/) for multiplayer. When you build from source, reference `src/Smoke.Networking/Smoke.Networking.csproj` separately.
+
 ## One frame
 
 1. The window delivers input events. `HandleInput` sees each one.
@@ -30,7 +32,7 @@ References point down only, and tests in the engine enforce the main boundaries.
 3. `Update` runs once per step.
 4. `OnUpdate` and `OnLateUpdate` run once.
 5. The scene sends only the entities that changed to the renderer.
-6. The default camera is submitted, then `Draw` runs.
+6. The engine submits the interpolated view from `GetViewCamera()` and calls `Draw`.
 7. The renderer draws and presents the image.
 
 The window, the simulation and the renderer share one thread. `Load` is the exception. It runs on a worker thread so that the window can show progress.
@@ -50,7 +52,7 @@ The window, the simulation and the renderer share one thread. `Load` is the exce
 | How does a game start? | `src/Smoke/Game.cs` and `src/Smoke/GameWindow.cs` |
 | How are entities drawn? | `src/Smoke.GameFramework/Hosting/GameScene.cs` |
 | How does the main loop work? | `src/Smoke.Runtime/SmokeRuntime.cs` |
-| How do optional features stay optional? | [`docs/architecture/modularity.md`](https://github.com/calango-labs/smoke-engine/blob/main/docs/architecture/modularity.md) |
-| How is the engine tested? | [`docs/verification.md`](https://github.com/calango-labs/smoke-engine/blob/main/docs/verification.md) |
+| How do optional features stay optional? | [`docs/architecture/modularity.md`](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/docs/architecture/modularity.md) |
+| How is the engine tested? | [`docs/verification.md`](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/docs/verification.md) |
 
-To contribute, read [`AGENTS.md`](https://github.com/calango-labs/smoke-engine/blob/main/AGENTS.md) in the engine repository. It applies to people as well.
+To contribute, read [`AGENTS.md`](https://github.com/calango-labs/smoke-engine/blob/v0.1.0/AGENTS.md) in the engine repository. It applies to people as well.

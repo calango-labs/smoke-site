@@ -25,7 +25,8 @@ if (git('status', '--porcelain', '--untracked-files=no'))
   throw new Error('The engine checkout has local changes. Generate from a clean commit.');
 
 run('dotnet', ['build', path.join(engine, 'src/Smoke.Testing/Smoke.Testing.csproj'), '-c', 'Release', '-v', 'q', '-nologo',
-  '-p:GenerateDocumentationFile=true', `-p:NoWarn=${xmlWarnings.replaceAll(';', '%3B')}`]);
+  // Include the optional networking and inspection assemblies shipped on NuGet.
+  '-p:SmokePack=true', '-p:GenerateDocumentationFile=true', `-p:NoWarn=${xmlWarnings.replaceAll(';', '%3B')}`]);
 
 fs.rmSync(work, { recursive: true, force: true });
 fs.mkdirSync(work, { recursive: true });
@@ -34,6 +35,10 @@ fs.writeFileSync(path.join(work, 'docfx.json'), JSON.stringify({
     src: [{
       src: path.join(engine, 'src/Smoke.Testing/bin/Release/net11.0').replaceAll('\\', '/'),
       files: ['Smoke*.dll'], exclude: excluded.map(name => `${name}.dll`),
+    }, {
+      // Smoke keeps its optional project reference private, so Testing does not copy it.
+      src: path.join(engine, 'src/Smoke/bin/Release/net11.0').replaceAll('\\', '/'),
+      files: ['Smoke.Networking.dll'],
     }],
     dest: 'api', namespaceLayout: 'flattened', memberLayout: 'samePage',
   }],

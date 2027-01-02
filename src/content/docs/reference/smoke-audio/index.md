@@ -1,6 +1,6 @@
 ---
 title: Smoke.Audio
-description: "Public types in Smoke.Audio: 28."
+description: "Public types in Smoke.Audio: 30."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -25,6 +25,8 @@ next: false
 - [`AudioReverbSettings`](/reference/smoke-audio/audioreverbsettings/) (struct): Acoustic reverb zone parameters applied to the reverb send bus in Audio.AudioMixer.
 - [`AudioSpatializer`](/reference/smoke-audio/audiospatializer/) (class): Pure functions for distance attenuation, constant-power stereo panning, and Doppler pitch shift.
 - [`AudioVoiceHandle`](/reference/smoke-audio/audiovoicehandle/) (struct): Generational handle identifying a playing voice inside an IAudioEngine.
+- [`EngineSound`](/reference/smoke-audio/enginesound/) (class): Blends looped recordings of one engine by rpm and load.
+- [`EngineSoundLayer`](/reference/smoke-audio/enginesoundlayer/) (struct): A looped clip recorded at a steady Rpm, on or off throttle.
 - [`IAudioEngine`](/reference/smoke-audio/iaudioengine/) (interface): Portable 3D spatial audio playback and submix bus interface.
 - [`IAudioStreamSource`](/reference/smoke-audio/iaudiostreamsource/) (interface): Streaming PCM source consumed block-by-block by Audio.AudioMixer without per-block allocations.
 - [`ImaAdpcmCodec`](/reference/smoke-audio/imaadpcmcodec/) (class): Pure-C#, BCL-only, Native AOT-safe 4-bit IMA-ADPCM codec (~4:1 compression vs 16-bit PCM) for compact ambient loops, music, and dialogue streaming.

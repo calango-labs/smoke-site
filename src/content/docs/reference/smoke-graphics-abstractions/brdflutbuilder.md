@@ -24,5 +24,4 @@ public const int DefaultResolution = 256
 
 ```csharp
 public static void GenerateR16G16Sfloat(Span<Half> destinationRgPairs, int resolution = 256)
-public static (float Scale, float Bias) IntegrateBrdf(float nDotV, float roughness)
 ```

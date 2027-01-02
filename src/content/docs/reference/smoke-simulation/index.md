@@ -1,6 +1,6 @@
 ---
 title: Smoke.Simulation
-description: "Public types in Smoke.Simulation: 16."
+description: "Public types in Smoke.Simulation: 17."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -14,6 +14,7 @@ next: false
 - [`AttributeModifierSet`](/reference/smoke-simulation/attributemodifierset/) (class): Opt-in, domain-agnostic attribute and modifier evaluator composed with SimulationTime (microseconds).
 - [`AttributeModifierSetSnapshot`](/reference/smoke-simulation/attributemodifiersetsnapshot/) (class): Serializable snapshot of an AttributeModifierSet.
 - [`AttributeStackingPolicy`](/reference/smoke-simulation/attributestackingpolicy/) (enum): Policy applied when adding a modifier that matches an existing active modifier from the same source.
+- [`ClothEntity`](/reference/smoke-simulation/clothentity/) (class): Draws a ClothSimulation in a GameScene, with shadows and motion blur.
 - [`PlannedResourceTransfer`](/reference/smoke-simulation/plannedresourcetransfer/) (struct): Planned single-step transfer along a directed connection in a ResourceTransferNetwork.
 - [`ResourceConnectionSnapshot`](/reference/smoke-simulation/resourceconnectionsnapshot/) (struct): Serializable snapshot of a directed connection in a ResourceTransferNetwork.
 - [`ResourceNodeSnapshot`](/reference/smoke-simulation/resourcenodesnapshot/) (struct): Serializable snapshot of a single node in a ResourceTransferNetwork.

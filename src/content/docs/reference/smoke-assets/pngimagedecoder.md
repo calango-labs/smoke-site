@@ -24,6 +24,7 @@ public PngImageDecoder()
 
 ```csharp
 public const int MaximumDimension = 4096
+public const int MaximumStripLength = 16384
 public const int MaximumDecodedBytes = 134217728
 ```
 

@@ -25,7 +25,7 @@ public CharacterInput(Vector2 HorizontalVelocity, bool Jump = false)
 A character's movement request for one fixed step.
 
 - `HorizontalVelocity`: Desired velocity in meters per second: X maps to world X and Y to world Z.
-- `Jump`: Requests a jump. It applies only when the character starts the step grounded.
+- `Jump`: Requests a jump while the button is held. It applies when the character starts the step grounded, so by default a held request jumps again after each landing. [`CharacterControllerSettings.CoyoteTime`](/reference/smoke-physics/charactercontrollersettings/) and [`CharacterControllerSettings.MaxAirJumps`](/reference/smoke-physics/charactercontrollersettings/) allow it in the air and make each jump need a new press.
 
 ## Properties
 
@@ -43,7 +43,7 @@ Desired velocity in meters per second: X maps to world X and Y to world Z.
 public bool Jump { get; init; }
 ```
 
-Requests a jump. It applies only when the character starts the step grounded.
+Requests a jump while the button is held. It applies when the character starts the step grounded, so by default a held request jumps again after each landing. [`CharacterControllerSettings.CoyoteTime`](/reference/smoke-physics/charactercontrollersettings/) and [`CharacterControllerSettings.MaxAirJumps`](/reference/smoke-physics/charactercontrollersettings/) allow it in the air and make each jump need a new press.
 
 ## Operators
 

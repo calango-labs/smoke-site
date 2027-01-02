@@ -1,6 +1,6 @@
 ---
 title: Smoke.Characters
-description: "Public types in Smoke.Characters: 54."
+description: "Public types in Smoke.Characters: 57."
 editUrl: false
 tableOfContents: false
 prev: false
@@ -9,13 +9,16 @@ next: false
 
 - [`ActiveRagdollSlotView`](/reference/smoke-characters/activeragdollslotview/) (struct): Read-only snapshot describing the active ragdoll slot currently assigned to an entity.
 - [`ActiveRagdollState`](/reference/smoke-characters/activeragdollstate/) (enum): Lifecycle phase of a pooled active ragdoll slot.
+- [`AnimatedCharacter`](/reference/smoke-characters/animatedcharacter/) (class): One animated, skinned character in a GameScene.
 - [`AnimationMarker<TEvent>`](/reference/smoke-characters/animationmarker-1/) (struct)
 - [`ApproachPath`](/reference/smoke-characters/approachpath/) (struct): The walk to the driver door: up to four points (start, at most two corners of the vehicle, the door spot), so a player on the far side walks around the vehicle instead of through it.
 - [`ArticulatedRigPool`](/reference/smoke-characters/articulatedrigpool/) (class): Opt-in, fixed-capacity pool of anatomy-agnostic ArticulatedBodyRig instances.
 - [`AttachmentAdjustment`](/reference/smoke-characters/attachmentadjustment/) (struct): Rigid adjustment of an attachment in object space.
 - [`AttachmentPlacement`](/reference/smoke-characters/attachmentplacement/) (class): Places an authored attachment frame on a target frame in the caller's coordinate space.
+- [`CharacterAction`](/reference/smoke-characters/characteraction/) (struct): A one-shot clip played over the locomotion, such as an attack, a reload or a hit reaction.
 - [`CharacterActionAttribute`](/reference/smoke-characters/characteractionattribute/) (class)
 - [`CharacterAnimationControl`](/reference/smoke-characters/characteranimationcontrol/) (struct): Animation commands available to behavior modules during their tick.
+- [`CharacterAnimationSet`](/reference/smoke-characters/characteranimationset/) (class): The clips that a kind of character plays.
 - [`CharacterAnimator`](/reference/smoke-characters/characteranimator/) (class): Character animation parameters and layers.
 - [`CharacterBehaviorAttribute`](/reference/smoke-characters/characterbehaviorattribute/) (class)
 - [`CharacterBehaviorHost`](/reference/smoke-characters/characterbehaviorhost/) (class): Runs one base behavior and one action.

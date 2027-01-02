@@ -72,6 +72,26 @@ public float JumpSpeed { get; init; }
 
 The upward speed a jump request sets while grounded. Zero disables jumping.
 
+### CoyoteTime
+
+```csharp
+public float CoyoteTime { get; init; }
+```
+
+How long, in seconds, after losing the ground without jumping a jump still counts as a ground jump. Zero disables it.
+
+Rounded to the nearest whole number of steps. When this or [`CharacterControllerSettings.MaxAirJumps`](/reference/smoke-physics/charactercontrollersettings/) is set, every jump needs a new press: a step with [`CharacterInput.Jump`](/reference/smoke-physics/characterinput/) after one without it.
+
+### MaxAirJumps
+
+```csharp
+public int MaxAirJumps { get; init; }
+```
+
+How many times the character can jump again before landing. Zero disables air jumps.
+
+An air jump sets the upward speed to [`CharacterControllerSettings.JumpSpeed`](/reference/smoke-physics/charactercontrollersettings/), unless the character already rises faster.
+
 ### PushForce
 
 ```csharp

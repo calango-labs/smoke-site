@@ -40,6 +40,30 @@ public float UprightDamping { get; init; }
 
 Two-wheel layout only: torque per rad/s of roll rate opposing the roll, in N·m·s.
 
+### SteeringSmoothTimeSeconds
+
+```csharp
+public float? SteeringSmoothTimeSeconds { get; init; }
+```
+
+Critically damped steering response time; null is 0.12 s, 0 is instant.
+
+### MinSpeedSteerFactor
+
+```csharp
+public float? MinSpeedSteerFactor { get; init; }
+```
+
+Smallest share of the steering angle left at speed, in (0, 1\]; null is 0.38, 1 disables the reduction.
+
+### SpeedSteerFadeRange
+
+```csharp
+public float? SpeedSteerFadeRange { get; init; }
+```
+
+The steering angle falls linearly with speed, reaching zero (before [`VehicleSettings.MinSpeedSteerFactor`](/reference/smoke-physics/vehiclesettings/)) at this multiple of [`VehicleSettings.MaxForwardSpeedMetersPerSecond`](/reference/smoke-physics/vehiclesettings/); null is 1.6.
+
 ### ActiveWheelCount
 
 ```csharp
@@ -55,6 +79,14 @@ public bool UseWheelSweep { get; init; }
 ```
 
 When true, supplements suspension rays with wheel sphere-sweeps to smooth over narrow curbs and seams.
+
+### RollingResistance
+
+```csharp
+public float RollingResistance { get; init; }
+```
+
+Share of the speed lost per second while coasting, and of the speed above the top speed lost per second under throttle. At 0 a vehicle pushed past its top speed stays there until it brakes.
 
 ### DefaultUtility
 
@@ -86,7 +118,6 @@ public float MaxSteerAngleRadians { get; init; }
 public float MaxDriveForceNewtons { get; init; }
 public float MaxBrakeForceNewtons { get; init; }
 public float LateralGripCoefficient { get; init; }
-public float RollingResistance { get; init; }
 public float MaxForwardSpeedMetersPerSecond { get; init; }
 public float MaxReverseSpeedMetersPerSecond { get; init; }
 public float WheelbaseHalfLength { get; init; }

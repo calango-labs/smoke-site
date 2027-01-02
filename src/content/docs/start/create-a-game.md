@@ -8,25 +8,24 @@ A Smoke game is a normal .NET console project with one class that derives from [
 ## What you need
 
 - The .NET 11 SDK. The engine requires 11.0.100 or newer.
-- Git, to get the engine source. Smoke is not published on NuGet yet.
 - Windows with a Vulkan 1.3 driver to open a window. The engine also has a macOS backend, which needs SDL3 and a Vulkan loader with MoltenVK.
 
 Building and testing game logic needs no GPU and also works on Linux.
 
 ## Create the project
 
-Run these commands in an empty folder. They place the engine next to your game.
+Run these commands in an empty folder.
 
 ```sh
-git clone https://github.com/calango-labs/smoke-engine.git
 dotnet new console -n Flight -f net11.0
-dotnet add Flight/Flight.csproj reference smoke-engine/src/Smoke/Smoke.csproj
+dotnet add Flight/Flight.csproj package Calango.Smoke --version 0.1.0
 ```
 
-Record which engine commit your game uses. The API changes often, so a newer commit can require changes in your code.
+To build from source instead, clone the matching tag and use a project reference in place of the package.
 
 ```sh
-git -C smoke-engine rev-parse HEAD
+git clone --branch v0.1.0 --depth 1 https://github.com/calango-labs/smoke-engine.git
+dotnet add Flight/Flight.csproj reference smoke-engine/src/Smoke/Smoke.csproj
 ```
 
 ## Write the game
@@ -72,7 +71,7 @@ Press **Escape** to close the window. **R** calls `Restart`, which this game doe
 
 - `Game.RunAsync<Flight>()` creates the game, opens the window and returns when the window closes. Call it from the main thread.
 - `Load` runs once. It is the only place where you can add entities to `Scene`.
-- `Update` runs at a fixed rate of 60 steps per second. `deltaTime` is the length of one step in seconds.
+- `Update` runs at a default rate of 60 steps per second. `deltaTime` is the length of one step in seconds.
 - `Movement` is the direction held on the keyboard. **W** points to negative Z, and **Q** and **E** move down and up.
 
 ## Common mistakes

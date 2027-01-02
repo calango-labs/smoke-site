@@ -42,6 +42,14 @@ public HumanoidRig Humanoid { get; }
 
 Resolves humanoid landmarks on first use without changing authored joint names.
 
+### Layout
+
+```csharp
+public ulong Layout { get; }
+```
+
+Identifies the joint names, order and hierarchy. Skeletons loaded from different files with the same joints have the same layout, even when their rest poses differ.
+
 ### EvaluationOrder
 
 ```csharp
@@ -61,6 +69,14 @@ public ReadOnlySpan<Matrix4x4> InverseBindMatrices { get; }
 ```
 
 ## Methods
+
+### ComputeLayout(ReadOnlySpan&lt;string>, ReadOnlySpan&lt;int>)
+
+```csharp
+public static ulong ComputeLayout(ReadOnlySpan<string> names, ReadOnlySpan<int> parents)
+```
+
+The [`Skeleton.Layout`](/reference/smoke-animation/skeleton/) of a skeleton with these joints. A parent of -1 marks a root.
 
 ### GetRootParentTransform(int)
 

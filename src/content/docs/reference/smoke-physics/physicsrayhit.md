@@ -28,6 +28,14 @@ public CollisionLayer Layer { get; init; }
 
 Collision layer of the hit collider.
 
+### SurfaceTag
+
+```csharp
+public uint SurfaceTag { get; init; }
+```
+
+The hit static collider's value from [`PhysicsWorld.SetStaticSurfaceTag`](/reference/smoke-physics/physicsworld/), a mesh's `surfaceTag` or a trigger's `userTag`. Zero for untagged colliders and bodies.
+
 ### IsCharacter
 
 ```csharp

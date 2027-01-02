@@ -48,7 +48,7 @@ Optional CPU-only preparation executed on a background thread while the window i
 ValueTask PrepareAsync(Action<float> reportProgress, CancellationToken cancellationToken)
 ```
 
-Optional asynchronous preparation invoked by [`SmokeRuntime.RunAsync`](/reference/smoke-runtime/smokeruntime/) on a worker thread while the window remains responsive and renders loading frames. Implementations must not call renderer methods off the window thread.
+Optional asynchronous preparation invoked on a worker thread while the window remains responsive and renders loading frames. Implementations must not call renderer methods off the window thread.
 
 ### ProcessInput(TViewport, in InputEvent)
 

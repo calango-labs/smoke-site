@@ -23,7 +23,7 @@ public AsyncPipelineCompilationTracker()
 ## Fields
 
 ```csharp
-public const int SlotCount = 19
+public const int SlotCount = 21
 ```
 
 ## Properties

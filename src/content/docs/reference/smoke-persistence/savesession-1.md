@@ -8,7 +8,7 @@ next: false
 
 Namespace [`Smoke.Persistence`](/reference/smoke-persistence/), assembly `Smoke.GameFramework`, [source](/source/src/Smoke.GameFramework/Persistence/SaveSession.cs)
 
-Manages ordered off-thread world save commits via [`SaveCoordinator<TSnapshot>`](/reference/smoke/savecoordinator-1/) and asynchronous reloads after pending writes.
+Manages ordered off-thread world save commits via [`SaveCoordinator<TSnapshot>`](/reference/smoke-persistence/savecoordinator-1/) and asynchronous reloads after pending writes.
 
 ```csharp
 public sealed class SaveSession<TSnapshot> : IAsyncDisposable where TSnapshot : class

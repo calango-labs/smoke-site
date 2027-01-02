@@ -33,7 +33,8 @@ export default defineConfig({
   integrations: [starlight({
     title: 'Smoke Engine',
     description: 'A modular C# 3D engine for building games with AI coding agents.',
-    favicon: '/favicon.svg',
+    logo: { src: './src/assets/smoke-logo.webp', replacesTitle: false },
+    favicon: '/favicon.png',
     customCss: ['./src/styles/site.css'],
     social: [
       { icon: 'github', label: 'Engine source', href: engineRepo },
